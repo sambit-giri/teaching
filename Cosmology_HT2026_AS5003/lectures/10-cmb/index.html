@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 10 · The cosmic microwave background · Cosmology AS5003</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../../../assets/tokens.css">
+<link rel="stylesheet" href="../../../assets/slides.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/slides.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo-projection@4.0.0/dist/d3-geo-projection.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script type="module" src="widgets.js"></script>
+<style>
+  /* photographs and sky maps (dark or coloured backgrounds): no white plate, rounded corners, centred */
+  .reveal img.photo { display: block; margin: 0 auto; border-radius: 10px; }
+</style>
+</head>
+<body>
+<a class="deck-home" href="../../">&larr; AS5003</a>
+<div class="reveal"><div class="slides">
+<!-- One <section> per slide, in the order of HT25's Lecture10_251204 (Ryden 8.1–8.3), with text from the
+     HT22 deck (Lecture10_22Dec01); the id is the slide's link (#/id).
+     Figures live in ../../figures/ (credits in figures/CREDITS.md). Ryden's figures are replaced by widgets.
+     class="fragment"          appears on the next click, like a Keynote build
+     <section data-text-size="1.2">   fixes the text size of a slide (1 = 30px) instead of the automatic fit
+     style="font-size: 0.8em" on a <p>, <li> or <ul>   makes that part smaller (or larger) than the rest
+     $...$ and $$...$$          maths (LaTeX)
+     "Try it" slides: <div class="w-fig" data-widget="..."> is drawn by widgets.js from the inputs with data-k.
+     Questions: <div class="choices"> of <details class="yes|no|partly">; a click on an option opens its verdict.
+     Edit and see the result:  ./build.sh --edit, then reload the page after saving. -->
+
+<section id="title" class="cover">
+  <p class="kicker">Stockholm University · Department of Astronomy</p>
+  <h1>AS5003 (Cosmology) HT26</h1>
+  <p class="sub">Lecture 10 (4 Dec 2026)</p>
+  <!-- every lecture: the timeline first, then one figure for the lecture's theme -->
+  <div class="cover-figs">
+    <figure>
+      <img src="../../figures/history-of-universe-timeline.jpg" alt="Timeline of the Universe from the Big Bang to today">
+      <p class="credit">Image credit: NASA</p>
+    </figure>
+    <figure>
+      <div class="w-fig" data-widget="firas" data-w="520" data-h="395" style="align-self: start;"></div>
+      <p class="credit">The CMB spectrum measured by COBE/FIRAS (Fixsen et al. 1996) and a blackbody at 2.7255 K</p>
+    </figure>
+  </div>
+</section>
+
+<section id="admin">
+  <h2>Practical information</h2>
+  <ul>
+    <li><strong>Home assignment:</strong> <em>Problem set 5</em> is due <strong>Thursday 10 December</strong>, in Canvas.</li>
+    <!-- TODO: Canvas link to Problem set 5 -->
+    <li><strong>Literature review:</strong> the written report is due <strong>Tuesday 15 December</strong>; the presentations are on <strong style="white-space: nowrap;">Thursday 17</strong> and <strong style="white-space: nowrap;">Friday 18 December</strong>.</li>
+    <li><strong>Next week:</strong> three lectures (Tuesday, Thursday and Friday).</li>
+  </ul>
+</section>
+
+<section id="early-universe">
+  <h2>The rest of the course: the early universe</h2>
+  <ul>
+    <li><strong>Today and next lecture:</strong> the cosmic microwave background, from the time of last scattering, $t \approx 370\,000$ years.</li>
+    <li><strong>Lecture 12:</strong> Big Bang nucleosynthesis, $t \approx 3$ minutes.</li>
+    <li><strong>Lecture 13:</strong> inflation, $t \sim 10^{-36}$ s.</li>
+  </ul>
+  <aside class="notes">We go further back in time with each lecture. Point at the timeline on the title slide: the CMB is the "afterglow light pattern".</aside>
+</section>
+
+<section id="plan">
+  <h2>Today's plan</h2>
+  <ol>
+    <li>What we <strong>observe</strong>: a blackbody, a dipole, and tiny fluctuations</li>
+    <li>What the CMB tells us right away: photons per baryon, and $T \propto 1/a$</li>
+    <li>The <strong>physics</strong>: recombination, decoupling and last scattering</li>
+  </ol>
+</section>
+
+<!-- ============ Observing the CMB ============ -->
+
+<section id="discovery" data-text-size="0.85">
+  <p class="kicker">Fundamental observation, from Lecture 1</p>
+  <h2>An isotropic background of microwaves</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li><strong>Arno Penzias and Robert Wilson</strong> (1965), Bell Labs: an excess antenna temperature of 3.5 K at 4080 MHz, the same in every direction. Not pigeons.</li>
+        <li class="fragment">Dicke, Peebles, Roll and Wilkinson, about 50 km away in Princeton, were building an antenna to look for it: the leftover radiation of a hot Big Bang.</li>
+        <li class="fragment">Nobel Prize in Physics 1978 (Penzias and Wilson), and 2019 (Peebles, for cosmology).</li>
+      </ul>
+    </div>
+    <figure style="margin: 0; width: 420px;">
+      <img class="photo" src="../../figures/holmdel-horn-antenna.jpg" alt="The Holmdel horn antenna" style="width: 100%;">
+      <p class="credit">The Holmdel horn antenna. NASA (public domain)</p>
+    </figure>
+  </div>
+  <aside class="notes">Penzias and Wilson, ApJ 142, 419 (1965): "A measurement of excess antenna temperature at 4080 Mc/s". The companion paper by Dicke, Peebles, Roll and Wilkinson, ApJ 142, 414, gave the interpretation. Before cleaning the antenna, they removed a pair of nesting pigeons and their "white dielectric material".
+    Gamow, Alpher and Herman had predicted a background of about 5 K in 1948.</aside>
+</section>
+
+<section id="blackbody" data-text-size="0.8">
+  <p class="kicker">Observation 1</p>
+  <h2>The CMB is a near-perfect blackbody</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>Any dense, opaque object at a temperature $T$ radiates as a <strong>blackbody</strong>: a light-bulb filament, a star, you. Its spectrum depends only on $T$ (Planck):</p>
+      $$\varepsilon(f)\,df = \frac{8\pi h}{c^3}\,\frac{f^3\,df}{\exp(hf/kT) - 1}$$
+      <p class="fragment">COBE/FIRAS (1990): $\;T_0 = 2.7255 \pm 0.0006$ K. The most perfect blackbody known.</p>
+      <label class="olbers-label">Temperature $T$ = <span data-v="T"></span> K</label>
+      <input class="olbers-slider" data-k="T" type="range" min="2.2" max="3.2" step="0.005" value="2.7255" aria-label="temperature">
+      <label class="w-toggle"><input type="checkbox" data-k="big"> Error bars × 400</label>
+    </div>
+    <div class="w-fig" data-widget="firas" data-w="520" data-h="400"></div>
+  </div>
+  <aside class="notes">Each variable: f the frequency, h Planck's constant, k Boltzmann's constant; ε(f)df the energy per unit volume in photons with frequencies f to f + df. Low f: Rayleigh–Jeans, ∝ f². High f: Wien, ∝ f³ e^(−hf/kT).
+    The data are 43 FIRAS points; the error bars are smaller than the dots. Tick the box to see them 400 times larger. Move T away from 2.7255 K: the curve misses the points.
+    John Mather (FIRAS) and George Smoot (DMR) shared the 2006 Nobel Prize for COBE.</aside>
+</section>
+
+<section id="wien" data-text-size="0.85">
+  <p class="kicker">Properties of blackbody radiation</p>
+  <h2>Wien's law</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>The peak of a blackbody depends only on its temperature:</p>
+      $$\lambda_\text{peak} = \frac{b}{T}, \qquad b = 2.9\times10^{-3}\ \text{m K}$$
+      <p><strong>Q:</strong> The Sun's surface is at about 5800 K. At what wavelength does its spectrum peak? And the CMB, at 2.7255 K?</p>
+    </div>
+    <div class="w-fig" data-widget="blackbodies" data-steps data-w="560" data-h="360"></div>
+  </div>
+  <span class="fragment" data-fragment-index="1"></span>
+  <aside class="notes">Let them work it out, then click. Sun: 500 nm (green); you, 310 K: 9.4 μm (infrared cameras); CMB: 1.06 mm (microwaves).
+    Careful: per unit frequency the peak is at hf = 2.82 kT: 160 GHz for the CMB, a wavelength of 1.9 mm, not 1.06 mm. The spectrum per unit λ and per unit f peak at different places.</aside>
+</section>
+
+<section id="densities" data-text-size="0.9">
+  <p class="kicker">Properties of blackbody radiation</p>
+  <h2>Energy and number density</h2>
+  <p>Integrate over all frequencies: the energy density (Stefan–Boltzmann) and, dividing by $E = hf$ first, the number density:</p>
+  $$\varepsilon_\gamma = \alpha T^4, \qquad n_\gamma = \beta T^3$$
+  <p class="aside">$\alpha = 7.566\times10^{-16}$ J m⁻³ K⁻⁴ &nbsp;·&nbsp; $\beta = 2.029\times10^{7}$ m⁻³ K⁻³</p>
+  <div class="fragment">
+    <p>For the CMB today, $T_0 = 2.7255$ K:</p>
+    $$\varepsilon_\text{CMB,0} = 4.175\times10^{-14}\ \text{J m}^{-3} = 0.2606\ \text{MeV m}^{-3}, \qquad n_\text{CMB,0} = 4.107\times10^8\ \text{m}^{-3} \approx 411\ \text{cm}^{-3}$$
+  </div>
+  <ul class="fragment">
+    <li>The energy density is small: about 1/19 000 of the critical density.</li>
+    <li>But each photon has little energy, $\langle E\rangle = 2.70\,kT_0 = 6.3\times10^{-4}$ eV, so there are <strong>many</strong> photons.</li>
+  </ul>
+  <aside class="notes">411 photons in every cubic centimetre, everywhere in the universe, including this room.
+    ε_c,0 = 4870 MeV m⁻³ for H0 = 68 km/s/Mpc.</aside>
+</section>
+
+<section id="eta" data-text-size="0.9">
+  <p class="kicker">What the CMB tells us</p>
+  <h2>The baryon-to-photon ratio $\eta$</h2>
+  <p>From last lecture: $\Omega_{\text{bary},0} \approx 0.048$, so $\;\varepsilon_{\text{bary},0} = \Omega_{\text{bary},0}\,\varepsilon_{c,0} \approx 234\ \text{MeV m}^{-3}$</p>
+  <div class="fragment">
+    <p>Each baryon has $m_pc^2 = 938$ MeV, far more than a photon, so there are few of them:</p>
+    $$n_{\text{bary},0} = \frac{\varepsilon_{\text{bary},0}}{m_pc^2} \approx 0.25\ \text{m}^{-3}$$
+  </div>
+  <div class="fragment">
+    $$\eta \equiv \frac{n_\text{bary}}{n_\gamma} = \frac{0.25\ \text{m}^{-3}}{4.11\times10^8\ \text{m}^{-3}} = 6.1\times10^{-10}$$
+  </div>
+  <p class="fragment">About <strong>1.6 billion CMB photons for every baryon</strong>.</p>
+  <aside class="notes">Baryons dominate the energy density of the two by a factor of about 900, but photons dominate the number.
+    η is one of the key numbers of the early universe: it sets when hydrogen recombines (today) and how much helium and deuterium form (Lecture 12).</aside>
+</section>
+
+<section id="scaling" data-text-size="0.8">
+  <p class="kicker">What the CMB tells us</p>
+  <h2>The CMB in an expanding universe</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>Each photon's wavelength stretches, $\lambda \propto a$. A blackbody stays a blackbody, with $$T(t) \propto \frac{1}{a(t)} \qquad\Leftrightarrow\qquad T = T_0\,(1+z)$$</li>
+        <li class="fragment">The number of photons in a comoving box is fixed: $n_\gamma \propto a^{-3}$, like the baryons. So <strong>$\eta$ does not change</strong>.</li>
+        <li class="fragment">The energy density $\varepsilon_\gamma \propto T^4 \propto a^{-4}$: radiation (<a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/04-friedmann/#/eos" target="_blank">Lecture 4</a>).</li>
+      </ul>
+      <label class="olbers-label">Redshift $z$ = <span data-v="z"></span>: $T$ = <span data-v="T"></span> K, mean photon energy <span data-v="E"></span> eV</label>
+      <input class="olbers-slider" data-k="lz" type="range" min="0" max="5" step="0.01" value="0" aria-label="log10 of 1 + z">
+    </div>
+    <div class="w-fig" data-widget="photons" data-w="500" data-h="380"></div>
+  </div>
+  <aside class="notes">Ryden §2.3 derives T ∝ 1/a from the first law of thermodynamics for a box expanding with the universe: dQ = 0 (no heat flow, by homogeneity), dE = −P dV with E = αT⁴V, P = ε/3, V ∝ a³.
+    The plot: the energies of the CMB photons at redshift z, on log axes. Move the slider: the whole spectrum shifts to higher energies, keeping its shape.</aside>
+</section>
+
+<section id="cobe" data-text-size="0.9">
+  <p class="kicker">Observing the CMB</p>
+  <h2>From the ground to space</h2>
+  <ul>
+    <li>The Earth's atmosphere absorbs millimetre wavelengths: to measure the full spectrum and map the whole sky, go to space.</li>
+    <li class="fragment"><strong>COBE</strong> (1989): the spectrum (FIRAS) and the first all-sky maps (DMR). Nobel Prize 2006: John Mather and George Smoot.</li>
+    <li class="fragment"><strong>WMAP</strong> (2001–2010) and <strong>Planck</strong> (2009–2013): ever sharper maps.</li>
+    <li class="fragment">Maps of the whole sky are drawn like maps of the whole Earth. Which projection?</li>
+  </ul>
+  <aside class="notes">Ground and balloon experiments (BOOMERanG 1998, MAXIMA) mapped small patches at high resolution. Today: ACT, SPT, Simons Observatory, BICEP.</aside>
+</section>
+
+<section id="mollweide" data-text-size="0.85">
+  <p class="kicker">Aside</p>
+  <h2>Why are CMB maps ellipses?</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>The orange circles all have the same size on the globe.</li>
+        <li class="fragment"><strong>Mercator</strong> keeps shapes but stretches areas near the poles: Greenland looks as big as Africa.</li>
+        <li class="fragment"><strong>Mollweide</strong> keeps <strong>areas</strong>: every patch of sky gets its true share. Shapes near the edges are squashed.</li>
+      </ul>
+      <select class="w-select" data-k="proj" aria-label="Map projection">
+        <option value="mercator">Mercator</option>
+        <option value="mollweide" selected>Mollweide</option>
+      </select>
+    </div>
+    <div class="w-fig" data-widget="mollweide" data-w="620" data-h="360"></div>
+  </div>
+  <aside class="notes">The orange dots are Tissot's indicatrices: circles of radius 6° every 30° on the globe. On Mercator the circles stay round but grow towards the poles; on Mollweide they keep their area but get squashed near the edges.
+    CMB maps use Mollweide in Galactic coordinates: the plane of the Milky Way along the equator.</aside>
+</section>
+
+<section id="dipole" data-text-size="0.85">
+  <p class="kicker">Observation 2</p>
+  <h2>A dipole</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>Top: the CMB is the same temperature, 2.725 K, in all directions.</li>
+        <li class="fragment">Subtract the mean temperature (middle): one side is warmer, the other cooler, by 3.36 mK: a <strong>dipole</strong>.</li>
+        <li class="fragment">A Doppler shift: we move relative to the frame of the CMB, $$T(\theta) \approx T_0\left(1 + \frac{v}{c}\cos\theta\right)$$ with $v = 370$ km/s for the Sun (630 km/s for the Local Group).</li>
+        <li class="fragment">Local motion, set by nearby gravity: not early-universe physics.</li>
+      </ul>
+    </div>
+    <figure style="margin: 0; width: 340px;">
+      <img class="photo" src="../../figures/cobe-dmr-maps.png" alt="COBE DMR maps: uniform; dipole; fluctuations with the Milky Way in red" style="width: 100%;">
+      <p class="credit">COBE/DMR. NASA</p>
+    </figure>
+  </div>
+  <aside class="notes">ΔT/T0 = 3.36 mK / 2.7255 K = 1.23×10⁻³ = v/c, so v = 370 km/s, towards Galactic longitude 264°, latitude 48° (Leo/Crater).
+    Bottom panel: subtract the dipole as well. The red band is the Milky Way's own microwave emission; outside it, fluctuations.</aside>
+</section>
+
+<section id="fluctuations" data-text-size="0.85">
+  <p class="kicker">Observation 3</p>
+  <h2>Tiny temperature fluctuations</h2>
+  <p>Subtract the dipole and the Milky Way: hot and cold spots, with a root-mean-square variation of</p>
+  $$\left\langle\left(\frac{\delta T}{T}\right)^2\right\rangle^{1/2} \approx 1.1\times10^{-5}$$
+  <img class="photo" src="../../figures/wmap-9yr-ilc-map.jpg" alt="The WMAP nine-year map of the CMB fluctuations" style="height: 300px; width: auto;">
+  <p class="credit" style="text-align: center;">WMAP nine-year map. NASA / WMAP Science Team</p>
+  <p class="fragment" style="text-align: center;">Their origin and what they tell us: <strong>next lecture</strong>.</p>
+  <aside class="notes">Colour scale about ±200 μK. These are the seeds of all structure: galaxies and clusters grew from regions slightly denser than average.
+    Compare the COBE bottom panel (7° resolution) with WMAP (0.2°) and Planck (5′).</aside>
+</section>
+
+<!-- ============ Physics of the CMB ============ -->
+
+<section id="picture" data-text-size="0.85">
+  <p class="kicker">Physics of the CMB</p>
+  <h2>The basic picture</h2>
+  <svg viewBox="0 0 1000 250" style="width: 100%; height: auto; max-height: 250px;" aria-label="Left: a hot ionized gas where photons scatter off free electrons; right: neutral atoms, where photons travel freely">
+    <rect x="10" y="20" width="480" height="210" rx="14" style="fill: var(--hot); fill-opacity: 0.1; stroke: var(--hot);"/>
+    <rect x="510" y="20" width="480" height="210" rx="14" style="fill: var(--accent); fill-opacity: 0.06; stroke: var(--accent);"/>
+    <g style="fill: var(--hot);"><circle cx="70" cy="70" r="7"/><circle cx="150" cy="150" r="7"/><circle cx="250" cy="80" r="7"/><circle cx="330" cy="170" r="7"/><circle cx="420" cy="90" r="7"/><circle cx="110" cy="190" r="7"/><circle cx="210" cy="200" r="7"/><circle cx="390" cy="200" r="7"/></g>
+    <g style="fill: var(--cool);"><circle cx="100" cy="110" r="4"/><circle cx="190" cy="60" r="4"/><circle cx="280" cy="140" r="4"/><circle cx="360" cy="60" r="4"/><circle cx="450" cy="150" r="4"/><circle cx="60" cy="150" r="4"/><circle cx="240" cy="180" r="4"/><circle cx="420" cy="200" r="4"/></g>
+    <polyline points="30,120 100,110 190,60 280,140 360,60 450,150 480,130" style="fill: none; stroke: var(--gold); stroke-width: 3;"/>
+    <g style="fill: var(--hot);"><circle cx="580" cy="70" r="7"/><circle cx="700" cy="170" r="7"/><circle cx="820" cy="80" r="7"/><circle cx="930" cy="180" r="7"/><circle cx="640" cy="190" r="7"/><circle cx="880" cy="140" r="7"/></g>
+    <g style="fill: none; stroke: var(--cool); stroke-width: 2;"><circle cx="580" cy="70" r="15"/><circle cx="700" cy="170" r="15"/><circle cx="820" cy="80" r="15"/><circle cx="930" cy="180" r="15"/><circle cx="640" cy="190" r="15"/><circle cx="880" cy="140" r="15"/></g>
+    <line x1="530" y1="120" x2="975" y2="120" style="stroke: var(--gold); stroke-width: 3;"/>
+    <polygon points="975,113 990,120 975,127" style="fill: var(--gold);"/>
+    <text x="250" y="245" text-anchor="middle" style="fill: var(--hot); font: 600 18px var(--f-ui);">hot: ionized, opaque</text>
+    <text x="750" y="245" text-anchor="middle" style="fill: var(--accent); font: 600 18px var(--f-ui);">cooler: neutral atoms, transparent</text>
+  </svg>
+  <ul>
+    <li class="fragment">Early on, too hot for atoms: protons and free electrons, and photons scatter off the electrons all the time.</li>
+    <li class="fragment">The universe expands and cools: protons and electrons combine into hydrogen, and the photons travel freely. What we see as the CMB.</li>
+  </ul>
+  <aside class="notes">Orange: protons; blue: electrons; gold: a photon. Left: it zigzags from electron to electron, like light in fog. Right: the electrons are bound in atoms (circles), and the photon goes straight.
+    Like the surface of a cloud: we see light from where it last scattered, not from inside.</aside>
+</section>
+
+<section id="epochs" data-text-size="0.9">
+  <p class="kicker">Physics of the CMB</p>
+  <h2>Three related epochs</h2>
+  <ul>
+    <li><strong>Recombination:</strong> the baryonic matter goes from ionized to neutral (defined by $n_p = n_H$).</li>
+    <li class="fragment"><strong>Photon decoupling:</strong> the rate at which photons scatter off electrons falls below the expansion rate, $\Gamma \lesssim H$.</li>
+    <li class="fragment"><strong>Last scattering:</strong> the time when a typical CMB photon scattered off an electron for the last time.</li>
+  </ul>
+  <div class="fragment">
+    <p><strong>Simplify:</strong> a universe of hydrogen only, $n_e = n_p$. Ionization energy $Q = 13.6$ eV:</p>
+    $$\text{H} + \gamma \;\rightleftharpoons\; p + e^-$$
+  </div>
+  <aside class="notes">"Recombination" is a misnomer: the hydrogen had never been neutral before.
+    Helium (about a quarter of the baryon mass) recombines earlier, because its ionization energies are higher; ignore it.</aside>
+</section>
+
+<section id="thomson" data-text-size="0.9">
+  <p class="kicker">Physics of the CMB</p>
+  <h2>Photons and electrons: Thomson scattering</h2>
+  $$\gamma + e^- \rightarrow \gamma + e^-$$
+  <ul>
+    <li>Cross-section: $\sigma_e = 6.65\times10^{-29}$ m².</li>
+    <li>Mean free path: $\lambda = \dfrac{1}{n_e\sigma_e}$. The photons travel at $c$, so the scattering rate is $\;\Gamma = \dfrac{c}{\lambda} = n_e\sigma_e c$.</li>
+  </ul>
+  <div class="callout fragment" style="position: static; transform: none; width: auto; margin-top: 0.6em; font-size: 0.95em;"><strong>Q:</strong> When the universe is ionized, $n_e = n_p = n_\text{bary}$. If the universe had stayed ionized, at what redshift would photons decouple, $\Gamma = H$? (Take the universe as matter-dominated.)</div>
+  <aside class="notes">Scattering off protons is negligible: σ ∝ 1/m², so (mₑ/mₚ)² smaller.
+    Answer, for later (it is Exercise 2 of the CMB exercises): Γ = nb,0 σe c (1 + z)³ = 5.0×10⁻²¹ s⁻¹ (1 + z)³; H = H0 √Ωm,0 (1 + z)^(3/2) = 1.23×10⁻¹⁸ s⁻¹ (1 + z)^(3/2). Equal at 1 + z ≈ 40 (Ryden: z ≈ 42). The decoupling plot later has a checkbox for this case.</aside>
+</section>
+
+<section id="naive" data-text-size="0.8">
+  <p class="kicker">Physics of the CMB</p>
+  <h2>First, recombination</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>The ionized fraction: $\;X \equiv \dfrac{n_p}{n_p + n_H} = \dfrac{n_p}{n_\text{bary}}$. Recombination: $X = \tfrac{1}{2}$. At what temperature?</p>
+      <p class="fragment" data-fragment-index="1"><strong>Naive guess:</strong> when the mean photon energy, $2.7\,kT$, drops below 13.6 eV: $T \approx 60\,000$ K?</p>
+      <p class="fragment" data-fragment-index="2"><strong>Too naive:</strong> the tail of the blackbody still has photons above 13.6 eV, and there are $1.6\times10^9$ photons per baryon.</p>
+      <label class="olbers-label">Redshift $z$ = <span data-v="z"></span>: $T$ = <span data-v="T"></span> K</label>
+      <input class="olbers-slider" data-k="lz" type="range" min="2" max="5" step="0.005" value="4.33" aria-label="log10 of 1 + z">
+      <p class="w-out olbers-out">Photons above 13.6 eV, per baryon: <span data-v="per"></span></p>
+    </div>
+    <div class="w-fig" data-widget="photons" data-tail data-w="500" data-h="380"></div>
+  </div>
+  <aside class="notes">The slider starts at T ≈ 58 000 K (z ≈ 21 000): hundreds of millions of ionizing photons per baryon. Even at 10 000 K there are about 27 000. They drop below one per baryon only around 5800 K.
+    So recombination happens far below Q/k = 158 000 K. To find where exactly, we need the balance between ionization and recombination: the Saha equation.</aside>
+</section>
+
+<section id="saha" data-text-size="0.85">
+  <p class="kicker">Physics of the CMB</p>
+  <h2>The Saha equation</h2>
+  <p>Assume equilibrium:</p>
+  <ul>
+    <li><strong>Thermal:</strong> $T_\text{CMB} = T_\text{baryons}$ (true before decoupling).</li>
+    <li><strong>Kinetic:</strong> particle energies follow Fermi–Dirac or Bose–Einstein distributions.</li>
+    <li><strong>Chemical:</strong> $\text{H} + \gamma \rightleftharpoons p + e^-$ runs at the same rate in both directions.</li>
+  </ul>
+  <div class="fragment">
+    <p>Then (Ryden §8.3):</p>
+    $$\frac{n_H}{n_p\,n_e} = \left(\frac{m_ekT}{2\pi\hbar^2}\right)^{-3/2}\exp\left(\frac{Q}{kT}\right)$$
+  </div>
+  <aside class="notes">The Saha equation (Meghnad Saha, 1920) was first used for stellar atmospheres. Ryden derives it from the Maxwell–Boltzmann number densities of H, p and e, with the statistical weights gH = 4, gp = ge = 2.</aside>
+</section>
+
+<section id="saha-x" data-text-size="0.85">
+  <p class="kicker">Physics of the CMB</p>
+  <h2>The Saha equation in terms of $X$ and $\eta$</h2>
+  <p>Substitute</p>
+  $$n_H = \frac{1 - X}{X}\,n_p, \qquad n_p = n_e = \eta X n_\gamma, \qquad n_\gamma = \beta T^3 = \frac{2.404}{\pi^2}\left(\frac{kT}{\hbar c}\right)^3$$
+  <div class="fragment">
+    <p>to get</p>
+    $$\frac{1 - X}{X^2} = 3.84\,\eta\left(\frac{kT}{m_ec^2}\right)^{3/2}\exp\left(\frac{Q}{kT}\right)$$
+    <p>A quadratic equation for $X$, at each temperature $T = T_0(1 + z)$.</p>
+  </div>
+</section>
+
+<section id="saha-try" data-text-size="0.8">
+  <p class="kicker">Physics of the CMB</p>
+  <h2>Try it: the epoch of recombination</h2>
+  <div class="cols" style="grid-template-columns: auto 1fr; gap: 30px; align-items: center;">
+    <div>
+      <div class="w-fig" data-widget="saha" data-w="560" data-h="400"></div>
+      <label class="w-toggle" style="justify-content: center;"><input type="checkbox" data-k="flip"> <span>Flip the redshift axis: time runs left to right</span></label>
+    </div>
+    <div>
+      <label class="olbers-label">$\eta$ = <span data-v="eta"></span></label>
+      <input class="olbers-slider" data-k="leta" type="range" min="-11" max="-7" step="any" value="-9.2147" aria-label="log10 of eta">
+      <p class="w-out olbers-out">$X = \tfrac{1}{2}$ at $z_\text{rec}$ = <span data-v="z"></span>, $T_\text{rec}$ = <span data-v="T"></span> K</p>
+      <p class="aside">Grey: $\eta = 6.1\times10^{-10}$.</p>
+      <p class="fragment"><strong>Our universe:</strong> $T_\text{rec} \approx 3760$ K, $z_\text{rec} \approx 1380$: $kT_\text{rec} = 0.32$ eV, only 1/42 of $Q$.</p>
+    </div>
+  </div>
+  <aside class="notes">After Ryden Fig. 8.3. X falls from almost 1 to almost 0 in a narrow range of redshift: recombination is quick. The universe is then about 250 000 years old.
+    Move η: more photons per baryon (smaller η) means recombination happens later, at lower temperature. But the dependence is weak (logarithmic): a factor 10 in η moves T_rec by only about 10%.</aside>
+</section>
+
+<section id="decoupling" data-text-size="0.8">
+  <p class="kicker">Physics of the CMB</p>
+  <h2>Decoupling, revisited</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>With hydrogen partially ionized:</p>
+      $$\Gamma(z) = n_e\sigma_ec = X(z)\,(1+z)^3\,n_{\text{bary},0}\,\sigma_ec$$
+      <p>Around recombination the universe is matter-dominated:</p>
+      $$\frac{H(z)^2}{H_0^2} = \Omega_{m,0}\,(1+z)^3$$
+      <p class="fragment">With $X(z)$ from the Saha equation, $\Gamma = H$ at <strong>$z_\text{dec} \approx 1120$</strong>. The full non-equilibrium calculation gives $z_\text{dec} \approx 1090$.</p>
+    </div>
+    <div>
+      <div class="w-fig" data-widget="decouple" data-w="500" data-h="380"></div>
+      <label class="w-toggle" style="justify-content: center;"><input type="checkbox" data-k="ion"> <span>If it had stayed ionized</span></label>
+      <label class="w-toggle" style="justify-content: center;"><input type="checkbox" data-k="flip"> <span>Flip the redshift axis</span></label>
+    </div>
+  </div>
+  <aside class="notes">The gold dot: Γ = H at z ≈ 1120, T ≈ 3060 K. The drop in Γ comes mostly from X, not from the a⁻³ dilution: compare the dashed line (X = 1), which crosses H only at z ≈ 40. That answers the question from the Thomson slide.
+    Why 1090 and not 1120: the Saha equation assumes equilibrium, but as the density falls, recombination cannot keep up; also recombining directly to the ground state emits a photon that ionizes another atom (Ryden §8.3).</aside>
+</section>
+
+<section id="last-scattering" data-text-size="0.85">
+  <p class="kicker">Physics of the CMB</p>
+  <h2>The last scattering surface</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>The <strong>optical depth</strong>: the expected number of scatterings of a photon between $t$ and now,</p>
+      $$\tau(t) = \int_t^{t_0}\Gamma(t)\,dt = 0.0041\int_0^z X(z)\,(1+z)^{1/2}\,dz$$
+      <ul>
+        <li class="fragment">Last scattering: $\tau = 1$, at $z_\text{ls} \approx 1090$, about the same as decoupling.</li>
+        <li class="fragment">We are inside a sphere: the <strong>last scattering surface</strong>. Beyond it the universe is opaque; we see the CMB from its surface, like the surface of a cloud.</li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 320 320" style="width: 320px; height: auto;" aria-label="An observer at the centre of a transparent sphere, surrounded by the last scattering surface; beyond it opaque">
+      <circle cx="160" cy="160" r="150" style="fill: var(--hot); fill-opacity: 0.18;"/>
+      <circle cx="160" cy="160" r="118" style="fill: var(--bg); stroke: var(--hot); stroke-width: 5;"/>
+      <path d="M 50 160 L 60 152 L 70 168 L 80 152 L 90 168 L 100 160 L 150 160" style="fill: none; stroke: var(--gold); stroke-width: 2.5;"/>
+      <circle cx="160" cy="160" r="7" style="fill: var(--ink);"/>
+      <text x="160" y="186" text-anchor="middle" style="fill: var(--ink); font: 600 15px var(--f-ui);">us</text>
+      <text x="160" y="110" text-anchor="middle" style="fill: var(--accent); font: 600 17px var(--f-ui);">transparent</text>
+      <text x="160" y="28" text-anchor="middle" style="fill: var(--hot); font: 600 15px var(--f-ui);">opaque</text>
+      <text x="160" y="232" text-anchor="middle" style="fill: var(--hot); font: 600 15px var(--f-ui);">last scattering</text>
+      <text x="160" y="250" text-anchor="middle" style="fill: var(--hot); font: 600 15px var(--f-ui);">surface</text>
+    </svg>
+  </div>
+  <aside class="notes">The constant: Γ/((1 + z)H) with dt = −dz/((1 + z)H): nb,0 σe c/(H0 √Ωm,0) ≈ 0.0041.
+    After Ryden Fig. 8.4. The last scattering surface is not infinitely thin: last scattering took time, over a range of redshift of order 100.</aside>
+</section>
+
+<section id="events" data-text-size="0.95">
+  <p class="kicker">Physics of the CMB</p>
+  <h2>Events in the early universe</h2>
+  <table class="w-table">
+    <tr><th>Event</th><th>Redshift</th><th>Temperature (K)</th><th>Time (Myr)</th></tr>
+    <tr><td>Radiation–matter equality</td><td>3440</td><td>9390</td><td>0.050</td></tr>
+    <tr><td>Recombination</td><td>1380</td><td>3760</td><td>0.25</td></tr>
+    <tr><td>Photon decoupling</td><td>1090</td><td>2970</td><td>0.37</td></tr>
+    <tr><td>Last scattering</td><td>1090</td><td>2970</td><td>0.37</td></tr>
+  </table>
+  <p class="aside" style="margin-top: 0.8em;">Ryden Table 8.1, for the Benchmark Model.</p>
+  <aside class="notes">Equality is set by the energy densities (Ωr,0/Ωm,0); recombination and decoupling by atomic physics and η. They are unrelated, and happen at different times.
+    The ages come from the Benchmark Model's a(t) (Lecture 6).</aside>
+</section>
+
+<section id="quiz" data-text-size="0.95">
+  <p class="kicker">Think, pair, share</p>
+  <h2>Why so cold?</h2>
+  <p>Hydrogen has $Q/k = 158\,000$ K. Why did it recombine only at about 3760 K?</p>
+  <div class="choices" style="margin-top: 12px;">
+    <details class="no">
+      <summary>The expansion was too fast for atoms to form</summary>
+      <p><b>No.</b> Recombination happens in equilibrium (Saha); the expansion matters only for decoupling, later.</p>
+    </details>
+    <details class="yes">
+      <summary>There are about 1.6 billion photons per baryon</summary>
+      <p><b>Yes.</b> Even a tiny fraction of photons in the high-energy tail of the blackbody is enough to ionize every atom again, until $kT$ is far below $Q$.</p>
+    </details>
+    <details class="no">
+      <summary>Helium soaks up the electrons</summary>
+      <p><b>No.</b> Helium recombines earlier, but it is only about 8% of the nuclei; it does not change the picture.</p>
+    </details>
+  </div>
+</section>
+
+<section id="summary" data-text-size="0.9">
+  <h2>Summary: the CMB</h2>
+  <ul>
+    <li class="fragment">The CMB is a near-perfect blackbody, $T_0 = 2.7255$ K, with a dipole (our motion) and fluctuations $\delta T/T \sim 10^{-5}$.</li>
+    <li class="fragment">$\varepsilon_\gamma = \alpha T^4$, $n_\gamma = \beta T^3 = 411$ cm⁻³ today; $\eta = n_\text{bary}/n_\gamma = 6.1\times10^{-10}$; $T \propto 1/a$.</li>
+    <li class="fragment"><strong>Recombination</strong> ($X = \tfrac{1}{2}$, Saha): $z \approx 1380$, $T \approx 3760$ K. Late, because photons outnumber baryons.</li>
+    <li class="fragment"><strong>Decoupling</strong> ($\Gamma = H$) and <strong>last scattering</strong> ($\tau = 1$): $z \approx 1090$, $T \approx 2970$ K, $t \approx 370\,000$ yr.</li>
+  </ul>
+</section>
+
+<section id="exercises">
+  <h2>Exercise session</h2>
+  <p>Exercises on the <strong>cosmic microwave background</strong>: on Canvas, with their answer sheet.</p>
+  <!-- TODO: Canvas link to the CMB exercises -->
+</section>
+
+<section id="before-next-time">
+  <h2>Before next time</h2>
+  <ul>
+    <li>Next lecture: <strong>Tuesday 8 December</strong>: CMB fluctuations</li>
+    <li>Read <strong>Ryden chapter 8</strong> (sections 8.4–8.5)</li>
+    <li><em>Problem set 5</em> is due <strong>Thursday 10 December</strong>, in Canvas</li>
+    <li>Literature review: the written report is due <strong>Tuesday 15 December</strong></li>
+  </ul>
+</section>
+
+</div></div>
+</body>
+</html>

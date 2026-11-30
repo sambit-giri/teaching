@@ -54,3 +54,15 @@ Most were taken from Sambit's Keynote decks (Lecture 1: `Lecture1_26Nov03.key`, 
 | `warning-sign.jpg` | Warning sign | iStock 1064145390 | check |
 | `h0-measurements-since-1920.jpg` | Measurements of H0 since 1920 | from a review figure, source unknown (Keynote HT22) | check |
 | `quasar-spectra-three.png` | Spectra of three quasars (z = 2.8, 4.4, 6.3) | unknown (Keynote HT22) | check |
+| `bullet-cluster.jpg` | The Bullet Cluster (1E 0657-56): X-ray gas and lensing mass (L9 cover) | X-ray: NASA/CXC/CfA/M. Markevitch et al.; optical: NASA/STScI, Magellan/U. Arizona/D. Clowe et al.; lensing map: NASA/STScI, ESO WFI, Magellan/U. Arizona/D. Clowe et al. (from the 2022 Keynote) | credit |
+| `m101-hubble.jpg` | The spiral galaxy M101 | NASA, ESA, K. Kuntz, F. Bresolin, J. Trauger, J. Mould, Y.-H. Chu, STScI | free |
+| `coma-cluster-optical.jpg`, `coma-cluster-optical-xray.jpg` | The Coma cluster in visible light, and with its X-rays | from the 2022 Keynote, source not recorded (probably SDSS and ROSAT/Chandra, as Ryden Figs. 7.2–7.3) | check |
+| `vera-rubin-portrait.jpg` | Vera Rubin | from the 2022 Keynote, source not recorded | check |
+| `zwicky-portrait.jpg` | Fritz Zwicky | Caltech Archives (from the 2022 Keynote) | check |
+| `rotation-curve-m33.jpg` | Rotation curve of M33 | Mario De Leo, Wikimedia Commons, *Rotation curve of spiral galaxy Messier 33 (Triangulum).png* (CC BY-SA 4.0) | credit |
+| `abell-370-hubble.jpg` | Galaxy cluster Abell 370, Hubble Frontier Fields | NASA, ESA, J. Lotz and the HFF Team (STScI) | free |
+| `smacs-0723-hubble-jwst.jpg` | SMACS 0723 seen by Hubble and JWST | NASA, ESA, CSA, STScI (screenshot of the side-by-side comparison, 2022 Keynote) | credit |
+| `illustris-dark-matter-gas.jpg`, `illustris-hudf-real-simulated.jpg` | Illustris simulation: dark matter and gas; real vs simulated deep field | Illustris Collaboration (illustris-project.org); HUDF: NASA, ESA | credit |
+| `holmdel-horn-antenna.jpg` | The Holmdel horn antenna of Penzias and Wilson | NASA, via Wikimedia Commons, *Horn Antenna-in Holmdel, New Jersey.jpeg* (public domain) | free |
+| `cobe-dmr-maps.png` | COBE/DMR sky maps: monopole, dipole, fluctuations | NASA / COBE Science Team (screenshot from the 2021 Keynote) | free |
+| `wmap-9yr-ilc-map.jpg` | WMAP nine-year CMB map (ILC) | NASA / WMAP Science Team | free |
