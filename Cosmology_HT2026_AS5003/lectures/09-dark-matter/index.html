@@ -59,11 +59,10 @@
     <li><strong>Home assignments:</strong>
       <ul>
         <li><a href="https://canvas.su.se/courses/12102/modules/items/204294" target="_blank"><em>Problem set 4</em></a> was due <strong>today</strong>, in Canvas.</li>
-        <li><em>Problem set 5</em> is due <strong>Thursday 10 December</strong>, in Canvas.</li>
-        <!-- TODO: Canvas link to Problem set 5 -->
+        <li><a href="https://canvas.su.se/courses/12102/modules/items/204296" target="_blank"><em>Problem set 5</em></a> is due <strong>Thursday 10 December</strong>, in Canvas.</li>
       </ul>
     </li>
-    <li><strong>Literature review:</strong> the written report is due <strong>Tuesday 15 December</strong>; the presentations are on <strong style="white-space: nowrap;">Thursday 17</strong> and <strong style="white-space: nowrap;">Friday 18 December</strong>.</li>
+    <li><strong>Literature review:</strong> the written report is due <strong>Tuesday 15 December</strong>; the <a href="https://canvas.su.se/courses/12102/modules/items/210476" target="_blank">presentations</a> are on <strong style="white-space: nowrap;">Thursday 17</strong> and <strong style="white-space: nowrap;">Friday 18 December</strong> (see the link for your day).</li>
     <li><strong>Next lecture: tomorrow</strong>, Friday 4 December, 10:15.</li>
   </ul>
 </section>
@@ -87,11 +86,17 @@
 
 <section id="plan">
   <h2>Today: the matter content of the universe</h2>
-  <ol>
-    <li>Counting the <strong>luminous matter</strong>: stars and gas</li>
-    <li>Weighing with gravity: <strong>rotation curves</strong>, <strong>galaxy clusters</strong> and <strong>gravitational lensing</strong></li>
-    <li>What is the <strong>dark matter</strong>? Searches and alternatives</li>
-  </ol>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 40px; align-items: center;">
+    <ol>
+      <li>Counting the <strong>luminous matter</strong>: stars and gas</li>
+      <li>Weighing with gravity: <strong>rotation curves</strong>, <strong>galaxy clusters</strong> and <strong>gravitational lensing</strong></li>
+      <li>What is the <strong>dark matter</strong>? Searches and alternatives</li>
+    </ol>
+    <figure style="margin: 0; width: 440px;">
+      <div class="w-fig" data-widget="pie" data-w="360"></div>
+      <p class="credit">The Benchmark Model today: only about 5% is matter we know</p>
+    </figure>
+  </div>
 </section>
 
 <!-- ============ Counting the luminous matter ============ -->
@@ -103,7 +108,7 @@
     <div>
       <ul>
         <li>We see the light. To get the mass, we need the <strong>mass-to-light ratio</strong> $M/L$, in solar units ($M_\odot/L_\odot$).</li>
-        <li class="fragment">In the V band (green–yellow light, 500–590 nm), the local universe has a luminosity density $$j_V = 1.1\times10^8\,L_{\odot,V}\ \text{Mpc}^{-3}$$</li>
+        <li class="fragment">In the V band (green–yellow light, 500–590 nm), the local universe (out to $d \sim 0.1\,c/H_0 \approx 440$ Mpc) has a luminosity density $$\Psi_V = 1.1\times10^8\,L_{\odot,V}\ \text{Mpc}^{-3}$$</li>
         <li class="fragment">If all stars were like the Sun, $M/L_V = 1\,M_\odot/L_{\odot,V}$. But stars are not all alike.</li>
       </ul>
     </div>
@@ -121,28 +126,46 @@
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
       <ul>
-        <li>An O star <span style="white-space: nowrap;">($60\,M_\odot$):</span> $M/L_V \approx 0.003$. An M star <span style="white-space: nowrap;">($0.1\,M_\odot$):</span> $M/L_V \approx 2000$.</li>
-        <li>The <strong>initial mass function</strong> $\chi(M)$: stars form mostly with low mass. About 250 M stars for every O star.</li>
-        <li class="fragment">Star-forming galaxies: $M/L_V \approx 0.3$. Quiescent galaxies (no O stars left): up to 8. On average, $\langle M/L_V\rangle \approx 4$.</li>
+        <li>Massive stars are much brighter for their mass:
+          <ul>
+            <li style="margin-bottom: 0.15em;">A bright O star <span style="white-space: nowrap;">($60\,M_\odot$):</span> $M/L_V \approx 0.003$</li>
+            <li>A faint M star <span style="white-space: nowrap;">($0.1\,M_\odot$):</span> $M/L_V \approx 2000$</li>
+          </ul>
+        </li>
+        <li class="fragment" data-fragment-index="1">How many of each? The <strong>initial mass function</strong> $\chi(M)$: many more faint stars than bright ones, about 250 M stars for every O star.</li>
+        <li class="fragment" data-fragment-index="2">Below $0.08\,M_\odot$: <strong>brown dwarfs</strong>, too light to ignite hydrogen fusion. They glow faintly, mostly in the infrared.</li>
+        <li class="fragment" data-fragment-index="3">Averaged over the stars in the local universe: $\langle M/L_V\rangle \approx 4\,M_\odot/L_{\odot,V}$.</li>
       </ul>
     </div>
-    <div class="w-fig" data-widget="imf" data-w="500" data-h="380"></div>
+    <div class="r-stack" style="width: 500px;">
+      <div class="fragment fade-out" data-fragment-index="1">
+        <div class="w-fig" data-widget="startypes" data-w="500" data-h="380"></div>
+      </div>
+      <div class="fragment" data-fragment-index="1">
+        <div class="w-fig" data-widget="imf" data-w="500" data-h="380"></div>
+      </div>
+    </div>
   </div>
-  <aside class="notes">After Ryden Fig. 7.1: the Chabrier mass function, log-normal below 1 M☉ (Mc ≈ 0.2, σ ≈ 0.5), a power law M^−2.3 above. Below 0.08 M☉: brown dwarfs, no hydrogen fusion.
-    250 M stars have about the mass of one O star, but a negligible share of its light. O stars live about 3 Myr and explode as type II supernovae, so galaxies that stopped forming stars have a large M/L.</aside>
+  <aside class="notes">Main-sequence stars: the more massive, the hotter and brighter, roughly L ∝ M^3.5, so M/L falls steeply with mass. The Sun has M/L_V = 1 by definition.
+    Click: after Ryden Fig. 7.1, the Chabrier mass function, log-normal below 1 M☉ (Mc ≈ 0.2, σ ≈ 0.5), a power law M^−2.3 above. 250 M stars have about the mass of one O star, but a negligible share of its light.
+    Brown dwarfs: no sustained hydrogen fusion (only brief deuterium burning); they shine from the heat of their contraction and cool and fade with time.
+    The average depends on the galaxy: star-forming galaxies have M/L_V ≈ 0.3, galaxies that stopped forming stars up to 8, because O stars live only about 3 Myr. ⟨M/L_V⟩ ≈ 4 is Ryden's value for the local universe.</aside>
 </section>
 
-<section id="omega-stars">
+<section id="omega-stars" data-text-size="0.85">
   <p class="kicker">Counting the luminous matter</p>
   <h2>The density parameter of stars</h2>
   <p>The mass density of stars today:</p>
-  $$\rho_{\star,0} = \langle M/L_V\rangle\, j_V \approx 4\times10^8\,M_\odot\ \text{Mpc}^{-3}$$
+  $$\rho_{\star,0} = \langle M/L_V\rangle\, \Psi_V \approx 4\times10^8\,M_\odot\ \text{Mpc}^{-3}$$
   <div class="fragment">
-    <p>The critical density today is $\rho_{c,0} = 1.28\times10^{11}\,M_\odot\ \text{Mpc}^{-3}$, so</p>
+    <p>The critical energy density today (<a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/04-friedmann/#/critical-density/2" target="_blank">Lecture 4</a>), as a mass density:</p>
+    $$\rho_{c,0} = \frac{\varepsilon_{c,0}}{c^2} = \frac{3H_0^2}{8\pi G} \approx 1.28\times10^{11}\,M_\odot\ \text{Mpc}^{-3} \quad (H_0 = 68\ \text{km/s/Mpc})$$
+  </div>
+  <div class="fragment">
     $$\Omega_{\star,0} = \frac{\rho_{\star,0}}{\rho_{c,0}} \approx 0.003$$
   </div>
-  <p class="fragment">Stars make up just <strong>0.3%</strong> of the critical density. With stellar remnants and brown dwarfs: still $\Omega_{\star,0} < 0.005$.</p>
-  <aside class="notes">ρc,0 = εc,0/c² = 3H0²/(8πG): 4870 MeV m⁻³ for H0 = 68 km/s/Mpc, that is 1.28×10¹¹ M☉ Mpc⁻³.
+  <p class="fragment">Stars make up just <strong>0.3%</strong> of the critical density. With stellar remnants and brown dwarfs: still <span style="white-space: nowrap;">$\Omega_{\star,0} < 0.005$</span>.</p>
+  <aside class="notes">Point to H0: with the well-measured H0 = 68 km/s/Mpc = 2.20×10⁻¹⁸ s⁻¹, ρc,0 = 8.7×10⁻²⁷ kg m⁻³ (εc,0 = 4870 MeV m⁻³), that is 1.28×10¹¹ M☉ Mpc⁻³ (1 Mpc = 3.086×10²² m, M☉ = 1.989×10³⁰ kg).
     Stellar remnants: white dwarfs, neutron stars, black holes.</aside>
 </section>
 
@@ -152,15 +175,20 @@
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
       <ul>
-        <li>In galaxies like ours, the gas is about 20% of the mass in stars: not much.</li>
-        <li class="fragment" data-fragment-index="1">In clusters of galaxies, <strong>hot gas</strong> ($T \approx 10^8$ K) fills the space between the galaxies and shines in <strong>X-rays</strong> ($kT \sim 9$ keV).</li>
+        <li>In galaxies like ours, the gas has only about a fifth of the mass of the stars, $M_\text{gas} \approx 0.2\,M_\star$ (not much!).</li>
+        <li class="fragment" data-fragment-index="1">In clusters of galaxies, <strong>hot gas</strong> ($T \approx 10^8$ K) fills the space between the galaxies and shines in <strong>X-rays</strong> <span style="white-space: nowrap;">($kT \sim 9$ keV)</span>.
+          <ul>
+            <li style="margin-bottom: 0.15em;">The shape of the X-ray spectrum gives $T$.</li>
+            <li>The X-ray brightness, $\propto n_e^2\,T^{1/2}$, then gives the gas density $n_e$.</li>
+          </ul>
+        </li>
         <li class="fragment" data-fragment-index="2">Coma cluster (100 Mpc away): stars $2\times10^{13}\,M_\odot$, hot gas $2\times10^{14}\,M_\odot$, ten times more.</li>
       </ul>
     </div>
     <div class="r-stack" style="width: 480px;">
       <figure class="fragment fade-out" data-fragment-index="1" style="margin: 0;">
         <img class="photo" src="../../figures/coma-cluster-optical.jpg" alt="The Coma cluster in visible light: many galaxies" style="width: 480px;">
-        <p class="credit">The Coma cluster in visible light</p>
+        <p class="credit">The Coma cluster in visible light: almost every spot is a galaxy</p>
       </figure>
       <figure class="fragment" data-fragment-index="1" style="margin: 0;">
         <img class="photo" src="../../figures/coma-cluster-optical-xray.jpg" alt="The Coma cluster with its X-ray emission in pink" style="width: 480px;">
@@ -169,25 +197,27 @@
     </div>
   </div>
   <aside class="notes">Ryden Figs. 7.2 and 7.3 show the same: SDSS in visible light, ROSAT in X-rays. The two brightest galaxies, NGC 4889 and NGC 4874, each have L_V ≈ 2.5×10¹¹ L☉,V; the whole cluster L_V ≈ 5×10¹² L☉,V, so with M/L_V ≈ 4 the stars are 2×10¹³ M☉.
-    The X-rays: bremsstrahlung from free electrons, plus lines from highly ionized iron.</aside>
+    The visible-light image: almost every spot is a galaxy in the cluster, about 100 Mpc away; only a few are foreground stars of our own galaxy (the ones with diffraction spikes). The two big yellow blobs are the giant elliptical galaxies NGC 4889 (left) and NGC 4874 (centre). Milky Way and M31: interstellar gas ≈ 20% of the stellar mass; more in irregular galaxies like the Magellanic Clouds.
+    The X-rays: bremsstrahlung from free electrons, plus lines from highly ionized iron. Bremsstrahlung power per volume ∝ n_e n_ion T^½ ≈ n_e² T^½: the exponential cut-off of the spectrum at E ~ kT gives T, the total X-ray luminosity and the size of the emitting region (from the image) give n_e, and M_gas ≈ 1.2 m_p n_e V (hydrogen plus helium). Ryden only quotes the result.</aside>
 </section>
 
-<section id="baryons">
+<section id="baryons" data-text-size="0.9">
   <p class="kicker">Counting the luminous matter</p>
   <h2>All the baryons</h2>
   <ul>
     <li>Stars, stellar remnants, gas in and between galaxies, dust, planets: all <strong>baryonic</strong> (ordinary) matter.</li>
     <li class="fragment">About 85% of the baryons are in thin <strong>intergalactic gas</strong>, too dilute to see easily.</li>
-    <li class="fragment">The best count comes from the early universe: the <strong>CMB</strong> (next lectures) and <strong>Big Bang nucleosynthesis</strong> (Lecture 12):
+    <li class="fragment">Adding up all the baryons:
       $$\Omega_{\text{bary},0} = 0.048 \pm 0.003$$</li>
-    <li class="fragment">Ten to twenty times the stars. Stars are a minority of the baryons.</li>
+    <li class="fragment">Ten to twenty times the stars. Stars are a minority of the baryons <span style="white-space: nowrap;">($\Omega_{\star,0} \approx 0.003$).</span></li>
+    <li class="fragment">But our target was $\Omega_{m,0} \approx 0.31$: the baryons are only about <strong>a sixth</strong> of the matter.</li>
   </ul>
-  <aside class="notes">Both depend on the baryon-to-photon ratio: the CMB fluctuations when the universe was a few hundred thousand years old, the light-element abundances when it was a few minutes old.</aside>
+  <aside class="notes">As in HT25: the number without its method here. The intergalactic gas is hard to count, so in practice the precise value comes from the early universe (light-element abundances and the CMB, both set by the baryon-to-photon ratio); that comes on the "other probes" slide and in the next lectures.</aside>
 </section>
 
 <!-- ============ Rotation curves ============ -->
 
-<section id="rubin" data-text-size="0.85">
+<section id="kepler" data-text-size="0.85">
   <p class="kicker">There must be more matter!</p>
   <h2>Case 1: galaxy rotation curves</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
@@ -195,35 +225,108 @@
       <p>A star on a circular orbit of radius $R$ at speed $v$, held by the mass $M(R)$ inside its orbit:</p>
       $$\frac{v^2}{R} = \frac{GM(R)}{R^2} \qquad\Rightarrow\qquad v = \sqrt{\frac{GM(R)}{R}}$$
       <ul>
-        <li class="fragment">The light of a spiral disk falls off exponentially, $I(R) = I(0)\,e^{-R/R_s}$, with $R_s$ a few kpc. Far out, almost no more stars: $M(R) \approx$ constant, so $v \propto R^{-1/2}$ ("Keplerian").</li>
-        <li class="fragment"><strong>Vera Rubin</strong> and Kent Ford (1970): the rotation of M31 does <strong>not</strong> fall off. Radio (21 cm) observations of hydrogen gas: flat out to 35 kpc.</li>
+        <li class="fragment" data-fragment-index="1">The Solar System: almost all the mass is in the Sun, so $M(R)$ is constant and $v \propto R^{-1/2}$ (<strong>Keplerian</strong>).</li>
       </ul>
     </div>
-    <figure style="margin: 0; width: 260px;">
-      <img class="photo" src="../../figures/vera-rubin-portrait.jpg" alt="Vera Rubin" style="width: 100%;">
-      <p class="credit">Vera Rubin (1928–2016)</p>
-    </figure>
+    <div class="r-stack" style="width: 440px;">
+      <div class="fragment fade-out" data-fragment-index="1">
+        <div class="w-fig" data-widget="virial" data-star data-w="320" data-h="240"></div>
+      </div>
+      <div class="fragment" data-fragment-index="1">
+        <div class="w-fig" data-widget="kepler" data-w="440" data-h="360"></div>
+      </div>
+    </div>
   </div>
-  <aside class="notes">On the board first: a star on a circular orbit, centripetal acceleration v²/R = gravitational acceleration GM(R)/R². Spherical symmetry assumed: the disk's flattening is a small correction (Ryden footnote).
-    Our galaxy: Rs ≈ 4 kpc; M31: Rs ≈ 6 kpc. Kepler: in the Solar System 99.8% of the mass is in the Sun, so v ∝ R^(−1/2).
-    Slipher measured the rotation of M31 in 1914; the outer parts needed Rubin and Ford's spectrograph (1970).</aside>
+  <aside class="notes">On the board first: centripetal acceleration v²/R = gravitational acceleration GM(R)/R². Spherical symmetry assumed: the disk's flattening is a small correction (Ryden footnote).
+    The plot: orbital speeds of the eight planets against their distance from the Sun; the line is v = 29.8 km/s (R/1 AU)^−1/2, set by the Sun's mass alone (99.8% of the Solar System).</aside>
 </section>
 
-<section id="rotation-m33" data-text-size="0.85">
+<section id="rot-measure" data-text-size="0.85">
+  <p class="kicker">There must be more matter!</p>
+  <h2>Measuring how a galaxy rotates</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>Spiral galaxies rotate. Seen at an angle, one side of the disk comes towards us (<strong>blueshift</strong>), the other moves away (<strong>redshift</strong>): <span style="white-space: nowrap;">$v = c\,\Delta\lambda/\lambda$</span>.</li>
+        <li class="fragment" data-fragment-index="1">Inner parts: optical lines (such as H$\alpha$) from stars and glowing gas.</li>
+        <li class="fragment" data-fragment-index="2">Outer parts: the <strong>21 cm line</strong> of neutral hydrogen, whose disk reaches far beyond the stars.</li>
+        <li class="fragment" data-fragment-index="3">The speed against the distance from the centre: the <strong>rotation curve</strong> $v(R)$.</li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 470 330" style="width: 470px; height: auto;" aria-label="A tilted spiral disk: the left side approaches and is blueshifted, the right side recedes and is redshifted; the hydrogen disk extends beyond the stars">
+      <g class="fragment" data-fragment-index="2">
+        <ellipse cx="235" cy="130" rx="225" ry="78" style="fill: var(--good); fill-opacity: 0.12; stroke: var(--good); stroke-width: 2; stroke-dasharray: 7 6;"/>
+        <text x="235" y="40" text-anchor="middle" style="fill: var(--good); font: 600 15px var(--f-ui);">hydrogen gas (21 cm)</text>
+      </g>
+      <ellipse cx="235" cy="130" rx="125" ry="43" style="fill: var(--gold); fill-opacity: 0.35;"/>
+      <ellipse cx="235" cy="130" rx="40" ry="16" style="fill: var(--gold); fill-opacity: 0.8;"/>
+      <text x="235" y="192" text-anchor="middle" style="fill: var(--ink-soft); font: 600 15px var(--f-ui);">stars</text>
+      <path d="M 150 166 Q 120 160 100 140" style="fill: none; stroke: var(--cool); stroke-width: 3; marker-end: url(#rm-arrow-b);"/>
+      <path d="M 320 94 Q 350 100 370 120" style="fill: none; stroke: var(--hot); stroke-width: 3; marker-end: url(#rm-arrow-r);"/>
+      <defs>
+        <marker id="rm-arrow-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--cool);"/></marker>
+        <marker id="rm-arrow-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--hot);"/></marker>
+      </defs>
+      <text x="30" y="232" style="fill: var(--cool); font: 600 15px var(--f-ui);">towards us: blueshift</text>
+      <text x="440" y="232" text-anchor="end" style="fill: var(--hot); font: 600 15px var(--f-ui);">away from us: redshift</text>
+      <text x="40" y="318" style="fill: var(--ink-soft); font: 14px var(--f-ui);">shorter λ</text>
+      <text x="430" y="318" text-anchor="end" style="fill: var(--ink-soft); font: 14px var(--f-ui);">longer λ</text>
+      <line x1="235" y1="252" x2="235" y2="298" style="stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 4 4;"/>
+      <text x="235" y="318" text-anchor="middle" style="fill: var(--ink-soft); font: 14px var(--f-ui);">at rest</text>
+      <line x1="225" y1="275" x2="110" y2="275" style="stroke: var(--cool); stroke-width: 4; marker-end: url(#rm-arrow-b);"/>
+      <line x1="245" y1="275" x2="360" y2="275" style="stroke: var(--hot); stroke-width: 4; marker-end: url(#rm-arrow-r);"/>
+    </svg>
+  </div>
+  <aside class="notes">Only the part of the motion along our line of sight shows up: the measured speed is divided by sin i, with i the tilt of the disk (from the shape of the ellipse).
+    In NGC 6964 and many other spirals the hydrogen disk is two to four times as large as the stellar disk, so 21 cm radio lines reach much further out than optical lines.</aside>
+</section>
+
+<section id="rubin" data-text-size="0.85">
+  <p class="kicker">There must be more matter!</p>
+  <h2>Flat rotation curves</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>The light of a spiral disk falls off exponentially, $I(R) = I(0)\,e^{-R/R_s}$, with $R_s$ a few kpc. Far out, almost no more stars: we expect a <strong>Keplerian fall</strong>, $v \propto R^{-1/2}$.</li>
+        <li class="fragment" data-fragment-index="1"><strong>Vera Rubin</strong> and Kent Ford (1970), with a new spectrograph: the rotation of M31 does <strong>not</strong> fall off.</li>
+        <li class="fragment" data-fragment-index="1">Radio (21 cm) observations of its hydrogen gas: flat out to 35 kpc, far beyond the stars.</li>
+        <li class="fragment" data-fragment-index="2">The same flat rotation curves in any spiral galaxy observed.</li>
+      </ul>
+    </div>
+    <div class="r-stack" style="width: 480px;">
+      <div class="fragment fade-out" data-fragment-index="1">
+        <div class="w-fig" data-widget="rotexpect" data-w="480" data-h="360"></div>
+      </div>
+      <figure class="fragment" data-fragment-index="1" style="margin: 0;">
+        <img class="photo" src="../../figures/vera-rubin-portrait.jpg" alt="Vera Rubin" style="width: 260px;">
+        <p class="credit" style="text-align: center;">Vera Rubin (1928–2016)</p>
+      </figure>
+    </div>
+  </div>
+  <aside class="notes">The curve: what the stars and gas would give if all the mass followed the light, for an exponential disk treated as a sphere (Rs = 3.5 kpc, 2.6×10¹⁰ M☉, the values that fit NGC 3198 on the next slide). Inside a few Rs the enclosed mass grows and v rises; the peak is at about 2Rs; beyond a few Rs almost all the mass is inside and v falls as R^−½. Our galaxy: Rs ≈ 4 kpc; M31: Rs ≈ 6 kpc.
+    Click: Slipher measured the rotation of M31 in 1914; the outer parts needed Rubin and Ford's spectrograph (1970). Rubin went on to measure dozens of spirals with flat curves.</aside>
+</section>
+
+<section id="rotation" data-text-size="0.85">
   <p class="kicker">There must be more matter!</p>
   <h2>Every spiral galaxy has a dark halo</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
       <ul>
-        <li>M33: observed speeds (yellow: starlight; blue: 21 cm hydrogen) against the curve expected from the visible disk.</li>
-        <li class="fragment">The visible disk is embedded in a much more massive, roughly spherical <strong>dark halo</strong>.</li>
+        <li>NGC 3198, 14 Mpc away: the speed stays at about 150 km/s out to 44 kpc.</li>
+        <li class="fragment" data-fragment-index="1">The expectation from the light (previous slide): it <strong>falls</strong>, far below the data.</li>
+        <li class="fragment" data-fragment-index="2">Add a much more massive, roughly spherical <strong>dark halo</strong> around the disk<span class="fragment" data-fragment-index="3">: the total fits.</span></li>
       </ul>
     </div>
-    <figure style="margin: 0; width: 560px;">
-      <img class="photo" src="../../figures/rotation-curve-m33.jpg" alt="Rotation curve of M33: observed speeds stay high far out, above the curve expected from the visible disk" style="width: 100%;">
-      <p class="credit">Rotation curve of M33. Mario De Leo, Wikimedia Commons (CC BY-SA 4.0)</p>
+    <figure style="margin: 0;">
+      <div class="w-fig" data-widget="rotcurve" data-steps data-w="520" data-h="380"></div>
+      <p class="credit">Data: SPARC (Lelli, McGaugh &amp; Schombert 2016)</p>
     </figure>
   </div>
+  <aside class="notes">Data points: measured rotation speeds (optical inside, 21 cm hydrogen outside).
+    Dashed: the simple disk of the previous slide. Its mass, 2.6×10¹⁰ M☉, was fitted together with the halo; it agrees with what SPARC finds from the galaxy's 3.6 μm starlight and 21 cm gas (about 3×10¹⁰ M☉). A rough comparison only: the real disk is flat, not a sphere.
+    Halo: a pseudo-isothermal sphere ρ(R) = ρ0 / (1 + (R/Rc)²): ρ0 ≈ 4×10⁷ M☉ kpc⁻³, Rc ≈ 3 kpc. Speeds add in quadrature: v² = v²(disk) + v²(halo).
+    Far out the halo has ρ ∝ R⁻², which is the next question.</aside>
 </section>
 
 <section id="quiz-flat" data-text-size="0.95">
@@ -237,28 +340,15 @@
     </details>
     <details class="yes">
       <summary><i>M</i>(<i>R</i>) grows in proportion to <i>R</i></summary>
-      <p><b>Yes.</b> $M(R) = v^2R/G$: with $v$ constant, the mass grows in proportion to $R$. The density of the halo falls off as $\rho \propto R^{-2}$.</p>
+      <p><b>Yes.</b> From $v = \sqrt{GM(R)/R}$: for constant $v$, we need $M(R) \propto R$.</p>
     </details>
     <details class="no">
       <summary><i>M</i>(<i>R</i>) grows as <i>R</i><sup>3</sup> <span>uniform density</span></summary>
       <p><b>No.</b> A uniform sphere gives $v \propto R$: a rising curve, as near the centre of a galaxy.</p>
     </details>
   </div>
-  <aside class="notes">dM/dR = 4πR²ρ, so M ∝ R means ρ ∝ R⁻²: the "isothermal sphere". It cannot go on forever, or the mass would be infinite: the halo ends somewhere.</aside>
-</section>
-
-<section id="mw-mass">
-  <p class="kicker">Think, pair, share</p>
-  <h2>Weigh our Galaxy</h2>
-  <p>The Milky Way's rotation curve is flat at about $235$ km/s, out to at least $\sim 100$ kpc.</p>
-  <ol>
-    <li>What is the total mass inside this radius, in $M_\odot$?</li>
-    <li>The Galaxy's luminosity is $L_V = 2\times10^{10}\,L_{\odot,V}$. What is its mass-to-light ratio?</li>
-  </ol>
-  <p class="aside">$G = 6.674\times10^{-11}$ m³ kg⁻¹ s⁻² &nbsp;·&nbsp; $M_\odot = 1.989\times10^{30}$ kg &nbsp;·&nbsp; 1 kpc $= 3.086\times10^{19}$ m</p>
-  <aside class="notes">Answers: M = v²R/G = (2.35×10⁵ m/s)² × 3.086×10²¹ m / 6.674×10⁻¹¹ = 2.6×10⁴² kg ≈ 1.3×10¹² M☉ (Ryden eq. 7.12: 1.05×10¹¹ M☉ × R/8.2 kpc).
-    M/L_V ≈ 64 M☉/L☉,V (Ryden eq. 7.13), compared with ~4 for the stars: the dark halo has more than ten times the mass of the stars.
-    How far out the halo goes is uncertain: from satellites and globular clusters at least 75 kpc (M ≈ 9.6×10¹¹ M☉, M/L ≈ 48); some argue 300 kpc (M/L ≈ 190).</aside>
+  <aside class="notes">If asked about the density: dM/dR = 4πR²ρ, so M ∝ R means ρ ∝ R⁻²: the "isothermal sphere". It cannot go on forever, or the mass would be infinite: the halo ends somewhere.
+    In general ρ ∝ R^−η gives M ∝ R^(3−η) and v ∝ R^(1−η/2): η = 0 rises, η = 2 is flat; for η ≥ 3 the mass stops growing and v falls as R^−½.</aside>
 </section>
 
 <!-- ============ Clusters ============ -->
@@ -271,7 +361,6 @@
       <ul>
         <li><strong>Fritz Zwicky</strong> (1933): the galaxies of the Coma cluster move with speeds of $\sim 1000$ km/s relative to each other.</li>
         <li class="fragment" data-fragment-index="1">The stars and gas we see cannot hold them together: the cluster would fly apart. It must contain a lot of "<em>dunkle Materie</em>": <strong>dark matter</strong>.</li>
-        <li class="fragment" data-fragment-index="2">Clusters are bound: they do not expand with the universe. Newtonian gravity is enough.</li>
       </ul>
     </div>
     <div class="r-stack" style="width: 480px;">
@@ -288,35 +377,52 @@
   <aside class="notes">Zwicky popularized "dark matter", but did not invent it: Poincaré wrote of "matière obscure" in our galaxy in 1908.</aside>
 </section>
 
-<section id="virial" data-text-size="0.9">
+<section id="virial" data-text-size="0.78">
   <p class="kicker">There must be more matter!</p>
   <h2>The virial theorem</h2>
-  <p>For a self-gravitating system in a steady state (Ryden §7.3):</p>
-  $$2K + W = 0 \qquad\Leftrightarrow\qquad K = -\frac{W}{2}$$
-  <p>$K$: total kinetic energy; $W$: potential energy.</p>
-  <div class="fragment">
-    $$K = \frac{1}{2}M\langle v^2\rangle, \qquad W = -\alpha\,\frac{GM^2}{r_h}$$
-    <p>$\langle v^2\rangle$: mean square velocity; $r_h$: radius containing half the mass; $\alpha \approx 0.45$ for observed clusters.</p>
-  </div>
-  <div class="fragment">
-    $$\frac{1}{2}M\langle v^2\rangle = \frac{\alpha}{2}\,\frac{GM^2}{r_h} \qquad\Rightarrow\qquad \boxed{M = \frac{\langle v^2\rangle\, r_h}{\alpha G}}$$
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 24px; align-items: center;">
+    <div>
+      <p>One star on a circular orbit: $\;\dfrac{mv^2}{R} = \dfrac{GMm}{R^2} \;\Leftrightarrow\; \underbrace{mv^2}_{2K} \underbrace{- \dfrac{GMm}{R}}_{W} = 0$</p>
+    <div class="fragment">
+      <p>A cluster: random orbits, but in a steady state the same holds on average for the total kinetic energy $K$ and potential energy $W$ (Ryden §7.3):</p>
+      $$2K + W = 0$$
+    </div>
+    <div class="fragment">
+      $$K = \frac{1}{2}M\langle v^2\rangle, \qquad W = -\alpha\,\frac{GM^2}{r_h}$$
+      <p>$\langle v^2\rangle$: mean square velocity; $r_h$: radius containing half the mass; $\alpha \approx 0.45$ for observed clusters.</p>
+    </div>
+    <div class="fragment">
+      $$\frac{1}{2}M\langle v^2\rangle = \frac{\alpha}{2}\,\frac{GM^2}{r_h} \qquad\Rightarrow\qquad \boxed{M = \frac{\langle v^2\rangle\, r_h}{\alpha G}}$$
+    </div>
+    </div>
+    <div class="w-fig" data-widget="virial" data-w="360" data-h="520"></div>
   </div>
   <aside class="notes">The derivation (Ryden 7.14–7.29): the moment of inertia I = Σ mi |xi|² obeys Ï = 2W + 4K; in a steady state Ï = 0. Go through it on the board if time allows.
     Compare with the rotation curve, M = v²R/G: a velocity squared times a radius, divided by G. The same idea.</aside>
 </section>
 
-<section id="coma-mass">
+<section id="coma-mass" data-text-size="0.9">
   <p class="kicker">Think, pair, share</p>
   <h2>Weigh the Coma cluster</h2>
-  <p>Coma: line-of-sight velocity dispersion $\sigma_r = 880$ km/s, so $\langle v^2\rangle = 3\sigma_r^2 = (1520\ \text{km/s})^2$; $r_h \approx 1.5$ Mpc; $\alpha = 0.45$.</p>
-  <ol>
-    <li>What is the total mass, in $M_\odot$?</li>
-    <li>How does it compare with the mass in stars ($2\times10^{13}\,M_\odot$) and in hot gas ($2\times10^{14}\,M_\odot$)?</li>
-    <li>The luminosity of Coma is $L_V = 5\times10^{12}\,L_{\odot,V}$. What is its mass-to-light ratio?</li>
-  </ol>
-  <aside class="notes">Answers: M = (2.32×10¹² m²/s²)(4.6×10²² m)/(0.45 × 6.67×10⁻¹¹) ≈ 4×10⁴⁵ kg ≈ 2×10¹⁵ M☉ (Ryden eq. 7.37). Stars: about 1%; hot gas: about 10%. M/L_V ≈ 400 M☉/L☉,V, more than our Galaxy.
-    Why 3σr²: we measure only the velocity along the line of sight; if the motions are isotropic, ⟨v²⟩ = 3σr². rh: assumes the dark matter is distributed like the light, and a spherical cluster.
-    The mean redshift of Coma is z = 0.0232: d = cz/H0 = 102 Mpc.</aside>
+  <p>The galaxies of Coma move at about 1000 km/s along our line of sight; in three dimensions, $\langle v^2\rangle \approx (1500\ \text{km/s})^2$. Half the light is within $r_h \approx 1.5$ Mpc, and $\alpha \approx 0.45$. Estimate the mass with $M = \langle v^2\rangle r_h/(\alpha G)$:</p>
+  <div class="choices" style="margin-top: 12px;">
+    <details class="no">
+      <summary>About 2 × 10<sup>13</sup> <i>M</i><sub>☉</sub></summary>
+      <p><b>No.</b> That is only the mass in stars (from the light, slide 8).</p>
+    </details>
+    <details class="no">
+      <summary>About 2 × 10<sup>14</sup> <i>M</i><sub>☉</sub></summary>
+      <p><b>No.</b> That is only the hot gas (from the X-rays, slide 8).</p>
+    </details>
+    <details class="yes">
+      <summary>About 2 × 10<sup>15</sup> <i>M</i><sub>☉</sub></summary>
+      <p><b>Yes.</b> About <b>ten times</b> the stars and gas together: most of the mass of Coma is dark. This is what Zwicky found.</p>
+    </details>
+  </div>
+  <p class="aside" style="margin-top: 0.8em;">$G = 6.674\times10^{-11}$ m³ kg⁻¹ s⁻² &nbsp;·&nbsp; $M_\odot = 1.989\times10^{30}$ kg &nbsp;·&nbsp; 1 Mpc $= 3.086\times10^{22}$ m</p>
+  <aside class="notes">M = (1.52×10⁶ m/s)² × 4.6×10²² m / (0.45 × 6.674×10⁻¹¹) ≈ 4×10⁴⁵ kg ≈ 2×10¹⁵ M☉ (Ryden eq. 7.37). Stars about 1%, hot gas about 10%. With L_V = 5×10¹² L☉,V: M/L_V ≈ 400 M☉/L☉,V.
+    Why 1500 km/s: we measure only the velocity along the line of sight, with spread σr = 880 km/s; if the motions are isotropic, ⟨v²⟩ = 3σr². rh: assumes the dark matter is distributed like the light, and a spherical cluster.
+    Quick check without a calculator: twice the speed would mean four times the mass, M ∝ ⟨v²⟩ at fixed rh.</aside>
 </section>
 
 <section id="omega-clusters">
@@ -324,12 +430,11 @@
   <h2>The mass of clusters</h2>
   <ul>
     <li>The hot gas is still there: without dark matter to hold it, it would have escaped long ago.</li>
-    <li class="fragment"><strong>Hydrostatic equilibrium</strong> of the hot gas (its temperature and density from the X-rays) gives another mass: for Coma, $1.3\times10^{15}\,M_\odot$ within 4 Mpc. It agrees.</li>
     <li class="fragment">Adding up all the mass in clusters gives a <strong>lower limit</strong> on $\Omega_{m,0}$:
       $$\Omega_{\text{clus},0} \approx 0.2$$</li>
   </ul>
   <aside class="notes">A lower limit because any matter spread smoothly between the clusters is not counted.
-    Hydrostatic equilibrium: dP/dr = −GM(r)ρ/r², with P = ρkT/μ, gives M(r) = −(kT r/Gμ)(d ln ρ/d ln r + d ln T/d ln r) (Ryden eq. 7.41).</aside>
+    If asked: the hot gas gives a third, independent mass. Its pressure pushes out, gravity pulls in (hydrostatic equilibrium, like Earth's atmosphere): dP/dr = −GM(r)ρ/r², with P = ρkT/μ, gives M(r) = −(kT r/Gμ)(d ln ρ/d ln r + d ln T/d ln r) (Ryden eq. 7.41), with T and ρ(r) from the X-rays. For Coma, 1.3×10¹⁵ M☉ within 4 Mpc: it agrees with the virial mass.</aside>
 </section>
 
 <!-- ============ Gravitational lensing ============ -->
@@ -371,33 +476,27 @@
 <section id="lensing-clusters" data-text-size="0.85">
   <p class="kicker">There must be more matter!</p>
   <h2>Lensing by clusters</h2>
-  <div class="r-stack">
-    <figure class="fragment fade-out" data-fragment-index="1" style="margin: 0; text-align: center;">
-      <img class="photo" src="../../figures/abell-370-hubble.jpg" alt="The galaxy cluster Abell 370, with stretched arcs of background galaxies" style="height: 440px; width: auto;">
-      <p class="credit">Abell 370 (Hubble): more than 100 background galaxies have multiple images, which map the mass of the cluster. NASA, ESA, J. Lotz and the HFF Team (STScI)</p>
-    </figure>
-    <figure class="fragment" data-fragment-index="1" style="margin: 0; text-align: center;">
-      <img class="photo" src="../../figures/smacs-0723-hubble-jwst.jpg" alt="The cluster SMACS 0723 seen by Hubble (left) and by JWST (right), with many more lensed arcs" style="height: 400px; width: auto;">
-      <p class="credit">SMACS 0723: Hubble (left) and JWST (right). NASA, ESA, CSA, STScI</p>
-    </figure>
-  </div>
-  <aside class="notes">The arcs are not oddly shaped galaxies in the cluster: they are background galaxies, stretched and multiplied by the cluster's mass.
-    SMACS 0723 was JWST's first deep field (July 2022).</aside>
+  <figure style="margin: 0; text-align: center;">
+    <img class="photo" src="../../figures/abell-370-hubble.jpg" alt="The galaxy cluster Abell 370, with stretched arcs of background galaxies" style="height: 440px; width: auto;">
+    <p class="credit">Abell 370 (Hubble): more than 100 background galaxies have multiple images, which map the mass of the cluster. NASA, ESA, J. Lotz and the HFF Team (STScI)</p>
+  </figure>
+  <aside class="notes">The arcs are not oddly shaped galaxies in the cluster: they are background galaxies, stretched and multiplied by the cluster's mass. The longest arc is nicknamed "the Dragon".</aside>
 </section>
 
 <!-- ============ What is the dark matter? ============ -->
 
 <section id="candidates" data-text-size="0.9">
   <p class="kicker">What is the dark matter?</p>
-  <h2>Two kinds of candidate</h2>
+  <h2>Some candidates</h2>
   <p>"Dark" only means that it does not emit (or absorb) light.</p>
   <ul>
     <li class="fragment"><strong>MACHOs</strong>, MAssive Compact Halo Objects: brown dwarfs, free-floating planets, black holes… Baryonic, or black holes.</li>
     <li class="fragment"><strong>WIMPs</strong>, Weakly Interacting Massive Particles: an undiscovered elementary particle, felt only through gravity and the weak force.</li>
-    <li class="fragment"><strong>Neutrinos?</strong> They exist and have mass, but to be all the dark matter they would need $m_\nu c^2 \approx 3.8$ eV. Measured: $0.019 < m_\nu c^2 < 0.1$ eV, so less than 3% of the dark matter.</li>
+    <li class="fragment"><strong>Neutrinos?</strong> They exist and have mass, but to be all the dark matter they would need <span style="white-space: nowrap;">$m_\nu c^2 \approx 3.8$ eV</span>. Measured: $0.019 < m_\nu c^2 < 0.1$ eV, so less than 3% of the dark matter.</li>
+    <li class="fragment">And many more: axions, sterile neutrinos, … with masses spread over some 76 orders of magnitude.</li>
   </ul>
   <aside class="notes">The acronym MACHO was coined as a joke reply to WIMP.
-    Candidates range from axions (mc² ~ 10⁻⁵ eV) to primordial black holes (up to 10⁵ M☉): 76 orders of magnitude in mass. A measure of our ignorance.
+    The 76 orders of magnitude: from axions (mc² ~ 10⁻⁵ eV) to primordial black holes (up to 10⁵ M☉). A measure of our ignorance.
     Neutrinos: the cosmic neutrino background has 3.36×10⁸ m⁻³ (3/11 of the photons per flavour); Ωdm,0 εc,0/nν = 0.262 × 4870 MeV m⁻³ / 3.36×10⁸ m⁻³ ≈ 3.8 eV. They would also be hot dark matter, which smooths out small structures.</aside>
 </section>
 
@@ -538,7 +637,7 @@
   <ul>
     <li>Next lecture: <strong>tomorrow</strong>, Friday 4 December: the cosmic microwave background</li>
     <li>Read <strong>Ryden chapter 8</strong> (sections 8.1–8.3)</li>
-    <li><em>Problem set 5</em> is due <strong>Thursday 10 December</strong>, in Canvas</li>
+    <li><a href="https://canvas.su.se/courses/12102/modules/items/204296" target="_blank"><em>Problem set 5</em></a> is due <strong>Thursday 10 December</strong>, in Canvas</li>
     <li>Literature review: the written report is due <strong>Tuesday 15 December</strong></li>
   </ul>
 </section>

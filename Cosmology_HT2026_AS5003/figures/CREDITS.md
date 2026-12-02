@@ -59,9 +59,7 @@ Most were taken from Sambit's Keynote decks (Lecture 1: `Lecture1_26Nov03.key`, 
 | `coma-cluster-optical.jpg`, `coma-cluster-optical-xray.jpg` | The Coma cluster in visible light, and with its X-rays | from the 2022 Keynote, source not recorded (probably SDSS and ROSAT/Chandra, as Ryden Figs. 7.2–7.3) | check |
 | `vera-rubin-portrait.jpg` | Vera Rubin | from the 2022 Keynote, source not recorded | check |
 | `zwicky-portrait.jpg` | Fritz Zwicky | Caltech Archives (from the 2022 Keynote) | check |
-| `rotation-curve-m33.jpg` | Rotation curve of M33 | Mario De Leo, Wikimedia Commons, *Rotation curve of spiral galaxy Messier 33 (Triangulum).png* (CC BY-SA 4.0) | credit |
 | `abell-370-hubble.jpg` | Galaxy cluster Abell 370, Hubble Frontier Fields | NASA, ESA, J. Lotz and the HFF Team (STScI) | free |
-| `smacs-0723-hubble-jwst.jpg` | SMACS 0723 seen by Hubble and JWST | NASA, ESA, CSA, STScI (screenshot of the side-by-side comparison, 2022 Keynote) | credit |
 | `illustris-dark-matter-gas.jpg`, `illustris-hudf-real-simulated.jpg` | Illustris simulation: dark matter and gas; real vs simulated deep field | Illustris Collaboration (illustris-project.org); HUDF: NASA, ESA | credit |
 | `holmdel-horn-antenna.jpg` | The Holmdel horn antenna of Penzias and Wilson | NASA, via Wikimedia Commons, *Horn Antenna-in Holmdel, New Jersey.jpeg* (public domain) | free |
 | `cobe-dmr-maps.png` | COBE/DMR sky maps: monopole, dipole, fluctuations | NASA / COBE Science Team (screenshot from the 2021 Keynote) | free |
