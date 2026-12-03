@@ -64,3 +64,5 @@ Most were taken from Sambit's Keynote decks (Lecture 1: `Lecture1_26Nov03.key`, 
 | `holmdel-horn-antenna.jpg` | The Holmdel horn antenna of Penzias and Wilson | NASA, via Wikimedia Commons, *Horn Antenna-in Holmdel, New Jersey.jpeg* (public domain) | free |
 | `cobe-dmr-maps.png` | COBE/DMR sky maps: monopole, dipole, fluctuations | NASA / COBE Science Team (screenshot from the 2021 Keynote) | free |
 | `wmap-9yr-ilc-map.jpg` | WMAP nine-year CMB map (ILC) | NASA / WMAP Science Team | free |
+| `xenon1t-limits.png` | XENON1T upper limits on the WIMP–nucleon cross section (Fig. 4, caption cropped) | XENON Collaboration (2017), PRL 119, 181301, via Wikimedia Commons *XENON1T.png* (CC BY 4.0) | credit |
+| `fermi-gamma-sky.jpg` | Fermi LAT 12-year all-sky gamma-ray map | NASA/DOE/Fermi LAT Collaboration; NASA SVS 14090, via Wikimedia Commons (public domain) | free |

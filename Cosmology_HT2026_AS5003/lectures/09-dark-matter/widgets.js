@@ -68,13 +68,9 @@ const vDisk = (R) => Math.sqrt((G * disk.M * (1 - (1 + R / disk.Rs) * Math.exp(-
 const radii = [0.001, 0.01, 0.03, ...d3.range(0.1, 46.01, 0.1)];
 
 const widgets = {
-  // the (Ωm,0, ΩΛ,0) plane of Lecture 7 with the Benchmark Model; data-cmb adds the band the CMB
-  // allows (a schematic: close to flat), which cuts the supernova region at Ωm,0 ≈ 0.3
+  // the (Ωm,0, ΩΛ,0) plane of Lecture 7 with the Benchmark Model
   plane: (box) => {
     const C = colours(), extra = [];
-    if ("cmb" in box.dataset) extra.push(
-      Plot.line([[0, 1], [1.5, -0.5]], { stroke: C.violet, strokeWidth: 12, strokeOpacity: 0.4 }),
-      Plot.text([[0.95, 0.05]], { text: () => "CMB", fill: C.violet, fontWeight: 700, rotate: 38, dy: -14 }));
     extra.push(Plot.dot([[benchmark.Om, benchmark.OL]], { symbol: "star", r: 6.5, fill: C.gold, stroke: C.bg, strokeWidth: 1 }));
     box.replaceChildren(snPlane(C, { font: css("--f-ui"), width: +(box.dataset.w ?? 400), height: +(box.dataset.h ?? 440), extra }));
   },
@@ -138,7 +134,7 @@ const widgets = {
         Plot.ruleX([disk.Rs], { stroke: C.ink_soft, strokeDasharray: "4 4" }),
         Plot.text([[disk.Rs, 190]], { text: () => "R", dx: 6, textAnchor: "start", fill: C.ink_soft, fontWeight: 700, fontSize: 18, fontStyle: "italic" }),
         Plot.text([[disk.Rs, 190]], { text: () => "s", dx: 18, dy: 5, textAnchor: "start", fill: C.ink_soft, fontWeight: 700, fontSize: 13, fontStyle: "italic" }),
-        Plot.line(radii, { x: (R) => R, y: vDisk, stroke: C.gold, strokeWidth: 3 }),
+        Plot.line(radii, { x: (R) => R, y: vDisk, stroke: C.gold, strokeWidth: 3, strokeDasharray: "7 5", strokeOpacity: 0.9 }),
         Plot.text([[32, 88]], { text: () => "expected: Keplerian fall", fill: C.gold, fontWeight: 700, fontSize: 18 }),
       ],
     }, C.ink)));
@@ -170,6 +166,29 @@ const widgets = {
     if ("steps" in box.dataset) showSteps(box);
   },
 
+  // MOND for NGC 3198: the same disk as before (2.6e10 M☉, no halo), with μ(a/a0) a = aN (g, g0 on the slide) and the
+  // simple interpolation μ(x) = x/(1 + x), so a = (aN/2)(1 + √(1 + 4a0/aN)). a0 = 1.2e-10 m/s² is
+  // 3700 (km/s)²/kpc. Step 0: data and Newton (dashed); step 1: MOND.
+  mond: (box) => {
+    const C = colours(), a0 = 3700;
+    const vMond = (R) => { const aN = vDisk(R) ** 2 / R; return Math.sqrt((aN / 2) * (1 + Math.sqrt(1 + (4 * a0) / aN)) * R); };
+    const st = (i) => ("steps" in box.dataset ? `step-${i}` : undefined);
+    box.replaceChildren(Plot.plot(withAxes({
+      width: +(box.dataset.w ?? 520), height: +(box.dataset.h ?? 380), marginLeft: 50, marginBottom: 46, marginTop: 32, marginRight: 20, style: style(C),
+      x: { domain: [0, 46], label: "distance from the centre R (kpc) →", labelAnchor: "right", labelArrow: "none" },
+      y: { domain: [0, 200], label: "↑ rotation speed v (km/s)", labelAnchor: "top", labelArrow: "none" },
+      marks: [
+        Plot.ruleX(ngc3198, { x: (d) => d[0], y1: (d) => d[1] - d[2], y2: (d) => d[1] + d[2], stroke: C.ink_soft }),
+        Plot.dot(ngc3198, { x: (d) => d[0], y: (d) => d[1], r: 3.5, fill: C.ink }),
+        Plot.line(radii, { x: (R) => R, y: vDisk, stroke: C.gold, strokeWidth: 3, strokeDasharray: "7 5", strokeOpacity: 0.9 }),
+        Plot.text([[32, 88]], { text: () => "Newton, from the light", fill: C.gold, fontWeight: 700, fontSize: 18 }),
+        Plot.line(radii.slice(1), { x: (R) => R, y: vMond, stroke: C.violet, strokeWidth: 3, className: st(1) }),
+        Plot.text([[36, 178]], { text: () => "MOND", fill: C.violet, fontWeight: 700, fontSize: 18, className: st(1) }),
+      ],
+    }, C.ink)));
+    if ("steps" in box.dataset) showSteps(box);
+  },
+
   // the initial mass function of Ryden Fig. 7.1 (Chabrier): log-normal below 1 M☉ (Mc = 0.2, σ = 0.5),
   // power law M^−2.3 above, joined at 1 M☉; the mass ranges of the spectral types and brown dwarfs
   imf: (box) => {
@@ -189,23 +208,6 @@ const widgets = {
       y: { type: "log", domain: [1e-4, 100], tickFormat: pow, label: "↑ number of stars per unit mass, χ(M)", labelAnchor: "top", labelArrow: "none" },
       marks,
     }, C.ink)));
-  },
-
-  // microlensing: a compact lens (mass data-k="lgM", log10 of M/M☉) passes in front of a star at
-  // closest distance u0 (data-k="u0", in Einstein radii). Magnification A = (u² + 2)/(u √(u² + 4)); the
-  // time to cross the Einstein radius is 90 days (M/M☉)^½ (Ryden eq. 7.47, halfway to the LMC, 200 km/s)
-  microlens: (box, s) => {
-    const C = colours(), M = 10 ** s.lgM, tE = 90 * Math.sqrt(M), u0 = s.u0;
-    const A = (t) => { const u = Math.hypot(u0, t / tE); return (u * u + 2) / (u * Math.sqrt(u * u + 4)); };
-    const ts = d3.range(-200, 200.001, 0.5);
-    box.replaceChildren(Plot.plot(withAxes({
-      width: +(box.dataset.w ?? 520), height: +(box.dataset.h ?? 340), marginLeft: 56, marginBottom: 46, marginTop: 32, marginRight: 20, style: style(C),
-      x: { domain: [-200, 200], label: "time from closest approach (days) →", labelAnchor: "right", labelArrow: "none" },
-      y: { domain: [0, 11], label: "↑ brightness of the star (× normal)", labelAnchor: "top", labelArrow: "none" },
-      marks: [Plot.ruleY([1], { stroke: C.ink_soft, strokeDasharray: "4 4" }),
-        Plot.line(ts, { x: (t) => t, y: (t) => Math.min(A(t), 11), stroke: C.accent, strokeWidth: 3, clip: true })],
-    }, C.ink)));
-    fill(box, { M: M >= 0.1 ? M.toFixed(M >= 1 ? 0 : 1) : M.toFixed(3), u0: u0.toFixed(2), peak: A(0).toFixed(1), days: (2 * tE).toFixed(0) });
   },
 
   // the energy content of the Benchmark Model today as a pie: Λ, dark matter and baryons (radiation,
@@ -323,6 +325,63 @@ const widgets = {
     raf = requestAnimationFrame(frame);
   },
 
+  // the Bullet Cluster, animated: two clusters fly through each other. The dark matter (blue) and the
+  // galaxies (dots) barely interact and pass straight through; the hot gas (red) collides, is slowed
+  // down and stays near the middle. Loops while its slide is shown; the PDF gets the final frame.
+  bullet: (box) => {
+    box._stop?.();
+    const C = colours(), W = +(box.dataset.w ?? 520), H = +(box.dataset.h ?? 300), pdf = /print-pdf/.test(location.search);
+    const dpr = window.devicePixelRatio || 1, cv = document.createElement("canvas");
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = `${W}px`; cv.style.height = `${H}px`;
+    const g = cv.getContext("2d"); g.scale(dpr, dpr);
+    const font = (px, w = 600) => `${w} ${px}px ${css("--f-ui")}`;
+    const blob = (x, y, rx, ry, colour, alpha) => {
+      const grad = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+      grad.addColorStop(0, d3.color(colour).copy({ opacity: alpha }).formatRgb());
+      grad.addColorStop(1, d3.color(colour).copy({ opacity: 0 }).formatRgb());
+      g.save(); g.translate(x, y); g.scale(rx, ry); g.fillStyle = grad;
+      g.beginPath(); g.arc(0, 0, 1, 0, 2 * Math.PI); g.fill(); g.restore();
+    };
+    // the main cluster (left, bigger) and the "bullet" (right, smaller); galaxies at fixed offsets
+    const rng = d3.randomLcg(3), cy = H / 2 + 14;
+    const clusters = [{ dir: 1, r: 62, n: 22 }, { dir: -1, r: 42, n: 12 }].map((c) => ({
+      ...c, gals: d3.range(c.n).map(() => { const r = c.r * 0.7 * Math.sqrt(rng()), th = 2 * Math.PI * rng(); return [r * Math.cos(th), r * Math.sin(th)]; }),
+    }));
+    // s from 0 to 1: the dark matter moves at constant speed; the gas follows until the clusters touch,
+    // then moves at a third of the speed
+    const xDM = (c, s) => W / 2 - c.dir * (W * 0.34) * (1 - 2 * s);
+    const xGas = (c, s) => { const x = xDM(c, s), touch = W / 2 - c.dir * 50, past = c.dir * (x - touch); return past > 0 ? touch + c.dir * past * 0.3 : x; };
+    const draw = (s) => {
+      g.clearRect(0, 0, W, H);
+      for (const c of clusters) blob(xDM(c, s), cy, c.r * 1.3, c.r * 1.3, C.cool, 0.75);
+      for (const c of clusters) {
+        const squash = Math.max(0.7, 1 - 0.3 * Math.min(1, Math.abs(xGas(c, s) - xDM(c, s)) / 90));
+        blob(xGas(c, s), cy, c.r * squash, c.r * 1.05, C.hot, 0.8);
+      }
+      g.fillStyle = C.ink;
+      for (const c of clusters) for (const [dx, dy] of c.gals) { g.beginPath(); g.arc(xDM(c, s) + dx, cy + dy, 3, 0, 2 * Math.PI); g.fill(); }
+      // legend
+      g.font = font(16); g.textAlign = "left";
+      [["dark matter (from lensing)", C.cool], ["hot gas (X-rays)", C.hot], ["galaxies", C.ink]].forEach(([label, col], i) => {
+        const x = 4 + [0, 246, 406][i];
+        g.fillStyle = col; g.beginPath(); g.arc(x + 7, 16, 7, 0, 2 * Math.PI); g.fill();
+        g.fillStyle = C.ink; g.fillText(label, x + 20, 22);
+      });
+    };
+    let raf, last, t = 0;
+    const period = 7, hold = 2;
+    const frame = (ms) => {
+      raf = requestAnimationFrame(frame);
+      if (pdf) { if (!last) { draw(1); last = 1; } return; }
+      if (!box.closest("section").classList.contains("present")) { last = undefined; t = 0; return; }
+      const dt = last ? Math.min((ms - last) / 1000, 0.05) : 0; last = ms; t = (t + dt) % (period + hold);
+      draw(Math.min(t / period, 1));
+    };
+    box._stop = () => cancelAnimationFrame(raf);
+    box.replaceChildren(cv);
+    raf = requestAnimationFrame(frame);
+  },
+
   // the matter census of this lecture as bars of Ω0, from the stars up to all the matter (Benchmark),
   // split into baryons and dark matter, and Λ. With data-steps, one row per click.
   census: (box) => {
@@ -330,7 +389,7 @@ const widgets = {
     const rows = [
       { y: "stars", parts: [[0, 0.003, C.gold]], text: "Ω★ ≈ 0.003" },
       { y: "baryons", parts: [[0, 0.048, C.gold]], text: "Ωbary ≈ 0.048" },
-      { y: "clusters", parts: [[0, 0.2, C.cool]], text: "Ωclus ≳ 0.2" },
+      { y: "clusters", parts: [[0, 0.03, C.gold], [0.03, 0.2, C.accent]], text: "Ωclus ≳ 0.2: mostly dark matter" },
       { y: "all matter", parts: [[0, 0.048, C.gold], [0.048, 0.31, C.accent]], text: "Ωm ≈ 0.31: 0.05 baryons + 0.26 dark matter" },
       { y: "Λ", parts: [[0, 0.69, C.good]], text: "ΩΛ ≈ 0.69" },
     ];

@@ -430,10 +430,10 @@
   <h2>The mass of clusters</h2>
   <ul>
     <li>The hot gas is still there: without dark matter to hold it, it would have escaped long ago.</li>
-    <li class="fragment">Adding up all the mass in clusters gives a <strong>lower limit</strong> on $\Omega_{m,0}$:
-      $$\Omega_{\text{clus},0} \approx 0.2$$</li>
+    <li class="fragment">Adding up all the mass in clusters, <strong>mostly dark matter</strong>, gives a <strong>lower limit</strong> on $\Omega_{m,0}$:
+      $$\Omega_{\text{clus},0} \gtrsim 0.2$$</li>
   </ul>
-  <aside class="notes">A lower limit because any matter spread smoothly between the clusters is not counted.
+  <aside class="notes">Ωclus,0 counts all the matter in clusters, dark and baryonic; only about a sixth of it is baryons (mostly the hot gas). A lower limit because any matter spread smoothly between the clusters is not counted.
     If asked: the hot gas gives a third, independent mass. Its pressure pushes out, gravity pulls in (hydrostatic equilibrium, like Earth's atmosphere): dP/dr = −GM(r)ρ/r², with P = ρkT/μ, gives M(r) = −(kT r/Gμ)(d ln ρ/d ln r + d ln T/d ln r) (Ryden eq. 7.41), with T and ρ(r) from the X-rays. For Coma, 1.3×10¹⁵ M☉ within 4 Mpc: it agrees with the virial mass.</aside>
 </section>
 
@@ -445,12 +445,12 @@
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
       <ul>
-        <li>Mass bends light. A light ray passing a mass $M$ at impact parameter $b$ is deflected by $$\alpha = \frac{4GM}{c^2b}$$</li>
-        <li class="fragment">The Sun: $\alpha = 1.7''$, confirmed at the 1919 eclipse.</li>
-        <li class="fragment">A cluster of galaxies bends the light of galaxies behind it into <strong>arcs</strong> and <strong>multiple images</strong>. Their positions give the total mass, <strong>dark or not</strong>.</li>
+        <li>Mass bends light (general relativity). A mass $M$ at distance $xd$, with a source right behind it at distance $d$: we see a ring of angular radius (the <strong>Einstein radius</strong>) $$\theta_E = \left(\frac{4GM}{c^2}\,\frac{1-x}{xd}\right)^{1/2}$$</li>
+        <li class="fragment">First seen with the Sun as the lens, at the 1919 total solar eclipse: it made Einstein and general relativity famous.</li>
       </ul>
     </div>
-    <svg viewBox="0 0 460 280" style="width: 460px; height: auto;" aria-label="Light from a distant galaxy bends around a cluster; the observer sees two images of the galaxy">
+    <svg viewBox="0 0 460 345" style="width: 460px; height: auto;" aria-label="Light from a distant galaxy bends around a cluster; the observer sees two images of the galaxy. The lens is at distance xd from us, the galaxy at distance d">
+      <defs><marker id="lens-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" style="fill: var(--ink-soft);"/></marker></defs>
       <circle cx="230" cy="140" r="62" style="fill: var(--accent); fill-opacity: 0.15; stroke: var(--accent); stroke-width: 2;"/>
       <g style="fill: var(--gold);"><ellipse cx="215" cy="125" rx="9" ry="5"/><ellipse cx="243" cy="150" rx="8" ry="5"/><ellipse cx="226" cy="160" rx="6" ry="4"/><ellipse cx="248" cy="122" rx="6" ry="4"/></g>
       <text x="230" y="225" text-anchor="middle" style="fill: var(--accent); font: 600 15px var(--f-ui);">cluster + dark matter</text>
@@ -464,11 +464,17 @@
       <text x="40" y="168" text-anchor="middle" style="fill: var(--hot); font: 600 15px var(--f-ui);">galaxy</text>
       <text x="62" y="22" style="fill: var(--ink-soft); font: 15px var(--f-ui);">image</text>
       <text x="62" y="272" style="fill: var(--ink-soft); font: 15px var(--f-ui);">image</text>
+      <g style="stroke: var(--ink-soft); stroke-width: 1;"><line x1="40" y1="285" x2="40" y2="335"/><line x1="230" y1="285" x2="230" y2="305"/><line x1="420" y1="285" x2="420" y2="335"/></g>
+      <line x1="232" y1="300" x2="418" y2="300" style="stroke: var(--ink-soft); stroke-width: 1.5;" marker-start="url(#lens-arr)" marker-end="url(#lens-arr)"/>
+      <text x="325" y="293" text-anchor="middle" style="fill: var(--ink); font: italic 600 17px var(--f-ui);">xd</text>
+      <line x1="42" y1="330" x2="418" y2="330" style="stroke: var(--ink-soft); stroke-width: 1.5;" marker-start="url(#lens-arr)" marker-end="url(#lens-arr)"/>
+      <text x="135" y="323" text-anchor="middle" style="fill: var(--ink); font: italic 600 17px var(--f-ui);">d</text>
       <circle cx="420" cy="140" r="7" style="fill: var(--ink);"/>
       <text x="420" y="168" text-anchor="middle" style="fill: var(--ink); font: 600 15px var(--f-ui);">us</text>
     </svg>
   </div>
-  <aside class="notes">The deflection is twice the Newtonian value: general relativity. Einstein's prediction of 1.7″ for a ray grazing the Sun was confirmed by Eddington's eclipse expedition in 1919.
+  <aside class="notes">Where θE comes from: a ray passing a mass at impact parameter b is bent by 4GM/(c²b), twice the Newtonian value. For a source right behind the lens the ray passes at b = θE·xd, and the bend shifts it on the sky by (4GM/c²b)(1 − x); setting this equal to θE gives the formula.
+    1919: Eddington's eclipse expedition measured the shift of stars near the Sun, 1.7″ at the Sun's edge, as Einstein had predicted. No ring: the Sun's Einstein radius (~40″) is inside its 16′ disk.
     For a cluster of 10¹⁴ M☉ at ~500 Mpc lensing a galaxy at ~1000 Mpc, the Einstein radius is about 0.5 arcmin (Ryden eq. 7.48): large enough to see arcs.
     Lensing masses agree with the virial and X-ray masses.</aside>
 </section>
@@ -476,98 +482,114 @@
 <section id="lensing-clusters" data-text-size="0.85">
   <p class="kicker">There must be more matter!</p>
   <h2>Lensing by clusters</h2>
+  <p>A cluster bends the light of galaxies behind it into <strong>arcs</strong> and <strong>multiple images</strong>. Their positions give the total mass, <strong>dark or not</strong>.</p>
   <figure style="margin: 0; text-align: center;">
-    <img class="photo" src="../../figures/abell-370-hubble.jpg" alt="The galaxy cluster Abell 370, with stretched arcs of background galaxies" style="height: 440px; width: auto;">
-    <p class="credit">Abell 370 (Hubble): more than 100 background galaxies have multiple images, which map the mass of the cluster. NASA, ESA, J. Lotz and the HFF Team (STScI)</p>
+    <img class="photo" src="../../figures/abell-370-hubble.jpg" alt="The galaxy cluster Abell 370, with stretched arcs of background galaxies" style="height: 380px; width: auto;">
+    <p class="credit">Abell 370 (Hubble): more than 100 background galaxies have multiple images. NASA, ESA, J. Lotz and the HFF Team (STScI)</p>
   </figure>
-  <aside class="notes">The arcs are not oddly shaped galaxies in the cluster: they are background galaxies, stretched and multiplied by the cluster's mass. The longest arc is nicknamed "the Dragon".</aside>
+  <aside class="notes">The arcs are not oddly shaped galaxies in the cluster: they are background galaxies, stretched and multiplied by the cluster's mass. The longest arc is nicknamed "the Dragon".
+    Lensing is also a tool beyond dark matter: the time delays between the four images of the lensed type Ia supernova iPTF16geu (Goobar et al. 2017, Science, led from Stockholm) depend on the distances, so lensed supernovae and quasars can measure H0.</aside>
 </section>
 
 <!-- ============ What is the dark matter? ============ -->
 
-<section id="candidates" data-text-size="0.9">
+<section id="candidates" data-text-size="0.8">
   <p class="kicker">What is the dark matter?</p>
   <h2>Some candidates</h2>
   <p>"Dark" only means that it does not emit (or absorb) light.</p>
   <ul>
-    <li class="fragment"><strong>MACHOs</strong>, MAssive Compact Halo Objects: brown dwarfs, free-floating planets, black holes… Baryonic, or black holes.</li>
-    <li class="fragment"><strong>WIMPs</strong>, Weakly Interacting Massive Particles: an undiscovered elementary particle, felt only through gravity and the weak force.</li>
-    <li class="fragment"><strong>Neutrinos?</strong> They exist and have mass, but to be all the dark matter they would need <span style="white-space: nowrap;">$m_\nu c^2 \approx 3.8$ eV</span>. Measured: $0.019 < m_\nu c^2 < 0.1$ eV, so less than 3% of the dark matter.</li>
-    <li class="fragment">And many more: axions, sterile neutrinos, … with masses spread over some 76 orders of magnitude.</li>
+    <li class="fragment"><strong>MACHOs</strong> (MAssive Compact Halo Objects): cold white dwarfs, brown dwarfs, black holes… Most are made of baryons, so they fit within $\Omega_{\text{bary},0} \approx 0.048$: not enough. Only <em>primordial</em> black holes, made directly from the dense early universe, escape this limit.</li>
+    <li class="fragment"><strong>WIMPs</strong> (Weakly Interacting Massive Particles): an undiscovered elementary particle, felt only through gravity and the weak force.</li>
+    <li class="fragment"><strong>Neutrinos?</strong> They exist and have mass, and the Big Bang left $n_\nu = 3.36\times10^8\ \text{m}^{-3}$ of them, so
+      $$\Omega_{\nu,0} = \frac{n_\nu\, m_\nu c^2}{\varepsilon_{c,0}}$$
+      To be all the dark matter, $\Omega_{\text{dm},0} = \Omega_{m,0} - \Omega_{\text{bary},0} \approx 0.26$, they would need <span style="white-space: nowrap;">$m_\nu c^2 \approx 3.8$ eV.</span><br>Measured: $0.019 < m_\nu c^2 < 0.1$ eV, so $\Omega_{\nu,0} < 0.007$: less than 3% of the dark matter.</li>
+    <li class="fragment">And many more: <strong>axions</strong>, <strong>sterile neutrinos</strong>, … with masses spread over some 76 orders of magnitude.</li>
   </ul>
   <aside class="notes">The acronym MACHO was coined as a joke reply to WIMP.
+    Primordial black holes would form before Big Bang nucleosynthesis (first few minutes), so they are not counted in Ωbary,0, which BBN and the CMB measure.
     The 76 orders of magnitude: from axions (mc² ~ 10⁻⁵ eV) to primordial black holes (up to 10⁵ M☉). A measure of our ignorance.
-    Neutrinos: the cosmic neutrino background has 3.36×10⁸ m⁻³ (3/11 of the photons per flavour); Ωdm,0 εc,0/nν = 0.262 × 4870 MeV m⁻³ / 3.36×10⁸ m⁻³ ≈ 3.8 eV. They would also be hot dark matter, which smooths out small structures.</aside>
+    Neutrinos (Ryden eqs. 7.49–7.53): the cosmic neutrino background has 3/11 of the CMB photon density per flavour, 3 × (3/11) × 4.108×10⁸ = 3.36×10⁸ m⁻³ (more on relic neutrinos in the coming lectures). mνc² = Ωdm,0 εc,0/nν = 0.262 × 4870 MeV m⁻³ / 3.36×10⁸ m⁻³ ≈ 3.8 eV. With 0.019–0.1 eV: 0.0013 < Ων,0 < 0.007, and 0.007/0.262 ≈ 3%. They would also be hot dark matter, which smooths out small structures.
+    That neutrinos have mass comes from oscillations (Nobel 2015, Kajita & McDonald); the lower bound 0.019 eV is from oscillations, the upper bound from cosmology and KATRIN. Other neutrino Nobels: 2002 (Davis, Koshiba: solar and supernova neutrinos); 2026 (Halzen, IceCube: high-energy astrophysical neutrinos, not masses).</aside>
 </section>
 
-<section id="microlensing" data-text-size="0.8">
+<section id="microlensing" data-text-size="0.85">
   <p class="kicker">What is the dark matter?</p>
   <h2>Searching for MACHOs: microlensing</h2>
-  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
-    <div>
-      <ul>
-        <li>A MACHO passing in front of a star in the Large Magellanic Cloud makes it <strong>brighter</strong> for a while: too small to resolve, but we see the flux change.</li>
-        <li class="fragment">The event lasts about $90\ \text{days}\,(M/M_\odot)^{1/2}$. Monitor millions of stars: even with a halo of MACHOs, only $\sim 5\times10^{-7}$ of them are lensed at any time.</li>
-        <li class="fragment"><strong>Result:</strong> too few events. At most 8% of the halo is in MACHOs; no brown dwarfs or planets. The dark matter is <strong>not mainly MACHOs</strong>.</li>
-      </ul>
-    </div>
-    <div>
-      <div class="w-fig" data-widget="microlens" data-w="500" data-h="320"></div>
-      <label class="olbers-label">Lens mass = <span data-v="M"></span> $M_\odot$</label>
-      <input class="olbers-slider" data-k="lgM" type="range" min="-3" max="1" step="0.05" value="0" aria-label="log10 of the lens mass">
-      <label class="olbers-label">Closest approach = <span data-v="u0"></span> Einstein radii</label>
-      <input class="olbers-slider" data-k="u0" type="range" min="0.1" max="1.5" step="0.01" value="0.3" aria-label="closest approach">
-      <p class="w-out olbers-out">Peak: <span data-v="peak"></span> × brighter, for about <span data-v="days"></span> days</p>
-    </div>
+  <div class="cols" style="grid-template-columns: auto 1fr; gap: 40px; align-items: center;">
+    <svg viewBox="0 0 540 430" style="width: 610px; height: auto;" aria-label="Three moments: a MACHO moves across the line of sight to a star; in the middle its gravity bends the star's light towards Earth and the star's brightness peaks">
+      <defs>
+        <marker id="ml-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--cool);"/></marker>
+        <marker id="ml-arrow-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--gold);"/></marker>
+      </defs>
+      <circle cx="110" cy="45" r="18" style="fill: var(--gold); fill-opacity: 0.2;"/>
+      <circle cx="110" cy="45" r="9" style="fill: var(--gold);"/>
+      <line x1="97.9" y1="52.0" x2="80.6" y2="62.0" style="stroke: var(--gold); stroke-width: 2; stroke-opacity: 0.7;"/><line x1="103.0" y1="57.1" x2="93.0" y2="74.4" style="stroke: var(--gold); stroke-width: 2; stroke-opacity: 0.7;"/><line x1="110.0" y1="59.0" x2="110.0" y2="79.0" style="stroke: var(--gold); stroke-width: 2; stroke-opacity: 0.7;"/><line x1="117.0" y1="57.1" x2="127.0" y2="74.4" style="stroke: var(--gold); stroke-width: 2; stroke-opacity: 0.7;"/><line x1="122.1" y1="52.0" x2="139.4" y2="62.0" style="stroke: var(--gold); stroke-width: 2; stroke-opacity: 0.7;"/>
+      <circle cx="280" cy="45" r="24" style="fill: var(--gold); fill-opacity: 0.35;"/>
+      <circle cx="280" cy="45" r="9" style="fill: var(--gold);"/>
+      
+      <circle cx="450" cy="45" r="18" style="fill: var(--gold); fill-opacity: 0.2;"/>
+      <circle cx="450" cy="45" r="9" style="fill: var(--gold);"/>
+      <line x1="437.9" y1="52.0" x2="420.6" y2="62.0" style="stroke: var(--gold); stroke-width: 2; stroke-opacity: 0.7;"/><line x1="443.0" y1="57.1" x2="433.0" y2="74.4" style="stroke: var(--gold); stroke-width: 2; stroke-opacity: 0.7;"/><line x1="450.0" y1="59.0" x2="450.0" y2="79.0" style="stroke: var(--gold); stroke-width: 2; stroke-opacity: 0.7;"/><line x1="457.0" y1="57.1" x2="467.0" y2="74.4" style="stroke: var(--gold); stroke-width: 2; stroke-opacity: 0.7;"/><line x1="462.1" y1="52.0" x2="479.4" y2="62.0" style="stroke: var(--gold); stroke-width: 2; stroke-opacity: 0.7;"/>
+      <path d="M 280 58 Q 224 150 276 238" style="fill: none; stroke: var(--gold); stroke-width: 2.5; marker-end: url(#ml-arrow-g);"/>
+      <path d="M 280 58 Q 336 150 284 238" style="fill: none; stroke: var(--gold); stroke-width: 2.5; marker-end: url(#ml-arrow-g);"/>
+      <circle cx="70" cy="140" r="16" style="fill: var(--ink-soft); fill-opacity: 0.15;"/>
+      <circle cx="70" cy="140" r="6" style="fill: var(--ink);"/>
+      <line x1="82" y1="140" x2="104" y2="140" style="stroke: var(--cool); stroke-width: 2.5; marker-end: url(#ml-arrow);"/>
+      <circle cx="280" cy="140" r="16" style="fill: var(--ink-soft); fill-opacity: 0.15;"/>
+      <circle cx="280" cy="140" r="6" style="fill: var(--ink);"/>
+      <line x1="292" y1="140" x2="314" y2="140" style="stroke: var(--cool); stroke-width: 2.5; marker-end: url(#ml-arrow);"/>
+      <circle cx="490" cy="140" r="16" style="fill: var(--ink-soft); fill-opacity: 0.15;"/>
+      <circle cx="490" cy="140" r="6" style="fill: var(--ink);"/>
+      <line x1="502" y1="140" x2="524" y2="140" style="stroke: var(--cool); stroke-width: 2.5; marker-end: url(#ml-arrow);"/>
+      <circle cx="110" cy="250" r="7" style="fill: var(--accent);"/>
+      <circle cx="280" cy="250" r="7" style="fill: var(--accent);"/>
+      <circle cx="450" cy="250" r="7" style="fill: var(--accent);"/>
+      <text x="16" y="50" style="fill: var(--ink-soft); font: 600 15px var(--f-ui);">star</text>
+      <text x="16" y="174" style="fill: var(--ink-soft); font: 600 15px var(--f-ui);">MACHO</text>
+      <text x="96" y="255" text-anchor="end" style="fill: var(--ink-soft); font: 600 15px var(--f-ui);">Earth</text>
+      <text x="342" y="150" style="fill: var(--gold); font: 600 15px var(--f-ui);">light bent</text>
+      <line x1="56" y1="400" x2="510" y2="400" style="stroke: var(--ink-soft); stroke-width: 1.5;"/>
+      <line x1="56" y1="400" x2="56" y2="285" style="stroke: var(--ink-soft); stroke-width: 1.5;"/>
+      <path d="M 60,393.9 L 64,393.9 L 68,393.8 L 72,393.7 L 76,393.6 L 80,393.6 L 84,393.5 L 88,393.4 L 92,393.3 L 96,393.2 L 100,393.0 L 104,392.9 L 108,392.8 L 112,392.6 L 116,392.4 L 120,392.2 L 124,392.0 L 128,391.8 L 132,391.6 L 136,391.3 L 140,391.0 L 144,390.7 L 148,390.4 L 152,390.0 L 156,389.6 L 160,389.2 L 164,388.7 L 168,388.2 L 172,387.6 L 176,386.9 L 180,386.2 L 184,385.4 L 188,384.5 L 192,383.5 L 196,382.4 L 200,381.1 L 204,379.7 L 208,378.2 L 212,376.4 L 216,374.5 L 220,372.2 L 224,369.7 L 228,366.8 L 232,363.6 L 236,359.9 L 240,355.6 L 244,350.8 L 248,345.4 L 252,339.3 L 256,332.5 L 260,325.2 L 264,317.6 L 268,310.3 L 272,304.1 L 276,299.8 L 280,298.2 L 284,299.8 L 288,304.1 L 292,310.3 L 296,317.6 L 300,325.2 L 304,332.5 L 308,339.3 L 312,345.4 L 316,350.8 L 320,355.6 L 324,359.9 L 328,363.6 L 332,366.8 L 336,369.7 L 340,372.2 L 344,374.5 L 348,376.4 L 352,378.2 L 356,379.7 L 360,381.1 L 364,382.4 L 368,383.5 L 372,384.5 L 376,385.4 L 380,386.2 L 384,386.9 L 388,387.6 L 392,388.2 L 396,388.7 L 400,389.2 L 404,389.6 L 408,390.0 L 412,390.4 L 416,390.7 L 420,391.0 L 424,391.3 L 428,391.6 L 432,391.8 L 436,392.0 L 440,392.2 L 444,392.4 L 448,392.6 L 452,392.8 L 456,392.9 L 460,393.0 L 464,393.2 L 468,393.3 L 472,393.4 L 476,393.5 L 480,393.6 L 484,393.6 L 488,393.7 L 492,393.8 L 496,393.9 L 500,393.9" style="fill: none; stroke: var(--gold); stroke-width: 3;"/>
+      <text x="510" y="422" text-anchor="end" style="fill: var(--ink-soft); font: 14px var(--f-ui);">time →</text>
+      <text x="44" y="290" text-anchor="end" transform="rotate(-90 44 290)" style="fill: var(--ink-soft); font: 14px var(--f-ui);">brightness →</text>
+    </svg>
+    <ul>
+      <li>A MACHO in the halo of our Galaxy passes in front of a star in the Large Magellanic Cloud.</li>
+      <li>Its gravity bends the star's light towards us: the star <strong>briefly gets brighter</strong>, then back to normal.</li>
+      <li class="fragment">Millions of stars monitored for years: too few events. The halo is <strong>not mainly MACHOs</strong>.</li>
+    </ul>
   </div>
-  <aside class="notes">Einstein radius θE = (4GM/c² · (1 − x)/(xd))^½ ≈ 4×10⁻⁴ arcsec for 1 M☉ halfway to the LMC (Ryden eq. 7.46): unresolvable. The light curve is symmetric and achromatic, which tells it apart from variable stars.
-    Lighter lenses give shorter events: Jupiter mass (10⁻³ M☉) about 3 days.
-    MACHO, EROS and OGLE surveys in the 1990s–2000s.</aside>
+  <aside class="notes">Too small to resolve: the Einstein radius is about 4×10⁻⁴ arcsec for 1 M☉ halfway to the LMC (Ryden eq. 7.46); we only see the flux change. The light curve is symmetric and the same in all colours, which tells it apart from variable stars.
+    The event lasts about 90 days (M/M☉)^½. Even with a halo full of MACHOs, only ~5×10⁻⁷ of the stars would be lensed at any time.
+    MACHO, EROS and OGLE surveys in the 1990s–2000s: at most about 8% of the halo in MACHOs.</aside>
 </section>
 
-<section id="sn-lensing">
-  <p class="kicker">Aside</p>
-  <h2>A lensed supernova</h2>
-  <ul>
-    <li><strong>iPTF16geu</strong>: a type Ia supernova, magnified about 50 times by a galaxy in front of it, and split into four images (Goobar et al. 2017, <em>Science</em> 356, 291), a study led from Stockholm.</li>
-    <li class="fragment">The light of each image takes a different path: the images vary with <strong>time delays</strong> that depend on the distances and the mass of the lens.</li>
-    <li class="fragment">So lensed supernovae can measure $H_0$, independently of the distance ladder.</li>
-  </ul>
-  <aside class="notes">Ariel Goobar, Stockholm University (Oskar Klein Centre). A standard candle that is lensed also tells the magnification directly.
-    Time-delay H0 has been measured with lensed quasars (H0LiCOW, TDCOSMO) and the lensed supernovae Refsdal and H0pe.</aside>
-</section>
-
-<section id="detection" data-text-size="0.9">
+<section id="detection" data-text-size="0.85">
   <p class="kicker">What is the dark matter?</p>
   <h2>Searching for dark matter particles</h2>
-  <ul>
-    <li><strong>Direct detection:</strong> a dark matter particle hits an atomic nucleus, which recoils with a tiny energy. Detectors of liquid xenon or argon, deep underground.</li>
-    <li class="fragment"><strong>Indirect detection:</strong> where dark matter is dense, particles may annihilate into gamma rays. Search the Galactic Centre and dwarf galaxies.</li>
-    <li class="fragment"><strong>Colliders:</strong> make it at the LHC, and see the missing energy.</li>
-    <li class="fragment"><strong>Bottom line:</strong> no convincing detection so far.</li>
-  </ul>
-  <aside class="notes">Direct: XENONnT, LZ, PandaX, DarkSide. Underground to shield from cosmic rays. Limits on the WIMP–nucleon cross section now reach about 10⁻⁴⁷ cm² near 30 GeV.
-    Indirect: Fermi-LAT gamma rays; also neutrinos (IceCube) and antimatter in cosmic rays (AMS-02).</aside>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap: 30px; align-items: start;">
+    <figure style="margin: 0; text-align: center;">
+      <div style="position: relative; display: inline-block;">
+        <img class="photo" src="../../figures/xenon1t-limits.png" alt="Upper limits on the WIMP-nucleon cross section against WIMP mass from XENON1T, LUX, PandaX-II and XENON100" style="height: 345px; width: auto; background: #fff; display: block;">
+        <span style="position: absolute; left: 38%; top: 10%; font: 700 22px var(--f-ui); color: #c0392b; letter-spacing: 0.04em;">EXCLUDED</span>
+      </div>
+      <p><strong>On Earth:</strong> a particle hitting a xenon nucleus, deep underground. Only upper limits.</p>
+      <p class="credit">XENON Collaboration 2017, PRL 119, 181301 (CC BY 4.0)</p>
+    </figure>
+    <figure class="fragment" style="margin: 0; text-align: center;">
+      <img class="photo" src="../../figures/fermi-gamma-sky.jpg" alt="The whole sky in gamma rays from Fermi, bright along the Milky Way plane" style="height: 300px; width: auto;">
+      <p><strong>In the sky:</strong> colliding dark matter particles may turn into gamma rays. Look where it is dense: the Galactic Centre.</p>
+      <p class="credit">Fermi LAT, 12 years. NASA/DOE/Fermi LAT Collaboration</p>
+    </figure>
+  </div>
+  <p class="fragment" style="text-align: center;"><strong>No convincing detection so far.</strong></p>
+  <aside class="notes">Direct detection: the area above each curve is excluded. Detectors of liquid xenon or argon, underground to shield from cosmic rays: XENONnT, LZ, PandaX, DarkSide. Limits now reach about 10⁻⁴⁷ cm² near 30 GeV.
+    Indirect: Fermi-LAT gamma rays; also neutrinos (IceCube) and antimatter in cosmic rays (AMS-02).
+    Colliders: make it at the LHC and see the missing energy. Nothing so far either.</aside>
 </section>
 
 <!-- ============ Putting it together ============ -->
-
-<section id="other-probes" data-text-size="0.85">
-  <p class="kicker">Putting it together</p>
-  <h2>Constraints from other probes</h2>
-  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
-    <div>
-      <ul>
-        <li>The <strong>CMB</strong> (next lectures) shows the universe is close to flat. With the supernovae: $$\Omega_{m,0} = 0.31$$</li>
-        <li class="fragment">Light-element abundances and the CMB: $\Omega_{\text{bary},0} = 0.048$.</li>
-        <li class="fragment">The difference is <strong>non-baryonic dark matter</strong>: $\Omega_{\text{dm},0} \approx 0.26$, more than 80% of the matter.</li>
-      </ul>
-    </div>
-    <div class="w-fig" data-widget="plane" data-cmb data-w="380" data-h="420"></div>
-  </div>
-  <aside class="notes">The violet band is schematic: the CMB alone allows a narrow region near the flat line. Where it crosses the supernova region: Ωm,0 ≈ 0.3, ΩΛ,0 ≈ 0.7, the Benchmark Model (★).
-    Galaxy clusters (≳ 0.2) and the baryon acoustic oscillations agree.</aside>
-</section>
 
 <section id="census" data-text-size="0.9">
   <p class="kicker">Putting it together</p>
@@ -577,29 +599,63 @@
   <span class="fragment" data-fragment-index="2"></span>
   <span class="fragment" data-fragment-index="3"></span>
   <span class="fragment" data-fragment-index="4"></span>
+  <p class="fragment" data-fragment-index="3"><strong>Dark matter:</strong> $\Omega_{\text{dm},0} = \Omega_{m,0} - \Omega_{\text{bary},0} \approx 0.26$, more than 80% of the matter.</p>
   <p class="fragment" data-fragment-index="4">About <strong>5%</strong> of the energy density is baryons, <strong>26%</strong> dark matter, <strong>69%</strong> dark energy.</p>
-  <aside class="notes">One row per click: stars (0.3%), all baryons (5%), clusters (lower limit 20%), all matter (31%: gold baryons, the rest dark matter), Λ.
+  <aside class="notes">One row per click: stars (0.3%), all baryons (5%), clusters (lower limit 20%, mostly dark), all matter (31%: gold baryons, the rest dark matter), Λ.
+    Ωm,0 ≈ 0.31, our target from the start: from the supernovae (Lecture 7) together with the CMB (next lectures), which shows the universe is close to flat. Clusters and baryon acoustic oscillations agree. Ωbary,0 = 0.048 from light-element abundances and the CMB.
     Stars are only a sixteenth of the baryons, and the baryons a sixth of the matter.</aside>
 </section>
 
-<section id="mond" data-text-size="0.85">
+<section id="mond" data-text-size="0.78">
   <p class="kicker">What if gravity is wrong?</p>
-  <h2>MOND and the Bullet Cluster</h2>
+  <h2>MOND: change gravity instead?</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>Newton, with the mass of the stars and gas:</p>
+      $$\frac{mv^2}{R} = \frac{GMm}{R^2}$$
+      <div class="fragment" data-fragment-index="1">
+        <p><strong>MOND</strong> (Modified Newtonian Dynamics, Milgrom 1983):</p>
+        $$\mu\!\left(\frac{g}{g_0}\right)\frac{mv^2}{R} = \frac{GMm}{R^2}, \qquad g = \frac{v^2}{R}$$
+      </div>
+      <ul>
+        <li class="fragment" data-fragment-index="1">$\mu \to 1$ for $g \gg g_0$: Newton. $\mu \to g/g_0$ for $g \ll g_0$: gravity is <strong>stronger</strong>.</li>
+        <li class="fragment" data-fragment-index="1">$g_0 \approx 1.2\times10^{-10}$ m/s², chosen to fit rotation curves.</li>
+        <li class="fragment" data-fragment-index="2">Far out: $v^4 = GMg_0$, a constant. <strong>Flat by construction</strong>, without dark matter.</li>
+      </ul>
+    </div>
+    <figure style="margin: 0;">
+      <div class="w-fig" data-widget="mond" data-steps data-w="520" data-h="380"></div>
+      <p class="credit">NGC 3198. Data: SPARC (Lelli, McGaugh &amp; Schombert 2016)</p>
+    </figure>
+  </div>
+  <aside class="notes">Same disk as the dark halo fit (2.6×10¹⁰ M☉, Rs = 3.5 kpc), no halo at all. The curve uses the "simple" interpolating function μ(x) = x/(1 + x).
+    The acceleration is written g here, not the usual a, to avoid confusion with the scale factor; in the literature the constant is a0. Far out, g ≪ g0: (v²/R)²/g0 = GM/R², so v⁴ = GMg0, independent of R. This also predicts the Tully–Fisher relation, v⁴ ∝ M, which MOND does well for galaxies.
+    MOND was built to do this: g0 is a new constant of nature, set by the rotation curves themselves; Milgrom also needed a choice of μ.</aside>
+</section>
+
+<section id="bullet" data-text-size="0.85">
+  <p class="kicker">What if gravity is wrong?</p>
+  <h2>The Bullet Cluster: hard for MOND</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
       <ul>
-        <li><strong>MOND</strong> (Modified Newtonian Dynamics, Milgrom 1983): gravity is stronger than Newton's at very small accelerations, $\lesssim 10^{-10}$ m/s². It fits rotation curves without dark matter.</li>
-        <li class="fragment"><strong>The Bullet Cluster</strong>: two clusters collided. The hot gas (pink, X-rays), most of the baryons, was slowed down in the middle.</li>
-        <li class="fragment">The mass from lensing (blue) went straight through, with the galaxies. The mass is <strong>not where most of the baryons are</strong>: hard for MOND, natural for dark matter.</li>
+        <li>Two clusters collided. The hot gas, most of the baryons, collided too and was slowed down in the middle. The dark matter and the galaxies passed straight through.</li>
+        <li class="fragment" data-fragment-index="1">The real one: gas in pink (X-rays), mass from lensing in blue. The mass is <strong>not where most of the baryons are</strong>: hard for MOND, natural for dark matter.</li>
+        <li class="fragment" data-fragment-index="2">Some researchers are extending MOND to fit more observations, but dark matter remains the <strong>simplest explanation of them all</strong>.</li>
       </ul>
     </div>
-    <figure style="margin: 0; width: 520px;">
-      <img class="photo" src="../../figures/bullet-cluster.jpg" alt="The Bullet Cluster: hot gas in pink between two blue clumps of mass from lensing" style="width: 100%;">
-      <p class="credit">1E 0657-56. X-ray: NASA/CXC/CfA/M. Markevitch et al.; optical: NASA/STScI, Magellan/U. Arizona/D. Clowe et al.; lensing map: NASA/STScI, ESO WFI, Magellan/U. Arizona/D. Clowe et al.</p>
-    </figure>
+    <div class="r-stack" style="width: 520px;">
+      <div class="fragment fade-out" data-fragment-index="1">
+        <div class="w-fig" data-widget="bullet" data-w="520" data-h="300"></div>
+      </div>
+      <figure class="fragment" data-fragment-index="1" style="margin: 0; width: 520px;">
+        <img class="photo" src="../../figures/bullet-cluster.jpg" alt="The Bullet Cluster: hot gas in pink between two blue clumps of mass from lensing" style="width: 100%;">
+        <p class="credit">1E 0657-56. X-ray: NASA/CXC/CfA/M. Markevitch et al.; optical: NASA/STScI, Magellan/U. Arizona/D. Clowe et al.; lensing map: NASA/STScI, ESO WFI, Magellan/U. Arizona/D. Clowe et al.</p>
+      </figure>
+    </div>
   </div>
-  <aside class="notes">Clowe et al. 2006, "A direct empirical proof of the existence of dark matter". The dark matter barely interacts, so it passes through like the galaxies; the gas clouds collide and lag behind.
-    MOND also struggles with the CMB and with clusters in general.</aside>
+  <aside class="notes">Clowe et al. 2006, "A direct empirical proof of the existence of dark matter". The dark matter barely interacts, so it passes through like the galaxies; the gas clouds collide and lag behind. The animation is a cartoon: the gas is slowed to a third of the speed once the clusters touch. In MOND, the gravity should follow the baryons, i.e. the gas.
+    MOND also struggles with galaxy clusters in general (it still needs unseen mass there) and with the CMB. Relativistic extensions (e.g. TeVeS, AeST) try to fix these.</aside>
 </section>
 
 <section id="lcdm" data-text-size="0.85">
@@ -614,8 +670,8 @@
       <p class="credit">The Illustris simulation: dark matter (left) and gas (right). Illustris Collaboration</p>
     </figure>
     <figure class="fragment" data-fragment-index="1" style="margin: 0; text-align: center;">
-      <img class="photo" src="../../figures/illustris-hudf-real-simulated.jpg" alt="The Hubble Ultra Deep Field (left half) next to a simulated deep field from Illustris (right half)" style="width: 840px; height: auto;">
-      <p class="credit">Hubble Ultra Deep Field (left) and a simulated deep field from Illustris (right). NASA, ESA; Illustris Collaboration</p>
+      <img class="photo" src="../../figures/illustris-hudf-real-simulated.jpg" alt="Two deep fields side by side: one real, one simulated" style="width: 840px; height: auto;">
+      <p class="credit"><span class="fragment" data-fragment-index="2">Left: the Hubble Ultra Deep Field. Right: a simulated deep field from Illustris.</span> NASA, ESA; Illustris Collaboration</p>
     </figure>
   </div>
   <aside class="notes">Simulations that start from the fluctuations seen in the CMB, with cold dark matter, grow a cosmic web of filaments and halos; galaxies form in the halos. The result looks like the real universe.
