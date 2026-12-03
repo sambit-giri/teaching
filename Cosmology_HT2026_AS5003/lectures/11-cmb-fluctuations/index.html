@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 11 · CMB fluctuations · Cosmology AS5003</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../../../assets/tokens.css">
+<link rel="stylesheet" href="../../../assets/slides.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/slides.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo-projection@4.0.0/dist/d3-geo-projection.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script type="module" src="widgets.js"></script>
+<style>
+  /* photographs and sky maps (dark or coloured backgrounds): no white plate, rounded corners, centred */
+  .reveal img.photo { display: block; margin: 0 auto; border-radius: 10px; }
+</style>
+</head>
+<body>
+<a class="deck-home" href="../../">&larr; AS5003</a>
+<div class="reveal"><div class="slides">
+<!-- One <section> per slide, in the order of HT25's Lecture11_251209 (Ryden 8.4–8.5), with text from the
+     HT22 deck (Lecture11_22Dec06); the id is the slide's link (#/id).
+     Figures live in ../../figures/ (credits in figures/CREDITS.md). Ryden's figures are replaced by widgets:
+     the spectra are Planck 2018 data with CAMB models (data.js).
+     class="fragment"          appears on the next click, like a Keynote build
+     <section data-text-size="1.2">   fixes the text size of a slide (1 = 30px) instead of the automatic fit
+     style="font-size: 0.8em" on a <p>, <li> or <ul>   makes that part smaller (or larger) than the rest
+     $...$ and $$...$$          maths (LaTeX)
+     "Try it" slides: <div class="w-fig" data-widget="..."> is drawn by widgets.js from the inputs with data-k.
+     Questions: <div class="choices"> of <details class="yes|no|partly">; a click on an option opens its verdict.
+     Edit and see the result:  ./build.sh --edit, then reload the page after saving. -->
+
+<section id="title" class="cover">
+  <p class="kicker">Stockholm University · Department of Astronomy</p>
+  <h1>AS5003 (Cosmology) HT26</h1>
+  <p class="sub">Lecture 11 (8 Dec 2026)</p>
+  <!-- every lecture: the timeline first, then one figure for the lecture's theme -->
+  <div class="cover-figs">
+    <figure>
+      <img src="../../figures/history-of-universe-timeline.jpg" alt="Timeline of the Universe from the Big Bang to today">
+      <p class="credit">Image credit: NASA</p>
+    </figure>
+    <figure>
+      <div class="w-fig" data-widget="spectrum" data-w="520" data-h="395" style="align-self: start;"></div>
+      <p class="credit">The CMB temperature power spectrum measured by Planck (2018), with the best-fit model</p>
+    </figure>
+  </div>
+</section>
+
+<section id="admin">
+  <h2>Practical information</h2>
+  <ul>
+    <li><strong>Home assignment:</strong> <a href="https://canvas.su.se/courses/12102/modules/items/204296" target="_blank"><em>Problem set 5</em></a> is due <strong>Thursday 10 December, 10:00</strong>, in Canvas.</li>
+    <li><strong>Literature review:</strong> the written report is due <strong>Tuesday 15 December</strong>; the presentations are on <strong style="white-space: nowrap;">Thursday 17</strong> and <strong style="white-space: nowrap;">Friday 18 December</strong>.</li>
+    <li><strong>This week:</strong> two more lectures, Thursday (Big Bang nucleosynthesis) and Friday (inflation).</li>
+  </ul>
+</section>
+
+<section id="recap" data-text-size="0.9">
+  <p class="kicker">From the <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/#/summary" target="_blank">previous lecture</a></p>
+  <h2>Recap: the cosmic microwave background</h2>
+  <ul>
+    <li>A relic of the early universe, which was hot, dense and opaque: a near-perfect <strong>blackbody</strong>, $T_0 = 2.7255$ K, with $T \propto 1/a$.</li>
+    <li>Three epochs:
+      <ul>
+        <li><strong>Recombination:</strong> protons and electrons combine into neutral hydrogen ($z \approx 1380$).</li>
+        <li><strong>Photon decoupling:</strong> the scattering rate of photons off free electrons falls below the expansion rate, $\Gamma < H$.</li>
+        <li><strong>Last scattering:</strong> a typical CMB photon scatters off an electron for the last time ($z_\text{ls} \approx 1090$, $t \approx 370\,000$ yr).</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section id="plan">
+  <h2>Today: the CMB temperature fluctuations</h2>
+  <ol>
+    <li><strong>Describing</strong> the fluctuations by their statistics: the power spectrum</li>
+    <li>Their physical <strong>origin</strong>: gravity and sound waves</li>
+    <li>The fluctuations as a <strong>standard ruler</strong>: the curvature of the universe, and its baryons</li>
+  </ol>
+</section>
+
+<!-- ============ Describing the fluctuations ============ -->
+
+<section id="maps" data-text-size="0.85">
+  <p class="kicker">From the previous lecture</p>
+  <h2>Hot and cold spots</h2>
+  <p>Subtract the mean temperature, the dipole (our motion) and the Milky Way: a pattern of hot and cold spots, with</p>
+  $$\left\langle\left(\frac{\delta T}{T}\right)^2\right\rangle^{1/2} \approx 1.1\times10^{-5}$$
+  <img class="photo" src="../../figures/planck-cmb-map.jpg" alt="The Planck map of the CMB fluctuations over the whole sky" style="height: 290px; width: auto;">
+  <p class="credit" style="text-align: center;">Planck. ESA and the Planck Collaboration</p>
+  <aside class="notes">The universe at last scattering was not perfectly smooth. Today: how to describe these spots, what made them, and what they tell us.
+    Planck (2009–2013) mapped them down to about 5 arcminutes.</aside>
+</section>
+
+<section id="spot-size" data-text-size="0.85">
+  <p class="kicker">Describing the fluctuations</p>
+  <h2>How big are the spots?</h2>
+  <p>A spot of angular size $\delta\theta$ had a physical size $\ell$ on the last scattering surface:</p>
+  $$d_A = \frac{\ell}{\delta\theta}, \qquad d_A \approx \frac{d_\text{hor}(t_0)}{z_\text{ls}} \approx \frac{14\,000\ \text{Mpc}}{1090} \approx 12.8\ \text{Mpc}$$
+  $$\ell = d_A\,\delta\theta = 3.7\ \text{kpc}\left(\frac{\delta\theta}{1\ \text{arcmin}}\right)$$
+  <div class="callout fragment" data-fragment-index="1" style="position: static; transform: none; width: auto; margin-top: 0.5em; font-size: 0.95em;"><strong>Q:</strong> The smallest spots Planck sees are about 5 arcmin across. How big were they at last scattering? And how big is that region today?</div>
+  <p class="fragment" data-fragment-index="2"><strong>A:</strong> $\ell \approx 18$ kpc then; $\ell\,(1 + z_\text{ls}) \approx 20$ Mpc today. The baryons in it: about $5\times10^{13}\ M_\odot$, a cluster of galaxies.</p>
+  <aside class="notes">Ryden eqs. 8.46–8.49, with dA ≈ dhor(t0)/z for z ≫ 1 (Ryden eq. 6.40, Lecture 7), Benchmark Model.
+    Only 12.8 Mpc: the CMB is the most distant thing we see, but at z = 1090 objects look big, since the universe was 1091 times smaller when the light left.</aside>
+</section>
+
+<section id="fourier" data-text-size="0.8">
+  <p class="kicker">Describing the fluctuations</p>
+  <h2>In one dimension: sums of waves</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>Any signal on a length $L$ is a sum of sine waves (Fourier):</p>
+      $$S(x) = \frac{A_0}{2} + \sum_{i=1}^{N} A_i\,\sin\!\left(\frac{2\pi i x}{L} - \phi_i\right)$$
+      <p>Wave $i$ has wavelength $L/i$: a large $i$ means small wiggles.</p>
+      <label class="olbers-label">Number of waves $N$ = <span data-v="N"></span></label>
+      <input class="olbers-slider" data-k="N" type="range" min="1" max="20" step="1" value="20" aria-label="number of waves">
+      <button class="cluster-shuffle" data-k="seed" type="button">New phases</button>
+      <p class="fragment">New phases: the signal changes, the amplitudes $A_i$ do not. The <strong>amplitudes</strong> tell us which sizes dominate; the phases only where the bumps are.</p>
+    </div>
+    <div class="w-fig" data-widget="fourier" data-w="540" data-h="420"></div>
+  </div>
+  <aside class="notes">Start at N = 1 and add waves one by one: the red curve approaches the full signal (faint).
+    The amplitudes here peak at i ≈ 6: whatever the phases, the signal has about six bumps along L. The same for the CMB: no theory predicts where each spot is, only how strong the spots of each size are.</aside>
+</section>
+
+<section id="ylm" data-text-size="0.8">
+  <p class="kicker">Describing the fluctuations</p>
+  <h2>On a sphere: spherical harmonics</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      $$\frac{\delta T}{T}(\theta, \phi) = \sum_{l=0}^{\infty}\sum_{m=-l}^{l} a_{lm}\,Y_{lm}(\theta, \phi)$$
+      <ul>
+        <li>The spherical harmonics $Y_{lm}$: the waves of a sphere. Like a Fourier transform, on the surface of a sphere.</li>
+        <li>$l$ sets the size: spots about $180^\circ/l$ across. $m$ sets the pattern.</li>
+        <li class="fragment">Used from quantum mechanics (the orbitals of the hydrogen atom) to the Earth's gravity field and brain imaging.</li>
+      </ul>
+      <label class="olbers-label">$l$ = <span data-v="l"></span></label>
+      <input class="olbers-slider" data-k="l" type="range" min="0" max="12" step="1" value="3" aria-label="degree l">
+      <label class="olbers-label">$m$ = <span data-v="m"></span>: spots <span data-v="theta"></span></label>
+      <input class="olbers-slider" data-k="m" type="range" min="-3" max="3" step="1" value="1" aria-label="order m">
+    </div>
+    <div class="w-fig" data-widget="ylm" data-w="560" data-h="280"></div>
+  </div>
+  <aside class="notes">The map is in the Mollweide projection of the previous lecture: hot (red) where Ylm > 0, cool (blue) where it is negative. l = 0: the same everywhere (the monopole); l = 1: one hemisphere hot, the other cold (the dipole).
+    The aₗₘ are the amplitudes, like the Aᵢ of the previous slide: for each l there are 2l + 1 of them.</aside>
+</section>
+
+<section id="correlation" data-text-size="0.85">
+  <p class="kicker">Describing the fluctuations</p>
+  <h2>The correlation function</h2>
+  <p>We care about the <strong>statistics</strong> of the spots, not the exact pattern. For two directions $\hat n$ and $\hat n'$ separated by an angle $\theta$, average the product over all such pairs:</p>
+  $$C(\theta) = \left\langle \frac{\delta T}{T}(\hat n)\,\frac{\delta T}{T}(\hat n')\right\rangle_{\hat n\cdot\hat n' = \cos\theta}$$
+  <div class="fragment">
+    <p>Split into multipole moments $C_l$, with the Legendre polynomials $P_0 = 1$, $P_1(x) = x$, $P_2(x) = \tfrac{1}{2}(3x^2 - 1)$, …:</p>
+    $$C(\theta) = \frac{1}{4\pi}\sum_{l=0}^{\infty}(2l+1)\,C_l\,P_l(\cos\theta)$$
+  </div>
+  <ul class="fragment">
+    <li>$C_0$, the monopole: zero if the mean is right. $C_1$, the dipole: our motion.</li>
+    <li>$C_l$ for $l \geq 2$: the fluctuations on a scale $\theta \sim 180^\circ/l$, from the time of last scattering.</li>
+  </ul>
+  <aside class="notes">Ryden eqs. 8.51–8.53. C(θ) > 0: points θ apart tend to be both hot or both cold. Cₗ is the average of |aₗₘ|² over m.</aside>
+</section>
+
+<section id="power" data-text-size="0.8">
+  <p class="kicker">Describing the fluctuations</p>
+  <h2>The power spectrum</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>Plot the temperature fluctuation for each multipole:</p>
+      $$\Delta_T \equiv \left(\frac{l(l+1)}{2\pi}\,C_l\right)^{1/2}\langle T\rangle$$
+      <p>the contribution of each logarithmic interval in $l$ to the fluctuations $\delta T$.</p>
+      <p class="fragment" data-fragment-index="1">Left: large spots. Right: small spots, $\theta \sim 180^\circ/l$.</p>
+    </div>
+    <figure style="margin: 0;">
+      <div class="w-fig" data-widget="spectrum" data-steps data-marks="scales:1" data-w="580" data-h="420"></div>
+      <p class="credit">Dots: Planck 2018 (ESA and the Planck Collaboration). Curve: model of the Planck best fit (CAMB)</p>
+    </figure>
+  </div>
+  <aside class="notes">Ryden eq. 8.54 and Fig. 8.6. The error bars are large at small l: there are only 2l + 1 numbers aₗₘ for each l on our one sky ("cosmic variance"), so the average Cₗ is uncertain however good the telescope.
+    The curve is computed with the code CAMB for the Planck best-fit universe; we use it on the next slides.</aside>
+</section>
+
+<section id="patch" data-text-size="0.8">
+  <p class="kicker">Try it</p>
+  <h2>Which spots make which part of the spectrum?</h2>
+  <p>A $20^\circ\times20^\circ$ patch of a random sky with the spectrum of the model. Keep only some of the multipoles:</p>
+  <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 10px;">
+    <select class="w-select" data-k="band" aria-label="Multipoles to keep">
+      <option value="all" selected>All multipoles</option>
+      <option value="large">Large spots: l &lt; 160</option>
+      <option value="first">The first peak: l from 150 to 320</option>
+      <option value="small">Small spots: l &gt; 400</option>
+    </select>
+    <button class="cluster-shuffle" data-k="seed" type="button">New sky</button>
+  </div>
+  <div class="w-fig" data-widget="patch" data-w="1000" data-p="340"></div>
+  <aside class="notes">A Gaussian random field with the model spectrum, in the flat-sky approximation. Each band has its own colour scale, so the small spots are visible; really they are fainter.
+    Ask: how big are the spots of the first peak? About 1° (the scale bar): the size of the full Moon, twice over.
+    The real CMB is Gaussian to high precision, so the power spectrum holds almost all its information.</aside>
+</section>
+
+<!-- ============ Origin of the fluctuations ============ -->
+
+<section id="horizon" data-text-size="0.8">
+  <p class="kicker">Origin of the fluctuations</p>
+  <h2>The horizon at last scattering</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      $$d_\text{hor}(t_\text{ls}) = a(t_\text{ls})\,c\int_0^{t_\text{ls}}\frac{dt}{a(t)}$$
+      <ul>
+        <li class="fragment" data-fragment-index="1">Long before $\Lambda$ matters: use $a(t)$ for matter + radiation (Ryden §5.4.4): $\;d_\text{hor}(t_\text{ls}) = 2.24\,c\,t_\text{ls} = 0.251$ Mpc.</li>
+        <li class="fragment" data-fragment-index="2">Seen from here: $\;\theta_\text{hor} = \dfrac{d_\text{hor}(t_\text{ls})}{d_A} = \dfrac{0.251}{12.8} \approx 0.020\ \text{rad} \approx 1.1^\circ$, &nbsp;so $l_\text{hor} \approx 160$.</li>
+        <li class="fragment" data-fragment-index="3">Bigger spots, $l &lt; 160$: regions too large for anything to have crossed them by last scattering.</li>
+      </ul>
+    </div>
+    <div class="w-fig" data-widget="spectrum" data-steps data-marks="horizon:2" data-w="520" data-h="400"></div>
+  </div>
+  <aside class="notes">Horizon distance: Lecture 4. The factor 2.24 comes from integrating a(t) of the matter + radiation model up to tls = 0.37 Myr (Ryden eq. 8.56).
+    Spots larger than the horizon cannot have been made by physics before last scattering: they show the initial conditions.</aside>
+</section>
+
+<section id="two-regimes" data-text-size="0.8">
+  <p class="kicker">Origin of the fluctuations</p>
+  <h2>Two kinds of fluctuations</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li class="fragment" data-fragment-index="1">Large scales, $l &lt; 40$ ($\theta > 4\,\theta_\text{hor}$): nearly flat, $\Delta_T \approx 30\ \mu$K: the <strong>Sachs–Wolfe plateau</strong>.</li>
+        <li class="fragment" data-fragment-index="2">Smaller than the horizon: peaks and valleys. The highest, the <strong>first peak</strong>, at $l \approx 220$ ($\theta \approx 0.8^\circ$); then $l \approx 540$ and $810$.</li>
+        <li class="fragment" data-fragment-index="3">Different physical causes on the two sides of the horizon.</li>
+      </ul>
+    </div>
+    <div class="w-fig" data-widget="spectrum" data-steps data-marks="horizon:0,plateau:1,peaks:2" data-w="560" data-h="420"></div>
+  </div>
+  <aside class="notes">Ryden §8.5. The peaks are called acoustic peaks: we will see why. The first one is the "fundamental", the others "harmonics". Ryden quotes l ≈ 520 and 800 for the next two; the Planck 2018 best fit has 540 and 810.</aside>
+</section>
+
+<section id="sachs-wolfe" data-text-size="0.8">
+  <p class="kicker">Origin of the fluctuations</p>
+  <h2>Large scales: the Sachs–Wolfe effect</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>At last scattering, <strong>dark matter</strong> had most of the energy density, and set the gravitational potential. Denser regions make potential wells (Poisson): $$\nabla^2(\delta\Phi) = \frac{4\pi G}{c^2}\,\delta\varepsilon$$</li>
+        <li class="fragment" data-fragment-index="1">A photon in a well loses energy climbing out: <strong>redshifted, cool</strong>. On a hill it gains energy: <strong>hot</strong>. Sachs and Wolfe (1967): $$\frac{\delta T}{T} = \frac{1}{3}\,\frac{\delta\Phi}{c^2}$$</li>
+        <li class="fragment" data-fragment-index="2">The plateau is flat: the potential fluctuations had the <strong>same size on all large scales</strong>. A clue to their origin (Lecture 13: inflation).</li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 580 270" style="width: 480px; height: auto;" aria-label="A potential well, where a photon loses energy climbing out, and a potential hill, where a photon gains energy">
+      <line x1="20" y1="110" x2="560" y2="110" style="stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 5 5;"/>
+      <path d="M 20 110.1 L 25 110.1 L 30 110.2 L 35 110.3 L 40 110.4 L 45 110.7 L 50 111.1 L 55 111.7 L 60 112.5 L 65 113.7 L 70 115.3 L 75 117.4 L 80 120.1 L 85 123.6 L 90 127.8 L 95 132.9 L 100 138.7 L 105 145.3 L 110 152.4 L 115 159.9 L 120 167.5 L 125 174.8 L 130 181.5 L 135 187.1 L 140 191.4 L 145 194.1 L 150 195.0 L 155 194.1 L 160 191.4 L 165 187.1 L 170 181.5 L 175 174.8 L 180 167.5 L 185 159.9 L 190 152.4 L 195 145.3 L 200 138.7 L 205 132.9 L 210 127.8 L 215 123.6 L 220 120.1 L 225 117.4 L 230 115.3 L 235 113.7 L 240 112.5 L 245 111.7 L 250 111.1 L 255 110.7 L 260 110.4 L 265 110.3 L 270 110.2 L 275 110.1 L 280 110.0 L 285 110.0 L 290 110.0 L 295 109.9 L 300 109.9 L 305 109.8 L 310 109.6 L 315 109.4 L 320 109.0 L 325 108.5 L 330 107.8 L 335 106.7 L 340 105.3 L 345 103.5 L 350 101.1 L 355 98.0 L 360 94.3 L 365 89.8 L 370 84.7 L 375 78.9 L 380 72.5 L 385 65.9 L 390 59.3 L 395 52.8 L 400 47.0 L 405 42.0 L 410 38.2 L 415 35.8 L 420 35.0 L 425 35.8 L 430 38.2 L 435 42.0 L 440 47.0 L 445 52.8 L 450 59.3 L 455 65.9 L 460 72.5 L 465 78.9 L 470 84.7 L 475 89.8 L 480 94.3 L 485 98.0 L 490 101.1 L 495 103.5 L 500 105.3 L 505 106.7 L 510 107.8 L 515 108.5 L 520 109.0 L 525 109.4 L 530 109.6 L 535 109.8 L 540 109.9 L 545 109.9 L 550 110.0 L 555 110.0 L 560 110.0" style="fill: none; stroke: var(--accent); stroke-width: 3.5;"/>
+      <text x="20" y="20" style="fill: var(--ink-soft); font: 600 16px var(--f-ui);">gravitational potential</text>
+      <g class="fragment" data-fragment-index="1">
+        <path d="M 150.0 180 L 153.5 178 L 155.0 176 L 153.5 174 L 150.0 172 L 146.5 170 L 145.0 168 L 146.5 166 L 150.0 164 L 153.5 162 L 155.0 160 L 153.5 158 L 150.0 156 L 146.5 154 L 145.0 152 L 146.5 150 L 150.0 148 L 153.5 146 L 155.0 144 L 153.5 142 L 150.0 140 L 146.5 138 L 145.0 136 L 146.5 134 L 150.0 132 L 153.5 130 L 155.0 128 L 153.5 126 L 150.0 124 L 146.5 122 L 145.0 120 L 146.5 118 L 150.0 116 L 153.5 114 L 155.0 112 L 153.5 110 L 150.0 108 L 146.5 106 L 145.0 104" style="fill: none; stroke: var(--cool); stroke-width: 2.5;"/>
+        <polygon points="138,104 152,104 145,90" style="fill: var(--cool);"/>
+        <circle cx="150" cy="185" r="6" style="fill: var(--gold);"/>
+        <text x="150" y="58" text-anchor="middle" style="fill: var(--cool); font: 700 17px var(--f-ui);">loses energy:</text>
+        <text x="150" y="78" text-anchor="middle" style="fill: var(--cool); font: 700 17px var(--f-ui);">cool spot</text>
+        <path d="M 420.0 44 L 423.5 46 L 425.0 48 L 423.5 50 L 420.0 52 L 416.5 54 L 415.0 56 L 416.5 58 L 420.0 60 L 423.5 62 L 425.0 64 L 423.5 66 L 420.0 68 L 416.5 70 L 415.0 72 L 416.5 74 L 420.0 76 L 423.5 78 L 425.0 80 L 423.5 82 L 420.0 84 L 416.5 86 L 415.0 88 L 416.5 90 L 420.0 92 L 423.5 94 L 425.0 96 L 423.5 98 L 420.0 100 L 416.5 102 L 415.0 104 L 416.5 106 L 420.0 108" style="fill: none; stroke: var(--hot); stroke-width: 2.5;"/>
+        <polygon points="413,108 427,108 420,122" style="fill: var(--hot);"/>
+        <circle cx="420" cy="27" r="6" style="fill: var(--gold);"/>
+        <text x="420" y="150" text-anchor="middle" style="fill: var(--hot); font: 700 17px var(--f-ui);">gains energy:</text>
+        <text x="420" y="170" text-anchor="middle" style="fill: var(--hot); font: 700 17px var(--f-ui);">hot spot</text>
+      </g>
+      <text x="150" y="232" text-anchor="middle" style="fill: var(--accent); font: 600 17px var(--f-ui);">denser:</text>
+      <text x="150" y="254" text-anchor="middle" style="fill: var(--accent); font: 600 17px var(--f-ui);">potential well</text>
+      <text x="420" y="232" text-anchor="middle" style="fill: var(--accent); font: 600 17px var(--f-ui);">less dense:</text>
+      <text x="420" y="254" text-anchor="middle" style="fill: var(--accent); font: 600 17px var(--f-ui);">potential hill</text>
+    </svg>
+  </div>
+  <aside class="notes">Ryden eqs. 8.61–8.63. Gold dots: photons at last scattering. Counter-intuitive: on large scales the denser regions look cooler, because the photons lose energy climbing out of them.
+    So the large-scale map is a map of the potential fluctuations δΦ at last scattering.</aside>
+</section>
+
+<section id="acoustic" data-text-size="0.8">
+  <p class="kicker">Origin of the fluctuations</p>
+  <h2>Smaller scales: sound waves</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>Before decoupling, photons, electrons and protons move together: one <strong>photon-baryon fluid</strong>. It has less energy density than the dark matter, so it moves in the dark matter's potential wells.</li>
+        <li class="fragment">Gravity pulls the fluid in; compressed, its pressure rises and pushes it out; then gravity wins again… <strong>Acoustic oscillations</strong>: a standing sound wave.</li>
+        <li class="fragment">At last scattering the photons escape. Compressed fluid: hotter photons, $T \propto \varepsilon_\gamma^{1/4}$. Rarefied: cooler.</li>
+        <li class="fragment">A well half the size oscillates twice as fast. The <strong>peaks</strong>: wells caught at an extreme.</li>
+      </ul>
+    </div>
+    <div class="w-fig" data-widget="acoustic" data-w="560" data-h="340"></div>
+  </div>
+  <aside class="notes">The animation: rings are dark-matter wells of sizes 1, ½ and ⅓ of the sound horizon; dots the photon-baryon fluid, hot when compressed, cool when rarefied. The clock stops at last scattering.
+    The first peak: wells that had just reached maximum compression. The second: wells half the size, which went in and back out (maximum rarefaction): also an extreme, so also a peak in the power. The third: compressed again.
+    Fluid moving towards or away from us at last scattering also shifts the temperature (Doppler); that fills in the valleys.</aside>
+</section>
+
+<section id="sound-horizon" data-text-size="0.85">
+  <p class="kicker">Origin of the fluctuations</p>
+  <h2>The sound horizon</h2>
+  <p>The first peak: wells in which the fluid has just reached maximum compression at last scattering. Their size: the furthest a sound wave can have travelled, the <strong>sound horizon</strong>:</p>
+  $$d_s(t_\text{ls}) = a(t_\text{ls})\int_0^{t_\text{ls}}\frac{c_s(t)\,dt}{a(t)}$$
+  <div class="fragment">
+    <p>The baryons are a small part of the fluid: take the speed of sound of a photon gas, $c_s = \sqrt{w}\,c \approx c/\sqrt{3}$:</p>
+    $$d_s(t_\text{ls}) \approx \frac{d_\text{hor}(t_\text{ls})}{\sqrt{3}} \approx 0.145\ \text{Mpc}$$
+  </div>
+  <p class="fragment">Seen from here: $\;\theta_s \approx \dfrac{0.145\ \text{Mpc}}{12.8\ \text{Mpc}} \approx 0.011\ \text{rad} \approx 0.7^\circ$. The first peak: $\theta \approx 0.8^\circ$. Similar!</p>
+  <aside class="notes">Ryden eqs. 8.64–8.66. w = 1/3 for radiation (Lecture 4).
+    Why not exactly the same: baryons slow the sound a little, and the angle of a peak is not exactly the angle of the ruler (factors of order one from the projection on the sky). The full calculation (with CAMB, as on the next slides) gives l ≈ 220 for a flat universe.</aside>
+</section>
+
+<!-- ============ A standard ruler ============ -->
+
+<section id="ruler" data-text-size="0.9">
+  <p class="kicker">Using the fluctuations</p>
+  <h2>A standard ruler</h2>
+  <p>A <strong>standard ruler</strong>: an object whose physical size $\ell$ we know (Lecture 7 had standard candles). Its <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/07-parameters/#/da-def" target="_blank">angular-diameter distance</a>:</p>
+  $$d_A = \frac{\ell}{\delta\theta} = \frac{S_\kappa(r)}{1+z}$$
+  <ul>
+    <li class="fragment">From physics: $\ell = d_s(t_\text{ls}) \approx 0.145$ Mpc. Measured: the angle of the first peak. Together: $d_A$ to $z \approx 1090$.</li>
+    <li class="fragment">$S_\kappa(r)$ depends on the <strong>curvature</strong>: the same ruler at the same distance looks bigger or smaller.</li>
+  </ul>
+  <aside class="notes">Sκ(r) = R0 sin(r/R0) for κ = +1, r for κ = 0, R0 sinh(r/R0) for κ = −1 (Lecture 3).</aside>
+</section>
+
+<section id="quiz" data-text-size="0.95">
+  <p class="kicker">Think, pair, share</p>
+  <h2>A closed universe</h2>
+  <p>If the universe were positively curved ($\Omega_0 > 1$), with the same physics at last scattering, where would the first peak be?</p>
+  <div class="choices" style="margin-top: 12px;">
+    <details class="yes">
+      <summary>At a lower <i>l</i>: bigger spots</summary>
+      <p><b>Yes.</b> $S_\kappa(r) = R_0\sin(r/R_0) &lt; r$: the ruler looks bigger, like two lines of longitude that meet again at the pole.</p>
+    </details>
+    <details class="no">
+      <summary>At a higher <i>l</i>: smaller spots</summary>
+      <p><b>No.</b> That is an open universe, $\Omega_0 &lt; 1$, where $S_\kappa(r) = R_0\sinh(r/R_0) > r$.</p>
+    </details>
+    <details class="no">
+      <summary>At the same <i>l</i>: curvature changes distances, not angles</summary>
+      <p><b>No.</b> Curvature bends the paths of the light rays from the two ends of the ruler, so it changes the angle between them.</p>
+    </details>
+  </div>
+</section>
+
+<section id="geometry" data-text-size="0.85">
+  <p class="kicker">Using the fluctuations</p>
+  <h2>Curvature changes the angle</h2>
+  <svg viewBox="0 0 960 250" style="width: 100%; height: auto; max-height: 300px;" aria-label="Light rays from the two ends of a ruler to us, in a closed, a flat and an open universe; dashed: where the ruler seems to be">
+    <g id="geo-closed">
+      <line x1="25" y1="130" x2="265" y2="50" style="stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 4 5;"/>
+      <line x1="25" y1="130" x2="265" y2="210" style="stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 4 5;"/>
+      <line x1="265" y1="50" x2="265" y2="210" style="stroke: var(--gold); stroke-width: 4; stroke-opacity: 0.35;"/>
+      <path d="M 25 130 Q 145 90 265 100" style="fill: none; stroke: var(--ink); stroke-width: 2.5;"/>
+      <path d="M 25 130 Q 145 170 265 160" style="fill: none; stroke: var(--ink); stroke-width: 2.5;"/>
+      <line x1="265" y1="100" x2="265" y2="160" style="stroke: var(--gold); stroke-width: 6;"/>
+      <circle cx="25" cy="130" r="6" style="fill: var(--ink);"/>
+      <text x="150" y="25" text-anchor="middle" style="fill: var(--ink); font: 700 19px var(--f-ui);">closed, Ω₀ &gt; 1</text>
+      <text x="150" y="244" text-anchor="middle" style="fill: var(--ink-soft); font: 600 17px var(--f-ui);">looks bigger: lower l</text>
+    </g>
+    <g transform="translate(330 0)">
+      <line x1="265" y1="100" x2="265" y2="160" style="stroke: var(--gold); stroke-width: 6;"/>
+      <line x1="25" y1="130" x2="265" y2="100" style="stroke: var(--ink); stroke-width: 2.5;"/>
+      <line x1="25" y1="130" x2="265" y2="160" style="stroke: var(--ink); stroke-width: 2.5;"/>
+      <circle cx="25" cy="130" r="6" style="fill: var(--ink);"/>
+      <text x="150" y="25" text-anchor="middle" style="fill: var(--ink); font: 700 19px var(--f-ui);">flat, Ω₀ = 1</text>
+      <text x="150" y="244" text-anchor="middle" style="fill: var(--ink-soft); font: 600 17px var(--f-ui);">l ≈ 220</text>
+      <text x="25" y="160" text-anchor="middle" style="fill: var(--ink); font: 600 16px var(--f-ui);">us</text>
+      <text x="285" y="135" text-anchor="start" style="fill: var(--gold); font: 600 16px var(--f-ui);">ruler</text>
+    </g>
+    <g transform="translate(660 0)">
+      <line x1="25" y1="130" x2="265" y2="116" style="stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 4 5;"/>
+      <line x1="25" y1="130" x2="265" y2="144" style="stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 4 5;"/>
+      <line x1="265" y1="116" x2="265" y2="144" style="stroke: var(--gold); stroke-width: 4; stroke-opacity: 0.35;"/>
+      <path d="M 25 130 Q 145 123 265 100" style="fill: none; stroke: var(--ink); stroke-width: 2.5;"/>
+      <path d="M 25 130 Q 145 137 265 160" style="fill: none; stroke: var(--ink); stroke-width: 2.5;"/>
+      <line x1="265" y1="100" x2="265" y2="160" style="stroke: var(--gold); stroke-width: 6;"/>
+      <circle cx="25" cy="130" r="6" style="fill: var(--ink);"/>
+      <text x="150" y="25" text-anchor="middle" style="fill: var(--ink); font: 700 19px var(--f-ui);">open, Ω₀ &lt; 1</text>
+      <text x="150" y="244" text-anchor="middle" style="fill: var(--ink-soft); font: 600 17px var(--f-ui);">looks smaller: higher l</text>
+    </g>
+  </svg>
+  <ul>
+    <li>We see the ruler in the direction the light arrives from (dashed): its apparent size.</li>
+    <li class="fragment">Closed: like lines of longitude on a globe, light rays from us spread out and then come together again, so the ruler looks bigger. Open: they keep spreading, and it looks smaller.</li>
+  </ul>
+  <aside class="notes">Ryden §8.5: in a negatively curved universe the angular size of an object of known size at a known redshift is smaller than in a positively curved one. Drawn schematically, not to scale.</aside>
+</section>
+
+<section id="curvature" data-text-size="0.8">
+  <p class="kicker">Try it</p>
+  <h2>The curvature of the universe</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>The same physics at last scattering, in a curved universe: $\Omega_0 = \Omega_{m,0} + \Omega_{\Lambda,0}$, with $\Omega_{m,0}$ and $H_0$ fixed.</p>
+      <label class="olbers-label">$\Omega_0$ = <span data-v="O0"></span>: <span data-v="shape"></span></label>
+      <input class="olbers-slider" data-k="O0" type="range" min="0.8" max="1.2" step="0.01" value="1.1" aria-label="Omega 0">
+      <p class="w-out olbers-out">First peak at $l \approx$ <span data-v="peak"></span></p>
+      <p class="fragment"><strong>The data: flat.</strong> Planck, with other data: $\Omega_0 = 1.000 \pm 0.002$.</p>
+    </div>
+    <figure style="margin: 0;">
+      <div class="w-fig" data-widget="curvature" data-w="560" data-h="400"></div>
+      <p class="credit">Dots: Planck 2018. Faint: the flat best fit</p>
+    </figure>
+  </div>
+  <aside class="notes">The slider starts at a closed universe; move it to 1 to fit. The curve is the flat best-fit model shifted in l by the ratio of Sκ(r) to r (same sound horizon, different distance); CAMB with curvature gives the same peak positions (l ≈ 190 for Ω0 = 1.1, 250 for 0.9).
+    Planck 2018 with baryon acoustic oscillations: ΩK = 0.0007 ± 0.0019, so Ω0 = 1 − ΩK.</aside>
+</section>
+
+<section id="plane" data-text-size="0.8">
+  <p class="kicker">Using the fluctuations</p>
+  <h2>CMB and supernovae together</h2>
+  <div class="cols" style="grid-template-columns: auto 1fr; gap: 30px; align-items: center;">
+    <div class="w-fig" data-widget="plane" data-steps data-w="440" data-h="470"></div>
+    <div>
+      <ul>
+        <li><a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/07-parameters/#/sn-plane" target="_blank">Supernovae</a> (blue): the expansion is speeding up.</li>
+        <li class="fragment" data-fragment-index="1">CMB peaks (red): the universes where the sound horizon looks as big as it does: $\Omega_{m,0} + \Omega_{\Lambda,0} \approx 1$. Nearly <strong>perpendicular</strong> to the supernovae!</li>
+        <li class="fragment" data-fragment-index="2">Together: flat, $\Omega_{m,0} \approx 0.3$, $\Omega_{\Lambda,0} \approx 0.7$: the Benchmark Model.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">After Ryden Fig. 8.7, computed here. The red band: the distance to last scattering Sκ(r) within 3% of the best fit, with Ωm,0 h² = 0.143 fixed (the heights of the peaks measure it, so H0 changes with Ωm,0). The width is illustrative, close to Planck alone.
+    Each probe alone allows a long strip; they cross at one place. Adding the clusters and dynamics of Lecture 9 (Ωm,0 ≈ 0.3) gives the same point.</aside>
+</section>
+
+<section id="baryons" data-text-size="0.8">
+  <p class="kicker">Using the fluctuations</p>
+  <h2>The heights of the peaks: baryons</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>Baryons add mass but little pressure to the fluid: the sound speed drops, and the fluid falls deeper into the wells. The heights of the peaks depend on the baryon-to-photon ratio $\eta$.</li>
+        <li class="fragment">Fitting the peaks: $\;\eta = (6.10 \pm 0.06)\times10^{-10}$, so $n_{\text{bary},0} = \eta\,n_{\gamma,0} = 0.251$ m⁻³ and $$\Omega_{\text{bary},0} = 0.048 \pm 0.003$$</li>
+        <li class="fragment">Big Bang nucleosynthesis measures $\eta$ independently: next lecture.</li>
+      </ul>
+      <label class="olbers-label">$\eta$ = <span data-v="eta"></span> × 10⁻¹⁰: $\;\Omega_{\text{bary},0}$ = <span data-v="Ob"></span></label>
+      <input class="olbers-slider" data-k="eta" type="range" min="2" max="10" step="0.1" value="3" aria-label="eta in units of 1e-10">
+    </div>
+    <figure style="margin: 0;">
+      <div class="w-fig" data-widget="eta" data-w="540" data-h="400"></div>
+      <p class="credit">Dots: Planck 2018. Curves: CAMB models. Faint: the best fit</p>
+    </figure>
+  </div>
+  <aside class="notes">Ryden eqs. 8.67–8.70. The value of Ωbary,0 we have used since Lecture 9 comes from here (and from BBN). Ωbary,0 on the slider is for h = 0.68: Ωbary,0 h² = η / 2.74×10⁻⁸.
+    Move η: more baryons make the odd peaks (compressions) higher than the even ones (rarefactions), like a heavier ball on a spring that sinks lower. The peaks stay at the same l here (the angle of the sound horizon kept fixed).</aside>
+</section>
+
+<section id="summary" data-text-size="0.85">
+  <h2>Summary: CMB fluctuations</h2>
+  <ul>
+    <li class="fragment">After the mean and the dipole: fluctuations $\delta T/T \sim 10^{-5}$. Their statistics: spherical harmonics, $C_l$, and the power spectrum $\Delta_T(l)$, with $\theta \sim 180^\circ/l$.</li>
+    <li class="fragment">Larger than the horizon at last scattering ($1.1^\circ$, $l &lt; 160$): the <strong>Sachs–Wolfe plateau</strong>, $\Delta_T \approx 30\ \mu$K, from the potential of the dark matter.</li>
+    <li class="fragment">Smaller: <strong>acoustic peaks</strong>, sound waves in the photon-baryon fluid. The first peak, $l \approx 220$, is the sound horizon, $0.145$ Mpc: a standard ruler. The universe is <strong>flat</strong>.</li>
+    <li class="fragment">The heights of the peaks: $\eta = 6.1\times10^{-10}$, $\Omega_{\text{bary},0} = 0.048$.</li>
+  </ul>
+</section>
+
+<section id="exercises">
+  <h2>Exercise session</h2>
+  <p>Exercises on the <strong>cosmic microwave background</strong>: on Canvas, with their answer sheet.</p>
+  <!-- TODO: Canvas link to the CMB exercises -->
+</section>
+
+<section id="before-next-time">
+  <h2>Before next time</h2>
+  <ul>
+    <li>Next lecture: <strong>Thursday 10 December</strong>: Big Bang nucleosynthesis</li>
+    <li>Read <strong>Ryden chapter 9</strong></li>
+    <li><a href="https://canvas.su.se/courses/12102/modules/items/204296" target="_blank"><em>Problem set 5</em></a> is due <strong>Thursday 10 December, 10:00</strong>, in Canvas</li>
+    <li>Literature review: the written report is due <strong>Tuesday 15 December</strong></li>
+  </ul>
+</section>
+
+</div></div>
+</body>
+</html>

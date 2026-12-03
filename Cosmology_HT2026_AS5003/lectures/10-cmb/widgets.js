@@ -42,14 +42,29 @@ const Gamma = (z, x) => x * nb0 * (1 + z) ** 3 * sigmaT * c;
 const Hm = (z) => H0 * Math.sqrt(benchmark.Om) * (1 + z) ** 1.5;
 
 const widgets = {
-  // the FIRAS spectrum with a blackbody of temperature data-k="T"; the error bars are tiny, so a
-  // checkbox data-k="big" draws them 400 times larger
+  // the FIRAS spectrum, with its (tiny) error bars, and a blackbody of temperature data-k="T". With
+  // data-steps, the data appear on the first click
   firas: (box, s) => {
-    const C = colours(), T = s.T ?? T_cmb, k = s.big ? 400 : 1, nus = d3.range(10, 700, 2);
+    const C = colours(), T = s.T ?? T_cmb, nus = d3.range(10, 700, 2);
+    const steps = "steps" in box.dataset, data = steps ? "step-1" : "step-0";
+    // data-band: the frequencies the atmosphere absorbs (oxygen lines near 60 and 118 GHz, water vapour at
+    // 183 GHz and, from about 300 GHz up, almost everything); data-nodata: the curve without the FIRAS points
+    const band = "band" in box.dataset, nodata = "nodata" in box.dataset;
     const marks = [
+      ...(band ? [
+        Plot.rectX([[50, 70], [114, 122], [175, 191], [300, 700]], { x1: (d) => d[0], x2: (d) => d[1], y1: 0, y2: 420, fill: C.ink_soft, fillOpacity: 0.22 }),
+        Plot.text([[500, 250]], { text: () => "absorbed by the\natmosphere", fill: C.ink_soft, fontWeight: 700, fontSize: 18, lineHeight: 1.2 }),
+      ] : []),
       Plot.line(nus, { x: (n) => n, y: (n) => planckMJy(n, T), stroke: C.hot, strokeWidth: 3 }),
-      Plot.ruleX(firas, { x: "nu", y1: (d) => d.I - k * d.e, y2: (d) => d.I + k * d.e, stroke: C.ink, strokeWidth: 2 }),
-      Plot.dot(firas, { x: "nu", y: "I", r: 3, fill: C.ink }),
+      ...(nodata ? [] : [
+        Plot.ruleX(firas, { x: "nu", y1: (d) => d.I - d.e, y2: (d) => d.I + d.e, stroke: C.ink, strokeWidth: 2, className: data }),
+        Plot.dot(firas, { x: "nu", y: "I", r: 3, fill: C.ink, className: data }),
+        // legend, top right
+        Plot.dot([[430, 395]], { r: 4, fill: C.ink, className: data }),
+        Plot.text([[450, 395]], { text: () => "COBE/FIRAS data", textAnchor: "start", fill: C.ink, className: data }),
+      ]),
+      Plot.line([[415, 365], [445, 365]], { stroke: C.hot, strokeWidth: 3 }),
+      Plot.text([[450, 365]], { text: () => `blackbody, T = ${T.toFixed(4)} K`, textAnchor: "start", fill: C.ink }),
     ];
     box.replaceChildren(Plot.plot(withAxes({
       width: +(box.dataset.w ?? 520), height: +(box.dataset.h ?? 380), marginLeft: 56, marginBottom: 46, marginTop: 32, marginRight: 20, style: style(C),
@@ -57,73 +72,77 @@ const widgets = {
       y: { domain: [0, 420], label: "↑ intensity (MJy/sr)", labelAnchor: "top", labelArrow: "none" },
       marks,
     }, C.ink)));
-    fill(box, { T: T.toFixed(3), peak: wienPeakGHz(T).toFixed(0), lam: (2.898e-3 / T * 1e3).toFixed(2) });
-  },
-
-  // blackbody spectra against wavelength (log axis), each scaled to its own peak: the Sun, a person,
-  // the CMB, with Wien's law λpeak = b/T marked. With data-steps the curves appear on a click.
-  blackbodies: (box) => {
-    const C = colours(), steps = "steps" in box.dataset, b = 2.898e-3;
-    const bodies = [{ name: "Sun, 5800 K", T: 5800, c: C.gold }, { name: "you, 310 K", T: 310, c: C.accent }, { name: "CMB, 2.7 K", T: T_cmb, c: C.hot }];
-    const Bl = (lam, T) => 1 / (lam ** 5 * Math.expm1(0.014388 / (lam * T)));
-    const lams = d3.range(-7.3, -1.5001, 0.01).map((x) => 10 ** x);
-    const marks = bodies.flatMap((o) => {
-      const peak = b / o.T, Bp = Bl(peak, o.T), cl = steps ? "step-1" : "step-0";
-      const label = peak < 1e-6 ? `${(peak * 1e9).toFixed(0)} nm` : peak < 1e-3 ? `${(peak * 1e6).toFixed(0)} μm` : `${(peak * 1e3).toFixed(2)} mm`;
-      return [
-        Plot.line(lams, { x: (l) => l, y: (l) => Bl(l, o.T) / Bp, stroke: o.c, strokeWidth: 3 }),
-        Plot.text([[peak, 1]], { text: () => o.name, fill: o.c, fontWeight: 700, dy: -14 }),
-        Plot.ruleX([peak], { y1: 0, y2: 1, stroke: o.c, strokeDasharray: "3 4", className: cl }),
-        Plot.text([[peak, 0]], { text: () => label, fill: o.c, fontWeight: 700, dy: -10, dx: 6, textAnchor: "start", className: cl }),
-      ];
-    });
-    box.replaceChildren(Plot.plot(withAxes({
-      width: +(box.dataset.w ?? 560), height: +(box.dataset.h ?? 340), marginLeft: 56, marginBottom: 46, marginTop: 36, marginRight: 20, style: style(C),
-      x: { type: "log", domain: [10 ** -7.3, 10 ** -1.5], ticks: [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2], tickFormat: (d) => ({ 1e-7: "100 nm", 1e-6: "1 μm", 1e-5: "10 μm", 1e-4: "100 μm", 1e-3: "1 mm", 1e-2: "1 cm" })[d] ?? "",
-        label: "wavelength λ →", labelAnchor: "right", labelArrow: "none" },
-      y: { domain: [0, 1.15], label: "↑ intensity, scaled to the peak", labelAnchor: "top", labelArrow: "none" },
-      marks,
-    }, C.ink)));
     if (steps) showSteps(box);
+    fill(box, { T: T.toFixed(4), peak: wienPeakGHz(T).toFixed(0), lam: (2.898e-3 / T * 1e3).toFixed(2) });
   },
 
-  // the energies of the CMB photons at redshift z (slider data-k="lz" = log10(1 + z)): the fraction
-  // of photons per unit ln E for a blackbody of T = T0 (1 + z), on log axes, with the mean energy
-  // 2.70 kT. With data-tail: the ionization energy of hydrogen, the photons above it shaded, and how
-  // many there are per baryon (η = 6.1 × 10⁻¹⁰).
-  photons: (box, s) => {
-    const C = colours(), z = 10 ** s.lz - 1, T = T_cmb * (1 + z), kT = kB * T, tail = "tail" in box.dataset, eta = 6.1e-10;
-    const norm = 2 * 1.2020569; // ∫ x²/(eˣ − 1) dx
-    const f = (E) => { const x = E / kT; return x ** 3 / Math.expm1(x) / norm; };
-    const Es = d3.range(-6, 2.0001, 0.01).map((x) => 10 ** x).filter((E) => f(E) > 1e-30);
+  // Wien's law: the FIRAS spectrum (as on the previous slide) and a blackbody of temperature data-k="T",
+  // against frequency or, with the checkbox data-k="lam", against wavelength. The dashed curve is where the
+  // peak goes as T changes: λpeak T = b, with Iλ at the peak ∝ T⁵; per unit frequency fpeak ∝ T, Iν ∝ T³.
+  wien: (box, s) => {
+    const C = colours(), T = s.T ?? T_cmb, lam = !!s.lam;
+    // Iν in MJy/sr, and Iλ = Iν c/λ² in 10⁻⁷ W m⁻² sr⁻¹ mm⁻¹ (λ in mm, 1 MJy = 10⁻²⁰ W m⁻² Hz⁻¹)
+    const cmm = 2.99792458e11, toL = (nu, I) => (I * 1e-20 * cmm / (cmm / (nu * 1e9)) ** 2) / 1e-7;
+    const pt = (nu, I) => (lam ? [cmm / (nu * 1e9), toL(nu, I)] : [nu, I]);
+    const nus = d3.range(5, 2000, 1), b = 2.8978; // b in mm K
+    const peakNu = (t) => (lam ? cmm / (b / t) / 1e9 : wienPeakGHz(t)); // frequency of the peak (GHz)
+    const locus = d3.range(0.3, 4.01, 0.01).map((t) => pt(peakNu(t), planckMJy(peakNu(t), t)));
+    const pk = pt(peakNu(T), planckMJy(peakNu(T), T));
     const marks = [
-      Plot.line(Es, { x: (E) => E, y: f, stroke: C.hot, strokeWidth: 3, clip: true }),
-      Plot.ruleX([2.701 * kT], { stroke: C.hot, strokeDasharray: "4 4" }),
-      Plot.text([[2.701 * kT, tail ? 1e-21 : 3]], { text: () => "mean energy", fill: C.hot, fontWeight: 700, textAnchor: tail ? "end" : "start", dx: tail ? -6 : 6 }),
+      Plot.line(locus, { stroke: C.ink_soft, strokeWidth: 2, strokeDasharray: "6 5", clip: true }),
+      Plot.line(nus.map((n) => pt(n, planckMJy(n, T))), { stroke: C.hot, strokeWidth: 3, clip: true }),
+      Plot.dot(firas.map((d) => pt(d.nu, d.I)), { r: 3, fill: C.ink }),
+      Plot.ruleX([pk[0]], { y1: 0, y2: pk[1], stroke: C.hot, strokeDasharray: "3 4" }),
+      Plot.dot([pk], { r: 7, fill: C.gold, stroke: C.bg, strokeWidth: 1.5 }),
+      Plot.text([[pk[0], 0]], { text: () => (lam ? `λpeak = ${pk[0].toFixed(2)} mm` : `fpeak = ${pk[0].toFixed(0)} GHz`), fill: C.hot, fontWeight: 700, textAnchor: "start", dx: 6, dy: -10 }),
+      Plot.text([lam ? [0.95, 14] : [215, 630]], { text: () => (lam ? "λpeak T = b" : "fpeak ∝ T"), fill: C.ink_soft, fontWeight: 700, textAnchor: "start" }),
     ];
-    const xq = Q / kT, frac = (xq * xq + 2 * xq + 2) * Math.exp(-xq) / norm;
-    if (tail) marks.push(
-      Plot.areaY(Es.filter((E) => E >= Q), { x: (E) => E, y1: 1e-24, y2: (E) => Math.max(f(E), 1e-24), fill: C.hot, fillOpacity: 0.3, clip: true }),
-      Plot.ruleX([Q], { stroke: C.ink, strokeWidth: 2 }),
-      Plot.text([[Q, 3]], { text: () => "13.6 eV", fill: C.ink, fontWeight: 700, textAnchor: "end", dx: -6 }));
     box.replaceChildren(Plot.plot(withAxes({
-      width: +(box.dataset.w ?? 520), height: +(box.dataset.h ?? 360), marginLeft: 60, marginBottom: 46, marginTop: 32, marginRight: 20, style: style(C),
-      x: { type: "log", domain: [1e-6, 100], tickFormat: pow, label: "photon energy E (eV) →", labelAnchor: "right", labelArrow: "none" },
-      y: { type: "log", domain: [1e-24, 10], ticks: [1e-24, 1e-20, 1e-16, 1e-12, 1e-8, 1e-4, 1], tickFormat: pow, label: "↑ fraction of photons per ln E", labelAnchor: "top", labelArrow: "none" },
+      width: +(box.dataset.w ?? 560), height: +(box.dataset.h ?? 380), marginLeft: 56, marginBottom: 46, marginTop: 32, marginRight: 24, style: style(C),
+      x: lam ? { domain: [0, 5], label: "wavelength λ (mm) →", labelAnchor: "right", labelArrow: "none" }
+        : { domain: [0, 800], label: "frequency f (GHz) →", labelAnchor: "right", labelArrow: "none" },
+      y: lam ? { domain: [0, 15], label: "↑ intensity per unit wavelength (10⁻⁷ W m⁻² sr⁻¹ mm⁻¹)", labelAnchor: "top", labelArrow: "none" }
+        : { domain: [0, 650], label: "↑ intensity per unit frequency (MJy/sr)", labelAnchor: "top", labelArrow: "none" },
       marks,
     }, C.ink)));
-    fill(box, { z: z < 10 ? z.toFixed(1) : z.toFixed(0), T: T < 100 ? T.toFixed(1) : T.toFixed(0), E: (2.701 * kT).toPrecision(2),
+    fill(box, { T: T.toFixed(4) });
+  },
+
+  // the blackbody of the CMB at redshift z (slider data-k="lz" = log10(1 + z)), T = T0 (1 + z), per unit
+  // frequency and scaled to its peak, as on the earlier slides; the frequency of a 13.6 eV photon, Q/h,
+  // marked, with the photons above it shaded. The frequency axis follows T, so the curve keeps its shape
+  // and the line Q/h moves out into the tail as the universe cools. How many of those photons there are
+  // per baryon (η = 6.1 × 10⁻¹⁰) goes into the text.
+  ionizing: (box, s) => {
+    const C = colours(), z = 10 ** s.lz - 1, T = T_cmb * (1 + z), kT = kB * T, eta = 6.1e-10;
+    const fQ = Q / 4.135668e-15 / 1e15, fp = (2.82144 * kT) / 4.135668e-15 / 1e15; // in PHz (h in eV s)
+    const fmax = Math.max(1.3 * fQ, 4 * fp), shape = (f) => { const x = (f * 1e15 * 4.135668e-15) / kT; return x ** 3 / Math.expm1(x) / 1.42144; };
+    const fs = d3.range(0, 1.0001, 0.002).map((u) => u * fmax).filter((f) => f > 0);
+    const norm = 2 * 1.2020569, xq = Q / kT, frac = ((xq * xq + 2 * xq + 2) * Math.exp(-xq)) / norm; // photons above Q
+    const marks = [
+      Plot.areaY(fs.filter((f) => f >= fQ), { x: (f) => f, y: shape, fill: C.hot, fillOpacity: 0.35 }),
+      Plot.line(fs, { x: (f) => f, y: shape, stroke: C.hot, strokeWidth: 3 }),
+      Plot.ruleX([fQ], { y1: 0, y2: 1.1, stroke: C.ink, strokeWidth: 2 }),
+      Plot.text([[fQ, 1.1]], { text: () => "13.6 eV / h", fill: C.ink, fontWeight: 700, textAnchor: "start", dx: 6, dy: 4 }),
+    ];
+    box.replaceChildren(Plot.plot(withAxes({
+      width: +(box.dataset.w ?? 520), height: +(box.dataset.h ?? 360), marginLeft: 56, marginBottom: 46, marginTop: 32, marginRight: 20, style: style(C),
+      x: { domain: [0, fmax], label: "frequency f (10¹⁵ Hz) →", labelAnchor: "right", labelArrow: "none" },
+      y: { domain: [0, 1.15], ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], label: "↑ intensity, scaled to the peak", labelAnchor: "top", labelArrow: "none" },
+      marks,
+    }, C.ink)));
+    fill(box, { z: z < 10 ? z.toFixed(1) : z.toFixed(0), T: T < 100 ? T.toFixed(1) : T.toFixed(0),
       per: frac / eta < 1e-30 ? "fewer than 10⁻³⁰" : sci(frac / eta) });
   },
 
   // the same circles (Tissot's indicatrices: 6° circles every 30°) on two map projections of the Earth,
-  // select data-k="proj": Mercator keeps shapes but blows up areas near the poles; Mollweide keeps areas
+  // data-proj on the box (or a select data-k="proj"): Mercator keeps shapes but blows up areas near the poles; Mollweide keeps areas
   mollweide: async (box, s) => {
     const C = colours(), w = +(box.dataset.w ?? 640), h = +(box.dataset.h ?? 340);
     widgets.land ??= fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json").then((r) => r.json()).then((t) => topojson.feature(t, t.objects.land));
     const land = await widgets.land;
-    const merc = s.proj === "mercator", proj = merc ? d3.geoMercator() : d3.geoMollweide();
-    const outline = merc ? d3.geoGraticule().extentMajor([[-180, -80], [180, 80]]).outline() : { type: "Sphere" };
+    const merc = (box.dataset.proj ?? s.proj) === "mercator", proj = merc ? d3.geoMercator() : d3.geoMollweide();
+    const outline = merc ? d3.geoGraticule().extentMajor([[-180, -70], [180, 70]]).outline() : { type: "Sphere" };
     proj.fitExtent([[10, 10], [w - 10, h - 10]], outline);
     const path = d3.geoPath(proj);
     const circles = [];
@@ -141,6 +160,7 @@ const widgets = {
 
   // the ionized fraction X(z) from the Saha equation (Ryden Fig. 8.3) for the baryon-to-photon ratio
   // η = 10^data-k="leta"; the Benchmark value 6.1 × 10⁻¹⁰ stays as a faint curve. A gold dot where X = ½.
+  // data-flip: the redshift axis runs from high to low, so time runs left to right.
   saha: (box, s) => {
     const C = colours(), eta = 10 ** s.leta, zs = d3.range(600, 2000.001, 2), zr = zHalf(eta);
     const marks = [
@@ -151,7 +171,7 @@ const widgets = {
     ];
     box.replaceChildren(Plot.plot(withAxes({
       width: +(box.dataset.w ?? 520), height: +(box.dataset.h ?? 360), marginLeft: 56, marginBottom: 46, marginTop: 32, marginRight: 20, style: style(C),
-      x: { domain: [600, 2000], ...zAxis(s) },
+      x: { domain: [600, 2000], ...zAxis({ flip: "flip" in box.dataset || s.flip }) },
       y: { domain: [0, 1.05], label: "↑ ionized fraction X", labelAnchor: "top", labelArrow: "none" },
       marks,
     }, C.ink)));
@@ -162,22 +182,23 @@ const widgets = {
   // the photon scattering rate Γ(z) = X(z) nb σT c (X from the Saha equation) and the expansion rate
   // H(z) of a matter-dominated universe (Ryden §8.3), in s⁻¹ on log axes; decoupling where they cross.
   // The checkbox data-k="ion" adds Γ for a universe that stayed ionized (X = 1).
+  // data-flip: the redshift axis runs from high to low, so time runs left to right.
   decouple: (box, s) => {
-    const C = colours(), eta = 6.1e-10, zs = d3.range(Math.log10(11), Math.log10(3001) + 1e-9, 0.002).map((x) => 10 ** x - 1);
+    const flip = "flip" in box.dataset || s.flip, C = colours(), eta = 6.1e-10, zs = d3.range(Math.log10(11), Math.log10(3001) + 1e-9, 0.002).map((x) => 10 ** x - 1);
     let zd = 2000; while (Gamma(zd, X(zd, eta)) > Hm(zd)) zd -= 0.5;
     const marks = [
       Plot.line(zs, { x: (z) => z, y: (z) => Hm(z), stroke: C.ink, strokeWidth: 3 }),
-      Plot.text([[14, Hm(14)]], { text: () => "expansion rate H", fill: C.ink, fontWeight: 700, textAnchor: "start", dy: -14, rotate: -14 }),
+      Plot.text([[300, Hm(300)]], { text: () => "expansion rate H", fill: C.ink, fontWeight: 700, dy: 16, rotate: flip ? 15 : -15 }),
       Plot.line(zs.filter((z) => Gamma(z, X(z, eta)) > 1e-19), { x: (z) => z, y: (z) => Gamma(z, X(z, eta)), stroke: C.hot, strokeWidth: 3 }),
-      Plot.text([[1700, Gamma(1700, X(1700, eta))]], { text: () => "scattering rate Γ", fill: C.hot, fontWeight: 700, textAnchor: "end", dx: -10 }),
+      Plot.text([[1700, Gamma(1700, X(1700, eta))]], { text: () => "scattering rate Γ", fill: C.hot, fontWeight: 700, textAnchor: flip ? "start" : "end", dx: flip ? 10 : -10 }),
       Plot.dot([[zd, Hm(zd)]], { r: 7, fill: C.gold, stroke: C.bg, strokeWidth: 1.5 }),
     ];
     if (s.ion) marks.push(
       Plot.line(zs, { x: (z) => z, y: (z) => Gamma(z, 1), stroke: C.hot, strokeWidth: 2.5, strokeDasharray: "7 5" }),
-      Plot.text([[14, Gamma(14, 1)]], { text: () => "if it stayed ionized (X = 1)", fill: C.hot, textAnchor: "start", dy: -14 }));
+      Plot.text([[150, Gamma(150, 1)]], { text: () => "if it stayed ionized (X = 1)", fill: C.hot, dy: -18, rotate: flip ? 28 : -28 }));
     box.replaceChildren(Plot.plot(withAxes({
       width: +(box.dataset.w ?? 520), height: +(box.dataset.h ?? 360), marginLeft: 60, marginBottom: 46, marginTop: 32, marginRight: 20, style: style(C),
-      x: { type: "log", domain: [10, 3000], ticks: [10, 30, 100, 300, 1000, 3000], tickFormat: (d) => String(d), ...zAxis(s) },
+      x: { type: "log", domain: [10, 3000], ticks: [10, 30, 100, 300, 1000, 3000], tickFormat: (d) => String(d), ...zAxis({ flip }) },
       y: { type: "log", domain: [1e-19, 1e-9], tickFormat: pow, label: "↑ rate (s⁻¹)", labelAnchor: "top", labelArrow: "none" },
       marks,
     }, C.ink)));

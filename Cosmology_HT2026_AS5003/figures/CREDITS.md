@@ -34,6 +34,8 @@ Most were taken from Sambit's Keynote decks (Lecture 1: `Lecture1_26Nov03.key`, 
 | `scale-5-cfa-redshift-slice.png` | CfA redshift survey slice and its position on the sky | de Lapparent, Geller & Huchra (1986), via a slide montage | check |
 | `2dfgrs-redshift-cone.gif` | 2dF Galaxy Redshift Survey cone | 2dFGRS team (Colless et al. 2001) | credit |
 | `planck-cmb-map.jpg` | All-sky CMB map, Planck | ESA and the Planck Collaboration, via Wikimedia Commons, *Cosmic Microwave Background (CMB).jpeg* (CC BY 4.0) | free |
+| `cmb-patch-cobe-wmap-planck.jpg` | The same 10° × 10° patch of the CMB seen by COBE, WMAP and Planck | NASA/JPL-Caltech/ESA, PIA16874 *The Universe Comes into Sharper Focus* | free |
+| `cmb-patch-cobe.jpg`, `cmb-patch-cobe-wmap.jpg` | The same, with the later panels blacked out (our adaptation, for step-by-step reveal) | NASA/JPL-Caltech/ESA, PIA16874 | free |
 | `frames-of-reference.png` | Two frames of reference in relative motion | Krea, Wikimedia Commons, *Frames of reference in relative motion.svg* (CC BY-SA 3.0) | credit |
 | `cinnamon-bun.jpg` | Swedish cinnamon bun | from the 2022 Keynote, source unknown (stock photo) | check |
 | `bobblehead-newton.png`, `bobblehead-einstein.png` | Newton and Einstein bobbleheads (L4) | cropped from a screenshot in the 2021/2022 Keynote, source unknown (product photos) | check |
@@ -63,6 +65,8 @@ Most were taken from Sambit's Keynote decks (Lecture 1: `Lecture1_26Nov03.key`, 
 | `illustris-dark-matter-gas.jpg`, `illustris-hudf-real-simulated.jpg` | Illustris simulation: dark matter and gas; real vs simulated deep field | Illustris Collaboration (illustris-project.org); HUDF: NASA, ESA | credit |
 | `holmdel-horn-antenna.jpg` | The Holmdel horn antenna of Penzias and Wilson | NASA, via Wikimedia Commons, *Horn Antenna-in Holmdel, New Jersey.jpeg* (public domain) | free |
 | `cobe-dmr-maps.png` | COBE/DMR sky maps: monopole, dipole, fluctuations | NASA / COBE Science Team (screenshot from the 2021 Keynote) | free |
+| `cobe-dmr-map-1.png`, `-2`, `-3` | The three panels of `cobe-dmr-maps.png`, cut apart to reveal one by one | NASA / COBE Science Team | free |
+| `meghnad-saha-stamp.jpg` | Meghnad Saha, Indian postage stamp, 1993 | India Post, Government of India, via Wikimedia Commons, *Meghnad Saha 1993 stamp of India.jpg* (Government Open Data License – India, attribution) | credit |
 | `wmap-9yr-ilc-map.jpg` | WMAP nine-year CMB map (ILC) | NASA / WMAP Science Team | free |
 | `xenon1t-limits.png` | XENON1T upper limits on the WIMP–nucleon cross section (Fig. 4, caption cropped) | XENON Collaboration (2017), PRL 119, 181301, via Wikimedia Commons *XENON1T.png* (CC BY 4.0) | credit |
 | `fermi-gamma-sky.jpg` | Fermi LAT 12-year all-sky gamma-ray map | NASA/DOE/Fermi LAT Collaboration; NASA SVS 14090, via Wikimedia Commons (public domain) | free |
