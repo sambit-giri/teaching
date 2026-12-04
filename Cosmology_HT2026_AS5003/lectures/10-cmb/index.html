@@ -59,7 +59,7 @@
     </figure>
     <figure>
       <div class="w-fig" data-widget="firas" data-w="520" data-h="395" style="align-self: start;"></div>
-      <p class="credit">The CMB spectrum measured by COBE/FIRAS (Fixsen et al. 1996) and a blackbody at 2.7255 K</p>
+      <p class="credit">The CMB spectrum measured by COBE (Fixsen et al. 1996) and a blackbody at 2.7255 K</p>
     </figure>
   </div>
 </section>
@@ -140,15 +140,15 @@
       <p>A <strong>blackbody</strong>: any object or system in thermal equilibrium that emits photons, like a light-bulb filament, a star, or you. Its photons follow the Planck distribution, set by one number, the temperature $T$:</p>
       $$\varepsilon(f)\,df = \frac{8\pi h}{c^3}\,\frac{f^3\,df}{\exp(hf/kT) - 1}$$
       <label class="olbers-label">Temperature $T$ = <span data-v="T"></span> K</label>
-      <input class="olbers-slider" data-k="T" type="range" min="2.2" max="3.2" step="0.0005" value="2.7255" aria-label="temperature">
+      <input class="olbers-slider" data-k="T" type="range" min="2.2" max="3" step="0.0005" value="2.7255" aria-label="temperature">
       <div class="fragment" data-fragment-index="1">
-        <p>COBE/FIRAS (1990) measured the CMB at 43 frequencies: a perfect blackbody, $\;T_0 = 2.7255 \pm 0.0006$ K. Penzias and Wilson, from the ground: $3.5 \pm 1$ K.</p>
+        <p>COBE (1990) measured the CMB at 43 frequencies: a perfect blackbody, $\;T_0 = 2.7255 \pm 0.0006$ K.<br>Penzias and Wilson, from the ground: $3.5 \pm 1$ K.</p>
       </div>
     </div>
     <div class="w-fig" data-widget="firas" data-steps data-w="520" data-h="400"></div>
   </div>
   <aside class="notes">Each variable: f the frequency, h Planck's constant, k Boltzmann's constant; ε(f)df the energy per unit volume in photons with frequencies f to f + df. Low f: Rayleigh–Jeans, ∝ f². High f: Wien, ∝ f³ e^(−hf/kT).
-    First the curve alone: one number, T, sets its shape. Then the click shows the data. The data are 43 FIRAS points; their error bars are drawn, but are smaller than the dots. Move T away from 2.7255 K: the curve misses the points.
+    First the curve alone: one number, T, sets its shape. Then the click shows the data. The data are 43 points from FIRAS, the COBE spectrometer; their error bars are drawn, but are smaller than the dots. Move T away from 2.7255 K: the curve misses the points.
     John Mather (FIRAS) and George Smoot (DMR) shared the 2006 Nobel Prize for COBE.</aside>
 </section>
 
@@ -161,13 +161,13 @@
       $$\lambda_\text{peak} = \frac{b}{T}, \qquad b = 2.9\times10^{-3}\ \text{m K}$$
       <label class="w-toggle"><input type="checkbox" data-k="lam"> <span>Plot against wavelength</span></label>
       <label class="olbers-label">Temperature $T$ = <span data-v="T"></span> K</label>
-      <input class="olbers-slider" data-k="T" type="range" min="2.2" max="3.2" step="0.0005" value="2.7255" aria-label="temperature">
+      <input class="olbers-slider" data-k="T" type="range" min="2.2" max="3" step="0.0005" value="2.7255" aria-label="temperature">
       <p><strong>Q:</strong> The Sun's surface is at about 5800 K. At what wavelength does its spectrum peak?</p>
       <p class="fragment">Sun: about 500 nm, visible light. CMB: 1.06 mm, microwaves.</p>
     </div>
     <figure style="margin: 0;">
       <div class="w-fig" data-widget="wien" data-w="560" data-h="400"></div>
-      <p class="credit">Dots: COBE/FIRAS. Dashed: where the peak goes as $T$ changes</p>
+      <p class="credit">Dots: COBE. Dashed: where the peak goes as $T$ changes</p>
     </figure>
   </div>
   <aside class="notes">Start with the same plot as the previous slide (per unit frequency). Tick the box: per unit wavelength the CMB peaks at b/T = 1.06 mm. Move T: the peak slides along the dashed curve λpeak T = b, and gets higher (Iλ at the peak ∝ T⁵). Hotter: bluer and brighter.
@@ -184,11 +184,11 @@
   <div class="fragment">
     <p>For the CMB today, $T_0 = 2.7255$ K:</p>
     $$\varepsilon_\text{CMB,0} = 4.175\times10^{-14}\ \text{J m}^{-3} = 0.2606\ \text{MeV m}^{-3}, \qquad n_\text{CMB,0} = 4.107\times10^8\ \text{m}^{-3} \approx 411\ \text{cm}^{-3}$$
-  </div>
-  <ul class="fragment">
+  <ul>
     <li>The energy density is small: about 1/19 000 of the critical density ($\varepsilon_{c,0} \approx 4870$ MeV m⁻³).</li>
     <li>But each photon has little energy, $\langle E\rangle = 2.70\,kT_0 = 6.3\times10^{-4}$ eV, so there are <strong>many</strong> photons.</li>
   </ul>
+  </div>
   <aside class="notes">411 photons in every cubic centimetre, everywhere in the universe, including this room.
     ε_c,0 = 4870 MeV m⁻³ for H0 = 68 km/s/Mpc.</aside>
 </section>
@@ -214,7 +214,7 @@
   <p class="kicker">What the CMB tells us</p>
   <h2>The CMB in an expanding universe</h2>
   <ul>
-    <li>Each photon's wavelength stretches with the expansion: $\lambda \propto a$.</li>
+    <li>Each photon's wavelength stretches with the expansion: $\lambda \propto a$ (<a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/03-curvature/#/redshift-a" target="_blank">Lecture 3</a>).</li>
     <li class="fragment">Photons are radiation, $w = 1/3$, so their energy density $\;\varepsilon_\gamma \propto a^{-3(1+w)} = a^{-4}$ (<a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/05-single/#/eps-a" target="_blank">Lecture 5</a>).</li>
     <li class="fragment">With Stefan–Boltzmann, $\varepsilon_\gamma = \alpha T^4 \propto a^{-4}$, so $$T \propto \frac{1}{a} \qquad\Leftrightarrow\qquad T = T_0\,(1+z)$$</li>
     <li class="fragment">Then $n_\gamma = \beta T^3 \propto a^{-3}$, just like the baryons, $n_\text{bary} \propto a^{-3}$. So $\eta = n_\text{bary}/n_\gamma$ <strong>does not change</strong>.</li>
@@ -230,18 +230,18 @@
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <ul>
       <li>The Earth's atmosphere absorbs much of the CMB's spectrum (grey): from the ground we see only parts of it.</li>
-      <li class="fragment" data-fragment-index="1"><strong>COBE</strong> (1989), in space: the full spectrum (FIRAS).</li>
-      <li class="fragment" data-fragment-index="2">COBE also made the first maps of the whole sky (DMR), and found fluctuations of $10^{-5}$, but <strong>blurry</strong>. Nobel Prize 2006: John Mather and George Smoot.</li>
+      <li class="fragment" data-fragment-index="1"><strong>COBE</strong> (1989), in space: the full spectrum.</li>
+      <li class="fragment" data-fragment-index="2">COBE also made the first maps of the whole sky, and found fluctuations of $10^{-5}$, but <strong>blurry</strong>. Nobel Prize 2006: John Mather and George Smoot.</li>
       <li class="fragment" data-fragment-index="3"><strong>WMAP</strong> (2001–2010): sharp enough to study the fluctuations (next lecture).</li>
       <li class="fragment" data-fragment-index="4"><strong>Planck</strong> (2009–2013): sharper still.</li>
       <li class="fragment" data-fragment-index="5">The whole sky, as Planck sees it.</li>
     </ul>
     <div class="r-stack" style="width: 540px; height: 420px;">
       <div class="fragment fade-out" data-fragment-index="1" style="width: 540px;">
-        <div class="w-fig" data-widget="firas" data-band data-nodata data-w="540" data-h="400"></div>
+        <div class="w-fig" data-widget="firas" data-ymax="420" data-band data-nodata data-w="540" data-h="400"></div>
       </div>
       <div class="fragment fade-in-then-out" data-fragment-index="1" style="width: 540px;">
-        <div class="w-fig" data-widget="firas" data-w="540" data-h="400"></div>
+        <div class="w-fig" data-widget="firas" data-ymax="420" data-w="540" data-h="400"></div>
       </div>
       <figure class="fragment fade-in-then-out" data-fragment-index="2" style="margin: 0; width: 540px;">
         <img class="photo" src="../../figures/cmb-patch-cobe.jpg" alt="The COBE satellite and its view of a patch of the CMB: a smooth gradient" style="width: 100%;">
@@ -299,10 +299,10 @@
       </ul>
     </div>
     <figure style="margin: 0; width: 340px;">
-      <img class="photo" src="../../figures/cobe-dmr-map-1.png" alt="COBE DMR map: the same temperature everywhere" style="width: 100%;">
-      <img class="photo fragment" data-fragment-index="1" src="../../figures/cobe-dmr-map-2.png" alt="COBE DMR map with the mean removed: a dipole" style="width: 100%;">
-      <img class="photo fragment" data-fragment-index="4" src="../../figures/cobe-dmr-map-3.png" alt="COBE DMR map with the dipole removed: the Milky Way in red, and fluctuations" style="width: 100%;">
-      <p class="credit">COBE/DMR. NASA</p>
+      <img class="photo" src="../../figures/cobe-dmr-map-1.png" alt="COBE map: the same temperature everywhere" style="width: 100%;">
+      <img class="photo fragment" data-fragment-index="1" src="../../figures/cobe-dmr-map-2.png" alt="COBE map with the mean removed: a dipole" style="width: 100%;">
+      <img class="photo fragment" data-fragment-index="4" src="../../figures/cobe-dmr-map-3.png" alt="COBE map with the dipole removed: the Milky Way in red, and fluctuations" style="width: 100%;">
+      <p class="credit">COBE. NASA</p>
     </figure>
   </div>
   <aside class="notes">ΔT/T0 = 3.36 mK / 2.7255 K = 1.23×10⁻³ = v/c, so v = 370 km/s, towards Galactic longitude 264°, latitude 48° (Leo/Crater).

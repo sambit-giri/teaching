@@ -45,31 +45,34 @@ const widgets = {
   // the FIRAS spectrum, with its (tiny) error bars, and a blackbody of temperature data-k="T". With
   // data-steps, the data appear on the first click
   firas: (box, s) => {
-    const C = colours(), T = s.T ?? T_cmb, nus = d3.range(10, 700, 2);
+    const C = colours(), T = s.T ?? T_cmb, nus = d3.range(5, 800, 2);
     const steps = "steps" in box.dataset, data = steps ? "step-1" : "step-0";
     // data-band: the frequencies the atmosphere absorbs (oxygen lines near 60 and 118 GHz, water vapour at
     // 183 GHz and, from about 300 GHz up, almost everything); data-nodata: the curve without the FIRAS points
     const band = "band" in box.dataset, nodata = "nodata" in box.dataset;
+    // data-ymax: top of the y axis; the default leaves room for the hottest curve the slider allows (T = 3 K)
+    const ymax = +(box.dataset.ymax ?? 550);
     const marks = [
       ...(band ? [
-        Plot.rectX([[50, 70], [114, 122], [175, 191], [300, 700]], { x1: (d) => d[0], x2: (d) => d[1], y1: 0, y2: 420, fill: C.ink_soft, fillOpacity: 0.22 }),
-        Plot.text([[500, 250]], { text: () => "absorbed by the\natmosphere", fill: C.ink_soft, fontWeight: 700, fontSize: 18, lineHeight: 1.2 }),
+        Plot.rectX([[50, 70], [114, 122], [175, 191], [300, 800]], { x1: (d) => d[0], x2: (d) => d[1], y1: 0, y2: ymax, fill: C.ink_soft, fillOpacity: 0.22 }),
+        Plot.text([[550, 0.6 * ymax]], { text: () => "absorbed by the\natmosphere", fill: C.ink_soft, fontWeight: 700, fontSize: 18, lineHeight: 1.2 }),
       ] : []),
-      Plot.line(nus, { x: (n) => n, y: (n) => planckMJy(n, T), stroke: C.hot, strokeWidth: 3 }),
+      Plot.line(nus, { x: (n) => n, y: (n) => planckMJy(n, T), stroke: C.hot, strokeWidth: 3, clip: true }),
       ...(nodata ? [] : [
         Plot.ruleX(firas, { x: "nu", y1: (d) => d.I - d.e, y2: (d) => d.I + d.e, stroke: C.ink, strokeWidth: 2, className: data }),
         Plot.dot(firas, { x: "nu", y: "I", r: 3, fill: C.ink, className: data }),
         // legend, top right
-        Plot.dot([[430, 395]], { r: 4, fill: C.ink, className: data }),
-        Plot.text([[450, 395]], { text: () => "COBE/FIRAS data", textAnchor: "start", fill: C.ink, className: data }),
+        Plot.dot([[430, 0.94 * ymax]], { r: 4, fill: C.ink, className: data }),
+        Plot.text([[450, 0.94 * ymax]], { text: () => "COBE data", textAnchor: "start", fill: C.ink, className: data }),
       ]),
-      Plot.line([[415, 365], [445, 365]], { stroke: C.hot, strokeWidth: 3 }),
-      Plot.text([[450, 365]], { text: () => `blackbody, T = ${T.toFixed(4)} K`, textAnchor: "start", fill: C.ink }),
+      Plot.line([[415, 0.875 * ymax], [445, 0.875 * ymax]], { stroke: C.hot, strokeWidth: 3 }),
+      Plot.text([[450, 0.875 * ymax]], { text: () => `blackbody, T = ${T.toFixed(4)} K`, textAnchor: "start", fill: C.ink }),
     ];
     box.replaceChildren(Plot.plot(withAxes({
       width: +(box.dataset.w ?? 520), height: +(box.dataset.h ?? 380), marginLeft: 56, marginBottom: 46, marginTop: 32, marginRight: 20, style: style(C),
-      x: { domain: [0, 700], label: "frequency f (GHz) →", labelAnchor: "right", labelArrow: "none" },
-      y: { domain: [0, 420], label: "↑ intensity (MJy/sr)", labelAnchor: "top", labelArrow: "none" },
+      // same axes as the Wien slide
+      x: { domain: [0, 800], ticks: d3.range(0, 801, 100), label: "frequency f (GHz) →", labelAnchor: "right", labelArrow: "none" },
+      y: { domain: [0, ymax], label: "↑ intensity (MJy/sr)", labelAnchor: "top", labelArrow: "none" },
       marks,
     }, C.ink)));
     if (steps) showSteps(box);
@@ -95,14 +98,14 @@ const widgets = {
       Plot.ruleX([pk[0]], { y1: 0, y2: pk[1], stroke: C.hot, strokeDasharray: "3 4" }),
       Plot.dot([pk], { r: 7, fill: C.gold, stroke: C.bg, strokeWidth: 1.5 }),
       Plot.text([[pk[0], 0]], { text: () => (lam ? `λpeak = ${pk[0].toFixed(2)} mm` : `fpeak = ${pk[0].toFixed(0)} GHz`), fill: C.hot, fontWeight: 700, textAnchor: "start", dx: 6, dy: -10 }),
-      Plot.text([lam ? [0.95, 14] : [215, 630]], { text: () => (lam ? "λpeak T = b" : "fpeak ∝ T"), fill: C.ink_soft, fontWeight: 700, textAnchor: "start" }),
+      Plot.text([lam ? [1.0, 10.3] : [185, 525]], { text: () => (lam ? "λpeak T = b" : "fpeak ∝ T"), fill: C.ink_soft, fontWeight: 700, textAnchor: "start" }),
     ];
     box.replaceChildren(Plot.plot(withAxes({
       width: +(box.dataset.w ?? 560), height: +(box.dataset.h ?? 380), marginLeft: 56, marginBottom: 46, marginTop: 32, marginRight: 24, style: style(C),
       x: lam ? { domain: [0, 5], label: "wavelength λ (mm) →", labelAnchor: "right", labelArrow: "none" }
         : { domain: [0, 800], label: "frequency f (GHz) →", labelAnchor: "right", labelArrow: "none" },
-      y: lam ? { domain: [0, 15], label: "↑ intensity per unit wavelength (10⁻⁷ W m⁻² sr⁻¹ mm⁻¹)", labelAnchor: "top", labelArrow: "none" }
-        : { domain: [0, 650], label: "↑ intensity per unit frequency (MJy/sr)", labelAnchor: "top", labelArrow: "none" },
+      y: lam ? { domain: [0, 11], label: "↑ intensity per unit wavelength (10⁻⁷ W m⁻² sr⁻¹ mm⁻¹)", labelAnchor: "top", labelArrow: "none" }
+        : { domain: [0, 550], label: "↑ intensity per unit frequency (MJy/sr)", labelAnchor: "top", labelArrow: "none" },
       marks,
     }, C.ink)));
     fill(box, { T: T.toFixed(4) });
