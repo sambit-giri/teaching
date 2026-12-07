@@ -346,4 +346,23 @@ html.print-pdf .reveal .slides section .fragment.fade-in-then-out { visibility: 
 .reveal .c-hot { color: var(--hot); }
 .reveal .c-accent { color: var(--accent); }
 .reveal .c-good { color: var(--good); }
+.reveal .c-cool { color: var(--cool); }
+.reveal .c-violet { color: var(--violet); }
+.reveal .c-gold { color: var(--gold); }
 .reveal .c-soft { color: var(--ink-soft); }
+
+/* Pop-up box opened by clicking a .pop-link (dotted underline) on the same slide; closed by a second
+   click or a click on the box. Hidden in the PDF. */
+.reveal .pop-link { cursor: pointer; border-bottom: 2px dotted var(--accent); }
+.reveal .popover {
+  position: absolute; right: 30px; top: 110px; z-index: 20; width: 640px; box-sizing: border-box;
+  padding: 14px 22px; text-align: left; font-size: 0.9em;
+  background: var(--card); border: 2px solid var(--accent); border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; cursor: pointer;
+}
+.reveal .popover.open { opacity: 1; visibility: visible; }
+.reveal .popover .pop-title { margin: 0 0 0.2em; font-weight: 700; color: var(--accent); }
+.reveal .popover .pop-cols { display: flex; align-items: center; gap: 16px; }
+.reveal .popover .katex-display { margin: 0.3em 0; }
+html.print-pdf .reveal .popover { display: none; }

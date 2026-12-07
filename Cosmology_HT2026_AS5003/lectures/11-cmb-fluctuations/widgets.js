@@ -9,7 +9,7 @@ import { withAxes } from "../../_shared/plot.js";
 import { planckTT, model } from "./data.js";
 
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const colours = () => Object.fromEntries(["ink", "ink-soft", "accent", "hot", "cool", "good", "gold", "violet", "edge", "bg"].map((k) => [k.replace("-", "_"), css(`--${k}`)]));
+const colours = () => Object.fromEntries(["ink", "ink-soft", "accent", "hot", "cool", "good", "gold", "violet", "pink", "edge", "bg"].map((k) => [k.replace("-", "_"), css(`--${k}`)]));
 const style = (C, fontSize = "16px") => ({ background: "transparent", color: C.ink, fontSize, fontFamily: css("--f-ui") });
 const fill = (box, v) => { for (const el of box.closest("section").querySelectorAll("[data-v]")) el.textContent = v[el.dataset.v] ?? ""; };
 const canvas = (W, H) => {
@@ -24,7 +24,7 @@ const diverging = (C) => { const lo = d3.interpolateRgb(C.cool, "#f4f1ea"), hi =
 // ---- the power spectrum ----
 
 // the multipole axis on a log scale, as Ryden Fig. 8.6, and ΔT in μK
-const lAxis = { type: "log", domain: [2, 2500], ticks: [2, 10, 100, 1000], tickFormat: (d) => String(d), label: "multipole l →", labelAnchor: "right", labelArrow: "none" };
+const lAxis = { type: "log", domain: [1, 2500], ticks: [1, 10, 100, 1000], tickFormat: (d) => String(d), label: "multipole l →", labelAnchor: "right", labelArrow: "none" };
 const dTAxis = (top = 90) => ({ domain: [0, top], label: "↑ ΔT (μK)", labelAnchor: "top", labelArrow: "none" });
 const curve = (ys, scale = 1) => model.l.map((l, i) => [l * scale, ys[i]]);
 const planckMarks = (C, r = 2.5) => [
@@ -115,6 +115,100 @@ function ylm(l, m, theta, phi) {
   return p * (m > 0 ? Math.cos(am * phi) : m < 0 ? Math.sin(am * phi) : 1);
 }
 
+// a Mollweide map W × H: the projection and the (x, y, θ, φ) of every 2 px pixel inside the sphere
+const skyPixels = (W, H) => {
+  const proj = d3.geoMollweide().fitExtent([[4, 4], [W - 4, H - 4]], { type: "Sphere" }), pts = [];
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) {
+    const p = proj.invert([x + 1, y + 1]);
+    if (p && Math.abs(p[0]) <= 180 && proj(p) && Math.hypot(proj(p)[0] - x - 1, proj(p)[1] - y - 1) < 0.5) pts.push([x, y, (90 - p[1]) * Math.PI / 180, p[0] * Math.PI / 180]);
+  }
+  return { proj, pts };
+};
+// draw values in [−1, 1] at the pixels of skyPixels, with the graticule and the outline
+const skyCanvas = (C, W, H, sky, vals, extra = 0) => {
+  const [cv, g] = canvas(W, H + extra), col = diverging(C);
+  sky.pts.forEach((p, i) => { g.fillStyle = col(vals[i]); g.fillRect(p[0], p[1], 2, 2); });
+  const path = d3.geoPath(sky.proj, g);
+  g.beginPath(); path(d3.geoGraticule10()); g.strokeStyle = "rgba(0,0,0,0.12)"; g.lineWidth = 1; g.stroke();
+  g.beginPath(); path({ type: "Sphere" }); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke();
+  return [cv, g];
+};
+
+// the opposite of showSteps: elements with class until-k fade out once k fragment groups are shown
+const hideSteps = (box) => {
+  const sec = box.closest("section");
+  const update = () => {
+    const shown = /print-pdf/.test(location.search) ? Infinity : new Set([...sec.querySelectorAll(".fragment.visible")].map((f) => f.dataset.fragmentIndex)).size;
+    for (const g of box.querySelectorAll("[class*='until-']")) {
+      const k = +[...g.classList].find((c) => c.startsWith("until-")).slice(6);
+      g.style.opacity = shown < k ? 1 : 0;
+    }
+  };
+  update();
+  if (!box.dataset.boundHide) { box.dataset.boundHide = "1"; for (const ev of ["fragmentshown", "fragmenthidden", "slidechanged"]) Reveal.on(ev, update); }
+};
+
+// a sphere seen from longitude −20°, elevation 20°, as an SVG W × H, with its outline and equator; returns
+// the SVG and drawing helpers in 3D: line, curve (dashed where behind the sphere), text, dot
+function sphereView(C, W, H) {
+  const R = Math.min(W, H) * 0.36, cx = W * 0.5, cy = H * 0.55, az = (-20 * Math.PI) / 180, el = (20 * Math.PI) / 180;
+  // screen (X, Y) and depth (> 0: in front of the sphere)
+  const pr = ([x, y, z]) => {
+    const x1 = x * Math.cos(az) - y * Math.sin(az), y1 = x * Math.sin(az) + y * Math.cos(az);
+    return { X: cx + R * y1, Y: cy - R * (z * Math.cos(el) - x1 * Math.sin(el)), d: x1 * Math.cos(el) + z * Math.sin(el) };
+  };
+  const sph = (t, f, r = 1) => [r * Math.sin(t) * Math.cos(f), r * Math.sin(t) * Math.sin(f), r * Math.cos(t)];
+  const svg = d3.create("svg").attr("width", W).attr("height", H).style("font", `600 18px ${css("--f-ui")}`).style("overflow", "visible");
+  const line = (pts, o) => { const p = pts.map(pr); svg.append("path").attr("d", d3.line().x((q) => q.X).y((q) => q.Y)(p)).attr("fill", "none").attr("stroke", o.c ?? C.ink).attr("stroke-width", o.w ?? 1.5).attr("stroke-dasharray", o.dash ?? null); };
+  const curve = (pts, o) => { let run = [], front = null; for (const q of pts) { const f = pr(q).d >= -1e-9; if (front !== null && f !== front) { line(run, { ...o, dash: front ? null : "4 4" }); run = [run[run.length - 1]]; } run.push(q); front = f; } line(run, { ...o, dash: front ? null : "4 4" }); };
+  const text = (q, t, c, dx = 0, dy = 0, anchor = "middle") => { const p = pr(q); svg.append("text").attr("x", p.X + dx).attr("y", p.Y + dy).attr("text-anchor", anchor).attr("fill", c).text(t); };
+  const dot = (q, c) => { const p = pr(q); svg.append("circle").attr("cx", p.X).attr("cy", p.Y).attr("r", 6).attr("fill", c); };
+  const ts = d3.range(0, 1.0001, 0.01);
+  svg.append("circle").attr("cx", cx).attr("cy", cy).attr("r", R).attr("fill", C.cool).attr("fill-opacity", 0.06).attr("stroke", C.ink).attr("stroke-width", 1.5);
+  curve(ts.map((u) => sph(Math.PI / 2, 2 * Math.PI * u)), { c: C.ink_soft, w: 1.2 }); // the equator
+  return { svg, sph, line, curve, text, dot, ts };
+}
+
+// the angles θ (from the north pole) and φ (around the equator, from the x axis) of a point on a sphere;
+// θ in the accent colour, φ in violet
+function sphereAngles(C, W, H) {
+  const { svg, sph, line, curve, text, dot, ts } = sphereView(C, W, H), th = (55 * Math.PI) / 180, ph = (75 * Math.PI) / 180;
+  line([[0, 0, 0], [0, 0, 1.35]], { c: C.ink_soft }); text([0, 0, 1.35], "north pole", C.ink_soft, 0, -8);
+  line([[0, 0, 0], [1.45, 0, 0]], { c: C.ink_soft, dash: "4 4" }); text([1.45, 0, 0], "φ = 0", C.ink_soft, -6, 20);
+  curve(ts.map((u) => sph(Math.PI * u, ph)), { c: C.ink_soft, w: 1.2 }); // the meridian of the point
+  line([[0, 0, 0], sph(Math.PI / 2, ph)], { c: C.ink_soft, dash: "4 4" });
+  line([[0, 0, 0], sph(th, ph)], { c: C.ink, w: 2 });
+  dot(sph(th, ph), C.hot);
+  text(sph(th, ph), "(θ, φ)", C.ink, 14, -10, "start");
+  curve(ts.map((u) => sph(th * u, ph, 0.45)), { c: C.accent, w: 3 }); text(sph(th / 2, ph, 0.62), "θ", C.accent, 0, 6);
+  curve(ts.map((u) => sph(Math.PI / 2, ph * u, 0.5)), { c: C.violet, w: 3 }); text(sph(Math.PI / 2, ph / 2, 0.5), "φ", C.violet, 0, 24);
+  return svg.node();
+}
+
+// two directions n̂ and n̂' on the sky, separated by the angle θ (gold): at the centre and along the sky
+// the two directions as (θ, φ) in degrees, on the sphere and on the map below it
+const pair = [[35, -35], [80, 55]];
+function sphereSeparation(C, W, H) {
+  const { svg, sph, line, curve, text, dot, ts } = sphereView(C, W, H), rad = Math.PI / 180;
+  const [a, b] = pair.map(([t, f]) => sph(t * rad, f * rad));
+  const ang = Math.acos(d3.sum(a, (v, k) => v * b[k]));
+  // the point a fraction u of the way from a to b along the great circle, at radius r
+  const slerp = (u, r = 1) => a.map((v, k) => (r * (Math.sin((1 - u) * ang) * v + Math.sin(u * ang) * b[k])) / Math.sin(ang));
+  curve(ts.map((u) => slerp(u)), { c: C.gold, w: 2 }); // the separation along the sky
+  line([[0, 0, 0], a], { c: C.ink, w: 2 }); line([[0, 0, 0], b], { c: C.ink, w: 2 });
+  curve(ts.map((u) => slerp(u, 0.45)), { c: C.gold, w: 3 }); text(slerp(0.5, 0.3), "θ", C.gold, 0, 6);
+  dot(a, C.hot); dot(b, C.hot);
+  // n with a hat drawn as a separate character (combining accents render poorly in SVG)
+  const hat = (q, prime, dx, dy) => { text(q, prime ? "n′" : "n", C.ink, dx, dy, "start"); text(q, "^", C.ink, dx + 1, dy - 9, "start"); };
+  hat(a, false, -24, -8); hat(b, true, 10, 24);
+  return svg.node();
+}
+
+// the wiggly 1D signal of the waves and corr1d widgets: wave number i, amplitude A, phase phi
+const wiggle = [{ i: 1, A: 1, phi: 0.4 }, { i: 3, A: 0.55, phi: 2.1 }, { i: 9, A: 0.3, phi: 0.9 }];
+const waveColours = (C) => [C.accent, C.violet, C.pink];
+const wiggleAt = (x) => d3.sum(wiggle, (w) => w.A * Math.sin(2 * Math.PI * w.i * x - w.phi));
+
 const widgets = {
   // the Planck temperature power spectrum ΔT(l) with the CAMB model of the Planck best fit. data-marks
   // lists extra marks: "scales" (the angles θ ≈ 180°/l), "horizon" (lhor ≈ 160), "plateau" (the
@@ -125,9 +219,8 @@ const widgets = {
     const list = Object.keys(at), step = (name) => `step-${steps ? at[name] : 0}`;
     const extra = {
       scales: () => [
-        Plot.text([[10, 88], [100, 88], [1000, 88]], { text: (d) => `θ ≈ ${+(180 / d[0]).toPrecision(2)}°`, fill: C.ink_soft, className: step("scales") }),
-        Plot.ruleX([10, 100, 1000], { y1: 82, y2: 85, stroke: C.ink_soft, className: step("scales") }),
-        Plot.text([[2.3, 97]], { text: () => "← larger spots", fill: C.ink, fontWeight: 700, textAnchor: "start", className: step("scales") }),
+        Plot.text([[10, 88], [100, 88], [1000, 88]], { text: (d) => `θ ≈ ${+(180 / d[0]).toPrecision(2)}°`, fill: C.gold, className: step("scales") }),
+        Plot.text([[1.15, 97]], { text: () => "← larger spots", fill: C.ink, fontWeight: 700, textAnchor: "start", className: step("scales") }),
         Plot.text([[2400, 97]], { text: () => "smaller spots →", fill: C.ink, fontWeight: 700, textAnchor: "end", className: step("scales") }),
       ],
       horizon: () => [
@@ -136,7 +229,7 @@ const widgets = {
       ],
       plateau: () => [
         Plot.ruleY([30], { x1: 2, x2: 40, stroke: C.accent, strokeWidth: 4, className: step("plateau") }),
-        Plot.text([[2.3, 58]], { text: () => "Sachs–Wolfe plateau", fill: C.accent, fontWeight: 700, textAnchor: "start", className: step("plateau") }),
+        Plot.text([[1.15, 58]], { text: () => "Sachs–Wolfe plateau", fill: C.accent, fontWeight: 700, textAnchor: "start", className: step("plateau") }),
       ],
       peaks: () => [
         Plot.dot(peaks, { r: 7, fill: C.gold, stroke: C.bg, strokeWidth: 1.5, className: step("peaks") }),
@@ -223,6 +316,154 @@ const widgets = {
     if (steps) showSteps(box);
   },
 
+  waves: (box) => {
+    // one wiggly signal (top, with the position axis), then (step 1) the three sine waves it is the sum
+    // of: a long, a medium and a short one, each in its own small panel
+    const C = colours(), W = +(box.dataset.w ?? 520), H = +(box.dataset.h ?? 440);
+    const comps = wiggle.map((w, k) => ({ ...w, c: waveColours(C)[k], text: `${k ? "+" : "="} wave ${w.i}: wavelength L${w.i > 1 ? "/" + w.i : ""}` }));
+    const xs = d3.range(0, 1.0001, 0.002);
+    const wave = (w, x) => w.A * Math.sin(2 * Math.PI * w.i * x - w.phi);
+    const sum = (x) => d3.sum(comps, (w) => wave(w, x));
+    const hTop = Math.round(H * 0.34), hc = Math.floor((H - hTop) / 3);
+    const panel = (h, axis, marks, ymax) => Plot.plot(withAxes({
+      width: W, height: h + (axis ? 30 : 0), marginLeft: 20, marginRight: 16, marginTop: 24, marginBottom: axis ? 34 : 4, style: style(C),
+      x: axis ? { domain: [0, 1], ticks: [], label: "position x →", labelAnchor: "right", labelArrow: "none" } : { domain: [0, 1], axis: null },
+      y: { domain: [-ymax, ymax], axis: null },
+      marks,
+    }, C.ink));
+    const top = panel(hTop, true, [
+      Plot.ruleY([0], { stroke: C.edge }),
+      Plot.line(xs, { x: (x) => x, y: sum, stroke: C.hot, strokeWidth: 3 }),
+      Plot.text([[0, 1.85]], { text: () => "a wiggly signal", textAnchor: "start", fill: C.hot, fontWeight: 700, fontSize: 17 }),
+    ], 1.95);
+    const rows = comps.map((w) => {
+      const p = panel(hc, false, [
+        Plot.ruleY([0], { stroke: C.edge }),
+        Plot.line(xs, { x: (x) => x, y: (x) => wave(w, x), stroke: w.c, strokeWidth: 3 }),
+        Plot.text([[0, 1.6]], { text: () => w.text, textAnchor: "start", fill: w.c, fontWeight: 700, fontSize: 17 }),
+      ], 1.7);
+      p.classList.add("step-1");
+      return p;
+    });
+    const wrap = document.createElement("div");
+    wrap.append(top, ...rows);
+    box.replaceChildren(wrap);
+    showSteps(box);
+  },
+
+  // the correlation function of the wiggle: pairs of points a distance r = data-r (in units of L) apart
+  // on the signal (top), and ξ(r) = ⟨S(x) S(x + r)⟩, averaged over x (periodic), below; step 1: what
+  // each wave adds, ½A² cos(2πir/L); step 2: ξ(0) = rms² and the negative part
+  corr1d: (box) => {
+    const C = colours(), W = +(box.dataset.w ?? 540), H = +(box.dataset.h ?? 420), r = +(box.dataset.r ?? 0.1), wc = waveColours(C);
+    const xs = d3.range(0, 1.0001, 0.002), grid = d3.range(0, 1, 0.001);
+    const xi = (r) => d3.mean(grid, (x) => wiggleAt(x) * wiggleAt((x + r) % 1));
+    // what wave w adds to ξ(r): ½ A² cos(2π i r)
+    const part = (w, r) => 0.5 * w.A ** 2 * Math.cos(2 * Math.PI * w.i * r);
+    const pairs = d3.range(6).map((k) => 0.04 + k * 0.16).map((x) => [x, (x + r) % 1]);
+    const top = Plot.plot(withAxes({
+      width: W, height: Math.round(H * 0.45), marginLeft: 20, marginRight: 16, marginTop: 24, marginBottom: 34, style: style(C),
+      x: { domain: [0, 1], ticks: [], label: "position x →", labelAnchor: "right", labelArrow: "none" },
+      y: { domain: [-2.1, 2.1], axis: null },
+      marks: [
+        Plot.ruleY([0], { stroke: C.edge }),
+        Plot.line(xs, { x: (x) => x, y: wiggleAt, stroke: C.hot, strokeWidth: 3 }),
+        Plot.link(pairs.filter(([a, b]) => b > a), { x1: (d) => d[0], x2: (d) => d[1], y1: -1.95, y2: -1.95, stroke: C.gold, strokeWidth: 2.5 }),
+        Plot.ruleX(pairs.flat(), { y1: -1.95, y2: wiggleAt, stroke: C.gold, strokeOpacity: 0.6 }),
+        Plot.dot(pairs.flat(), { x: (x) => x, y: wiggleAt, r: 5, fill: C.gold, stroke: C.bg }),
+        Plot.text([[0, 2.0]], { text: () => "pairs of points a distance r apart", textAnchor: "start", fill: C.gold, fontWeight: 700, fontSize: 17 }),
+      ],
+    }, C.ink));
+    const rs = d3.range(0, 0.5001, 0.0025), x0 = xi(0), xr = xi(r);
+    const s1 = { className: "step-1" };
+    const bottom = Plot.plot(withAxes({
+      width: W, height: H - Math.round(H * 0.45), marginLeft: 50, marginRight: 16, marginTop: 30, marginBottom: 40, style: style(C),
+      x: { domain: [0, 0.5], ticks: [0, 0.25, 0.5], label: "separation r / L →", labelAnchor: "right", labelArrow: "none" },
+      y: { domain: [-0.85, 0.95], ticks: [0], tickFormat: () => "0", label: "↑ ξ(r)", labelAnchor: "top", labelArrow: "none" },
+      marks: [
+        Plot.ruleY([0], { stroke: C.edge }),
+        // step 1: each wave's ½A² cos(2πir/L); ξ is their sum
+        ...wiggle.map((w, k) => Plot.line(rs, { x: (d) => d, y: (d) => part(w, d), stroke: wc[k], strokeWidth: 2, strokeDasharray: "5 3", ...s1 })),
+        ...wiggle.map((w, k) => Plot.text([[0.5, 0.95 - 0.24 * k]], { text: () => `- - wave ${w.i}: ½A${"₁₃₉"[k]}² cos(2π${w.i > 1 ? w.i : ""}r/L)`, textAnchor: "end", fill: wc[k], fontWeight: 700, ...s1 })),
+        Plot.line(rs, { x: (d) => d, y: xi, stroke: C.ink, strokeWidth: 2.5 }),
+        Plot.ruleX([r], { y1: -0.85, y2: xr, stroke: C.gold, strokeDasharray: "4 3" }),
+        Plot.dot([[r, xr]], { x: (d) => d[0], y: (d) => d[1], r: 6, fill: C.gold, stroke: C.bg }),
+        Plot.dot([[0, x0]], { x: (d) => d[0], y: (d) => d[1], r: 5, fill: C.good, className: "step-2" }),
+        Plot.text([[0, x0]], { text: () => "ξ(0) = ⟨S²⟩ = rms²", textAnchor: "start", dx: 10, dy: -16, fill: C.good, fontWeight: 700, className: "step-2" }),
+        Plot.text([[0.16, -0.62]], { text: () => "ξ < 0: opposite signs", textAnchor: "start", fill: C.ink_soft, fontWeight: 700, className: "step-2" }),
+      ],
+    }, C.ink));
+    const wrap = document.createElement("div");
+    wrap.append(top, bottom);
+    box.replaceChildren(wrap);
+    showSteps(box);
+  },
+
+  // the same statistics two ways: ξ(r) against the separation (left) and the power spectrum
+  // P_i = ½A_i² against the wave number i (right), a Fourier pair
+  pair1d: (box) => {
+    const C = colours(), W = +(box.dataset.w ?? 440), H = +(box.dataset.h ?? 260), wc = waveColours(C);
+    const grid = d3.range(0, 1, 0.001), rs = d3.range(0, 0.5001, 0.0025);
+    const xi = (r) => d3.mean(grid, (x) => wiggleAt(x) * wiggleAt((x + r) % 1));
+    const left = Plot.plot(withAxes({
+      width: W, height: H, marginLeft: 50, marginRight: 16, marginTop: 30, marginBottom: 40, style: style(C),
+      x: { domain: [0, 0.5], ticks: [0, 0.25, 0.5], label: "separation r / L →", labelAnchor: "right", labelArrow: "none" },
+      y: { domain: [-0.85, 0.95], ticks: [0], tickFormat: () => "0", label: "↑ ξ(r): correlation function", labelAnchor: "top", labelArrow: "none" },
+      marks: [Plot.ruleY([0], { stroke: C.edge }), Plot.line(rs, { x: (d) => d, y: xi, stroke: C.ink, strokeWidth: 2.5 })],
+    }, C.ink));
+    const P = d3.range(1, 13).map((i) => { const k = wiggle.findIndex((w) => w.i === i); return { i, P: k < 0 ? 0 : 0.5 * wiggle[k].A ** 2, c: k < 0 ? C.ink_soft : wc[k] }; });
+    const right = Plot.plot(withAxes({
+      width: W, height: H, marginLeft: 50, marginRight: 16, marginTop: 30, marginBottom: 40, style: style(C),
+      x: { domain: [0, 12.5], ticks: [1, 3, 6, 9, 12], label: "wave number i →", labelAnchor: "right", labelArrow: "none" },
+      y: { domain: [0, 0.6], ticks: [0], tickFormat: () => "0", label: "↑ Pᵢ = ½Aᵢ²: power spectrum", labelAnchor: "top", labelArrow: "none" },
+      marks: [
+        Plot.ruleY([0], { stroke: C.edge }),
+        Plot.ruleX(P, { x: "i", y1: 0, y2: "P", stroke: (d) => d.c, strokeWidth: 3 }),
+        Plot.dot(P, { x: "i", y: "P", r: 5, fill: (d) => d.c }),
+        Plot.text(P.filter((d) => d.P), { x: "i", y: "P", text: (d) => `½A${"₁₃₉"[wiggle.findIndex((w) => w.i === d.i)]}²`, dy: -14, fill: (d) => d.c, fontWeight: 700 }),
+      ],
+    }, C.ink));
+    const mid = document.createElement("div");
+    mid.innerHTML = "⇄<div style='font-size: 15px; line-height: 1.2'>Fourier<br>pair</div>";
+    mid.style.cssText = `font: 700 34px ${css("--f-ui")}; color: ${C.accent}; text-align: center; line-height: 1.1;`;
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display: flex; gap: 18px; align-items: center;";
+    wrap.append(left, mid, right);
+    box.replaceChildren(wrap);
+  },
+
+  // the 1D waves in two dimensions, on a flat square map of side L: a map of hot and cold spots (left),
+  // then (step 1) the three 2D waves it is the sum of, each with (i, j) wavelengths along x and y:
+  // stripes across the direction (i, j), with wavelength L/√(i² + j²). Hot above zero, cool below.
+  // a flat map of hot and cold spots, then (step 1) the three 2D waves (i, j) it is the sum of
+  waves2d: (box) => {
+    const C = colours(), P = +(box.dataset.p ?? 280), p = Math.round(P * 0.58), n = 120, col = diverging(C);
+    const waves = [[1, 1, 1, 0.3], [-2, 3, 0.65, 1.7], [6, 2, 0.4, 0.9]]; // i, j, amplitude, phase
+    const wave = ([i, j, A, ph], x, y) => A * Math.sin((2 * Math.PI * (i * (x + 0.5) + j * (y + 0.5))) / n - ph);
+    const total = d3.sum(waves, (w) => w[2]);
+    const font = `600 16px ${css("--f-ui")}`;
+    const panel = (S, f, label) => {
+      const [cv, g] = canvas(S, S + 26), px = S / n;
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { g.fillStyle = col(f(x, y)); g.fillRect(x * px, y * px, px + 0.5, px + 0.5); }
+      g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(0, 0, S, S);
+      g.fillStyle = C.ink; g.font = font; g.textAlign = "center"; g.fillText(label, S / 2, S + 19);
+      return cv;
+    };
+    const op = (t) => { const e = document.createElement("span"); e.textContent = t; e.style.cssText = `font: 700 30px ${css("--f-ui")}; color: ${C.ink}; align-self: center; margin-bottom: 26px;`; return e; };
+    const map = panel(P, (x, y) => d3.sum(waves, (w) => wave(w, x, y)) / total, "a map of hot and cold spots");
+    const parts = document.createElement("div");
+    parts.className = "step-1";
+    parts.style.cssText = "display: flex; gap: 10px; align-items: flex-end;";
+    waves.forEach((w, k) => {
+      parts.append(op(k ? "+" : "="), panel(p, (x, y) => wave(w, x, y) / waves[0][2], `(${String(w[0]).replace("-", "−")}, ${w[1]}): L/${+Math.hypot(w[0], w[1]).toFixed(1)}`));
+    });
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display: flex; gap: 14px; align-items: flex-end;";
+    wrap.append(map, parts);
+    box.replaceChildren(wrap);
+    showSteps(box);
+  },
+
   // a 1D signal as a sum of sine waves (Fourier): the first data-k="N" of 20 waves with fixed amplitudes
   // and random phases (button data-k="seed": new phases), on top of the sum of all 20 (faint); below, the
   // amplitudes Ai: the same for every choice of phases
@@ -261,24 +502,109 @@ const widgets = {
     mIn.min = -l; mIn.max = l;
     const m = Math.max(-l, Math.min(l, s.m));
     if (+mIn.value !== m) mIn.value = m;
-    const proj = d3.geoMollweide().fitExtent([[4, 4], [W - 4, H - 4]], { type: "Sphere" });
-    // the longitude and latitude of each pixel (every 2 px), computed once per box
-    if (!box._sky || box._sky.W !== W) {
-      const pts = [];
-      for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) {
-        const p = proj.invert([x + 1, y + 1]);
-        if (p && Math.abs(p[0]) <= 180 && proj(p) && Math.hypot(proj(p)[0] - x - 1, proj(p)[1] - y - 1) < 0.5) pts.push([x, y, (90 - p[1]) * Math.PI / 180, p[0] * Math.PI / 180]);
-      }
-      box._sky = { W, pts };
-    }
-    const vals = box._sky.pts.map((p) => ylm(l, m, p[2], p[3])), max = d3.max(vals, Math.abs) || 1, col = diverging(C);
-    const [cv, g] = canvas(W, H);
-    box._sky.pts.forEach((p, i) => { g.fillStyle = col(vals[i] / max); g.fillRect(p[0], p[1], 2, 2); });
-    const path = d3.geoPath(proj, g);
-    g.beginPath(); path(d3.geoGraticule10()); g.strokeStyle = "rgba(0,0,0,0.12)"; g.lineWidth = 1; g.stroke();
-    g.beginPath(); path({ type: "Sphere" }); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke();
+    if (!box._sky || box._sky.W !== W) box._sky = { W, ...skyPixels(W, H) };
+    const vals = box._sky.pts.map((p) => ylm(l, m, p[2], p[3])), max = d3.max(vals, Math.abs) || 1;
+    const [cv] = skyCanvas(C, W, H, box._sky, vals.map((v) => v / max));
     box.replaceChildren(cv);
     fill(box, { l, m, theta: l === 0 ? "the whole sky" : `about ${Math.round(180 / l)}°` });
+  },
+
+  // two directions separated by an angle θ, for the correlation function
+  // below it, the Planck map (Mollweide, 1600 × 800 with the sky in x 28–1572, y 15–784) with the same
+  // two directions and the great circle between them
+  // Legendre polynomials P_0..P_3 against the separation θ (pop-up on the correlation slide)
+  legendre: (box) => {
+    const C = colours(), W = +box.dataset.w, H = +box.dataset.h;
+    const P = [(x) => 1, (x) => x, (x) => 0.5 * (3 * x * x - 1), (x) => 0.5 * (5 * x ** 3 - 3 * x)];
+    const col = [C.ink_soft, C.hot, C.pink, C.accent];
+    const th = d3.range(0, 180.5, 1);
+    const rows = P.flatMap((f, l) => th.map((t) => ({ l, t, y: f(Math.cos((t * Math.PI) / 180)) })));
+    const ends = [[0, 1, 170, 1.12], [1, 1, 150, -0.72], [2, 1, 100, -0.42], [3, 1, 60, -0.3]];
+    box.replaceChildren(Plot.plot({
+      width: W, height: H, marginLeft: 36, marginBottom: 34, style: style(C, "14px"),
+      x: { domain: [0, 180], ticks: [0, 45, 90, 135, 180], tickFormat: (d) => `${d}°`, label: "θ →", labelAnchor: "right", labelArrow: "none" },
+      y: { domain: [-1.05, 1.25], ticks: [-1, 0, 1], tickFormat: (d) => String(d), label: null },
+      color: { domain: [0, 1, 2, 3], range: col },
+      marks: [
+        Plot.ruleY([0], { stroke: C.edge }),
+        Plot.line(rows, { x: "t", y: "y", z: "l", stroke: "l", strokeWidth: 2.2 }),
+        Plot.text(ends, { x: (d) => d[2], y: (d) => d[3], text: (d) => `P${"₀₁₂₃"[d[0]]}`, fill: (d) => col[d[0]], fontWeight: 700, fontSize: 15 }),
+      ],
+    }));
+    const sec = box.closest("section");
+    if (!sec._pop) {
+      sec._pop = true;
+      const pop = sec.querySelector(".popover");
+      sec.addEventListener("click", (e) => {
+        if (e.target.closest(".pop-link")) pop.classList.toggle("open");
+        else if (e.target.closest(".popover")) pop.classList.remove("open");
+      });
+      Reveal.on("slidechanged", () => pop.classList.remove("open"));
+    }
+  },
+
+  separation: (box) => {
+    const C = colours(), W = +(box.dataset.w ?? 280), H = +(box.dataset.h ?? 260), mw = W, mh = mw / 2, k = mw / 1600;
+    const map = document.createElement("div");
+    map.style.cssText = `position: relative; width: ${mw}px; height: ${mh}px;`;
+    const img = document.createElement("img");
+    img.src = "../../figures/planck-cmb-map.jpg"; img.alt = "The Planck map of the CMB with the two directions marked";
+    img.style.cssText = `width: ${mw}px; height: ${mh}px; display: block; margin: 0; border-radius: 4px;`;
+    const proj = d3.geoMollweide().fitExtent([[28 * k, 15 * k], [1572 * k, 785 * k]], { type: "Sphere" });
+    const ll = ([t, f]) => [f, 90 - t]; // (θ, φ) to (longitude, latitude)
+    const svg = d3.create("svg").attr("width", mw).attr("height", mh).style("position", "absolute").style("left", 0).style("top", 0).style("overflow", "visible").style("font", `700 16px ${css("--f-ui")}`);
+    const arc = d3.geoPath(proj)({ type: "LineString", coordinates: pair.map(ll) });
+    svg.append("path").attr("d", arc).attr("fill", "none").attr("stroke", "#000").attr("stroke-width", 5.5);
+    svg.append("path").attr("d", arc).attr("fill", "none").attr("stroke", C.gold).attr("stroke-width", 3);
+    // n̂ to the left of its point, n̂′ below right; the hat as a separate character
+    const label = (x, y, t) => {
+      for (const [dy, s] of [[0, t], [-9, "^"]]) svg.append("text").attr("x", x + (s === "^" ? 1 : 0)).attr("y", y + dy).attr("fill", "#fff").attr("stroke", "#000").attr("stroke-width", 3).attr("paint-order", "stroke").text(s);
+    };
+    pair.forEach((d, i) => {
+      const [x, y] = proj(ll(d));
+      svg.append("circle").attr("cx", x).attr("cy", y).attr("r", 5).attr("fill", "#fff").attr("stroke", "#000").attr("stroke-width", 2);
+      if (i) label(x + 8, y + 20, "n′"); else label(x - 20, y + 6, "n");
+    });
+    map.append(img, svg.node());
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display: flex; flex-direction: column; align-items: center; gap: 6px;";
+    wrap.append(sphereSeparation(C, W, H), map);
+    box.replaceChildren(wrap);
+  },
+
+  // a sky map of hot and cold spots, then (step 1) the three spherical harmonics Ylm it is the sum of
+  sky: (box) => {
+    const C = colours(), W = +(box.dataset.w ?? 400), H = W / 2, w = Math.round(W * 0.45), h = w / 2;
+    const comps = [[2, 1, 1], [5, -3, 0.6], [12, 8, 0.4]]; // l, m, amplitude
+    const font = `600 16px ${css("--f-ui")}`;
+    // each Ylm scaled to a maximum of 1, times its amplitude
+    const values = (sky, [l, m, A]) => { const v = sky.pts.map((p) => ylm(l, m, p[2], p[3])), max = d3.max(v, Math.abs) || 1; return v.map((x) => (A * x) / max); };
+    const panel = (W, H, sky, vals, label) => {
+      const [cv, g] = skyCanvas(C, W, H, sky, vals, 26);
+      g.fillStyle = C.ink; g.font = font; g.textAlign = "center"; g.fillText(label, W / 2, H + 19);
+      return cv;
+    };
+    const big = skyPixels(W, H), small = skyPixels(w, h), total = d3.sum(comps, (c) => c[2]);
+    const parts = comps.map((c) => values(big, c));
+    const map = panel(W, H, big, big.pts.map((_, i) => d3.sum(parts, (v) => v[i]) / total), "a sky of hot and cold spots");
+    const op = (t) => { const e = document.createElement("span"); e.textContent = t; e.style.cssText = `font: 700 30px ${css("--f-ui")}; color: ${C.ink}; align-self: center; margin-bottom: 26px;`; return e; };
+    const row = document.createElement("div");
+    row.className = "step-1";
+    row.style.cssText = "display: flex; gap: 10px; align-items: flex-end;";
+    comps.forEach((c, k) => row.append(op(k ? "+" : "="), panel(w, h, small, values(small, c).map((x) => x / comps[0][2]), `l = ${c[0]}, m = ${String(c[1]).replace("-", "−")}: ${Math.round(180 / c[0])}°`)));
+    // before the decomposition: the angles θ, φ on a sphere, in the same place
+    const coords = sphereAngles(C, 3 * w, 240);
+    coords.classList.add("until-1");
+    const right = document.createElement("div");
+    right.style.cssText = "display: grid; align-items: center; justify-items: center;";
+    for (const e of [coords, row]) { e.style.gridArea = "1 / 1"; e.style.transition = "opacity 0.3s"; }
+    right.append(coords, row);
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display: flex; gap: 14px; align-items: center;";
+    wrap.append(map, right);
+    box.replaceChildren(wrap);
+    showSteps(box);
+    hideSteps(box);
   },
 
   // a 20° × 20° patch of a random sky with the spectrum of the model (a Gaussian random field, flat sky:

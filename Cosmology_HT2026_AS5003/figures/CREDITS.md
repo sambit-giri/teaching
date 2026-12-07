@@ -33,6 +33,8 @@ Most were taken from Sambit's Keynote decks (Lecture 1: `Lecture1_26Nov03.key`, 
 | `scale-4-galaxy-group.jpg` | A compact group of galaxies | cropped from a slide montage, source unknown | check |
 | `scale-5-cfa-redshift-slice.png` | CfA redshift survey slice and its position on the sky | de Lapparent, Geller & Huchra (1986), via a slide montage | check |
 | `2dfgrs-redshift-cone.gif` | 2dF Galaxy Redshift Survey cone | 2dFGRS team (Colless et al. 2001) | credit |
+| `last-scattering-surface-cloud.jpg` | Looking back to the last scattering surface, with the cloud analogy | NASA / WMAP Science Team, via Wikimedia Commons, *Last scattering surface.jpg* (public domain) | free |
+| `last-scattering-surface-cloud-half.jpg`, `last-scattering-surface-cmb-half.jpg` | The two halves of `last-scattering-surface-cloud.jpg`, cut apart to show one at a time (our adaptation) | NASA / WMAP Science Team (public domain) | free |
 | `planck-cmb-map.jpg` | All-sky CMB map, Planck | ESA and the Planck Collaboration, via Wikimedia Commons, *Cosmic Microwave Background (CMB).jpeg* (CC BY 4.0) | free |
 | `cmb-patch-cobe-wmap-planck.jpg` | The same 10° × 10° patch of the CMB seen by COBE, WMAP and Planck | NASA/JPL-Caltech/ESA, PIA16874 *The Universe Comes into Sharper Focus* | free |
 | `cmb-patch-cobe.jpg`, `cmb-patch-cobe-wmap.jpg` | The same, with the later panels blacked out (our adaptation, for step-by-step reveal) | NASA/JPL-Caltech/ESA, PIA16874 | free |
