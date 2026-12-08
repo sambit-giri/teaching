@@ -366,3 +366,9 @@ html.print-pdf .reveal .slides section .fragment.fade-in-then-out { visibility: 
 .reveal .popover .pop-cols { display: flex; align-items: center; gap: 16px; }
 .reveal .popover .katex-display { margin: 0.3em 0; }
 html.print-pdf .reveal .popover { display: none; }
+
+/* Sub-bullets (<ul class="sub">): even, tighter spacing under their bullet */
+.reveal ul.sub { margin-top: 0.2em; }
+.reveal ul.sub > li { margin-bottom: 0.2em; }
+/* the multipole l in HTML text (e.g. quiz options, where KaTeX is not used): the KaTeX math italic */
+.reveal i.ml { font-family: KaTeX_Math; font-style: italic; font-weight: 400; font-size: 1.15em; }

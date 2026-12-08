@@ -212,7 +212,7 @@ const wiggleAt = (x) => d3.sum(wiggle, (w) => w.A * Math.sin(2 * Math.PI * w.i *
 const widgets = {
   // the Planck temperature power spectrum ΔT(l) with the CAMB model of the Planck best fit. data-marks
   // lists extra marks: "scales" (the angles θ ≈ 180°/l), "horizon" (lhor ≈ 160), "plateau" (the
-  // Sachs–Wolfe plateau) and "peaks", each as name:k to show it after k groups of clicks (with data-steps)
+  // Sachs–Wolfe plateau), "peaks" and "harmonics" (the peaks one by one, with well sizes), each as name:k to show it after k groups of clicks (with data-steps)
   spectrum: (box) => {
     const C = colours(), steps = "steps" in box.dataset;
     const at = Object.fromEntries((box.dataset.marks ?? "").split(",").filter(Boolean).map((m) => [m.split(":")[0], +(m.split(":")[1] ?? 0)]));
@@ -231,6 +231,20 @@ const widgets = {
         Plot.ruleY([30], { x1: 2, x2: 40, stroke: C.accent, strokeWidth: 4, className: step("plateau") }),
         Plot.text([[1.15, 58]], { text: () => "Sachs–Wolfe plateau", fill: C.accent, fontWeight: 700, textAnchor: "start", className: step("plateau") }),
       ],
+      // the peaks as harmonics: peak i appears at step k + i, labelled with its well size and state
+      harmonics: () => [
+        // [label, colour, label position (l, ΔT), text anchor]: 1st above its peak, 2nd below left, 3rd above right
+        ["dₛ: compressed", C.hot, null, "middle"], ["dₛ/2: rarefied", C.cool, [540, 24], "end"], ["dₛ/3: compressed", C.hot, [810, 70], "start"],
+      ].flatMap(([text, fill, pos, textAnchor], i) => {
+        const cls = `step-${steps ? at.harmonics + i : 0}`, p = peaks[i], below = pos && pos[1] < p[1];
+        const at_ = pos ?? p, dy = pos ? (below ? [0, 18] : [-18, 0]) : [-36, -18], dx = { start: -8, end: 8 }[textAnchor] ?? 0;
+        return [
+          ...(pos ? [Plot.link([[p, pos]], { x1: (d) => d[0][0], y1: (d) => d[0][1] + (below ? -3 : 3), x2: (d) => d[1][0], y2: (d) => d[1][1] + (below ? 5 : -5), stroke: C.gold, strokeWidth: 1.5, className: cls })] : []),
+          Plot.dot([p], { r: 7, fill: C.gold, stroke: C.bg, strokeWidth: 1.5, className: cls }),
+          Plot.text([at_], { text: () => `${["1st", "2nd", "3rd"][i]} peak`, textAnchor, dx, dy: dy[0], fill: C.gold, fontWeight: 700, className: cls }),
+          Plot.text([at_], { text: () => text, textAnchor, dx, dy: dy[1], fill, fontWeight: 700, className: cls }),
+        ];
+      }),
       peaks: () => [
         Plot.dot(peaks, { r: 7, fill: C.gold, stroke: C.bg, strokeWidth: 1.5, className: step("peaks") }),
         // 1st above its dot, 2nd to the left of its dot, 3rd to the right
@@ -284,31 +298,33 @@ const widgets = {
     ];
     box.replaceChildren(Plot.plot(withAxes({
       width: +(box.dataset.w ?? 560), height: +(box.dataset.h ?? 380), marginLeft: 56, marginBottom: 46, marginTop: 28, marginRight: 20, style: style(C),
-      x: { ...lAxis, type: "linear", domain: [0, 1500], ticks: [0, 250, 500, 750, 1000, 1250, 1500], tickFormat: (d) => String(d) },
+      x: lAxis,
       y: { ...dTAxis(100), ticks: [0, 20, 40, 60, 80, 100] }, marks,
     }, C.ink)));
     fill(box, { eta: e.toFixed(1), Ob: (e * 3.651e-3 / 0.68 ** 2).toFixed(3) });
   },
 
-  // the (Ωm,0, ΩΛ,0) plane of Lecture 7 with the supernovae, plus the universes in which the sound horizon
-  // looks as big as Planck sees it: the same distance to last scattering Sκ(r) as the best fit (within 3%),
-  // with Ωm,0 h² = 0.143 fixed by the heights of the peaks. With data-steps: the CMB band, then the
-  // Benchmark Model, one per click.
+  // the (Ωm,0, ΩΛ,0) plane of Lecture 7 with the supernovae, plus an illustrative 95% region for the CMB
+  // peaks: χ² = ((Sκ(r)/Sκ,fit − 1)/σD)² + ((Ωm,0 − Ωm,fit)/σm)², with Ωm,0 h² = 0.143 fixed by the
+  // heights of the peaks. The first term is the ruler (a thin band along Ωm,0 + ΩΛ,0 ≈ 1); the second
+  // stands in for the rest of the spectrum, which closes the band into a long thin ellipse (as in Ryden
+  // Fig. 8.7). With data-steps: the CMB region, then the Benchmark Model, one per click.
   plane: (box) => {
-    const C = colours(), steps = "steps" in box.dataset, n = 2 * grid.n - 1;
+    const C = colours(), steps = "steps" in box.dataset;
+    const cm = [0, 1], cl = [0, 1.2], nx = 201, ny = 241, sD = 0.006, sm = 0.12;
     widgets.cmbGrid ??= (() => {
-      const D0 = DM(fit.Om, 1 - fit.Om - Orad(fit.h), fit.h), v = new Float64Array(n * n);
-      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-        const Om = Math.max(grid.m[0] + ((grid.m[1] - grid.m[0]) * i) / (n - 1), 0.005), OL = grid.l[0] + ((grid.l[1] - grid.l[0]) * j) / (n - 1);
+      const D0 = DM(fit.Om, 1 - fit.Om - Orad(fit.h), fit.h), v = new Float64Array(nx * ny);
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+        const Om = Math.max(cm[0] + ((cm[1] - cm[0]) * i) / (nx - 1), 0.005), OL = cl[0] + ((cl[1] - cl[0]) * j) / (ny - 1);
         const d = DM(Om, OL, Math.sqrt(0.143 / Om));
-        v[j * n + i] = isFinite(d) ? -Math.abs(d / D0 - 1) : -1;
+        v[j * nx + i] = isFinite(d) ? -(((d / D0 - 1) / sD) ** 2 + ((Om - fit.Om) / sm) ** 2) : -1e3;
       }
       return Array.from(v);
     })();
     const s1 = steps ? "step-1" : "step-0", s2 = steps ? "step-2" : "step-0";
     const extra = [
-      Plot.contour(widgets.cmbGrid, { width: n, height: n, x1: grid.m[0], x2: grid.m[1], y1: grid.l[0], y2: grid.l[1], thresholds: [-0.03], fill: C.hot, fillOpacity: 0.35, stroke: C.hot, strokeWidth: 2, className: s1 }),
-      Plot.text([[0.9, 0.02]], { text: () => "CMB peaks", fill: C.hot, fontWeight: 700, textAnchor: "start", className: s1 }),
+      Plot.contour(widgets.cmbGrid, { width: nx, height: ny, x1: cm[0], x2: cm[1], y1: cl[0], y2: cl[1], thresholds: [-5.99], fill: C.hot, fillOpacity: 0.6, stroke: C.hot, strokeWidth: 1.5, className: s1 }),
+      Plot.text([[0.6, 0.35]], { text: () => "CMB peaks", fill: C.hot, fontWeight: 700, textAnchor: "end", className: s1 }),
       Plot.dot([[0.31, 0.69]], { symbol: "star", r: 7, fill: C.gold, stroke: C.bg, strokeWidth: 1, className: s2 }),
       Plot.text([[0.31, 0.69]], { text: () => "Benchmark", fill: C.gold, fontWeight: 700, textAnchor: "start", dx: 12, dy: 14, className: s2 }),
     ];
@@ -543,6 +559,45 @@ const widgets = {
     }
   },
 
+  // reminder of the angular-diameter distance: a spot of size ℓ on the last scattering surface,
+  // a distance d_A away, spans the angle δθ (drawn much larger than it is). With data-swap="k" the
+  // labels become θ_hor and d_hor(t_ls) once k fragment groups are shown (the horizon slide).
+  // Letters in the KaTeX math font, as in the text.
+  angsize: (box) => {
+    const C = colours(), W = +(box.dataset.w ?? 360), H = +(box.dataset.h ?? 170), swap = box.dataset.swap;
+    const ox = 26, oy = H / 2, R = W - 130, a = 0.2, rx = (r, t) => ox + r * Math.cos(t), ry = (r, t) => oy - r * Math.sin(t);
+    const svg = d3.create("svg").attr("width", W).attr("height", H).style("font", `600 18px ${css("--f-ui")}`).style("overflow", "visible");
+    const arc = (r, t0, t1) => d3.line()(d3.range(0, 1.0001, 0.02).map((u) => [rx(r, t0 + (t1 - t0) * u), ry(r, t0 + (t1 - t0) * u)]));
+    const path = (d, c, w, dash) => svg.append("path").attr("d", d).attr("fill", "none").attr("stroke", c).attr("stroke-width", w).attr("stroke-dasharray", dash ?? null);
+    const text = (x, y, t, c, anchor = "middle", size) => svg.append("text").attr("x", x).attr("y", y).attr("text-anchor", anchor).attr("fill", c).style("font-size", size ?? null).text(t);
+    // a maths label: [text, italic?, subscript?] pieces in the KaTeX fonts
+    const math = (x, y, parts, c, anchor = "start", cls) => {
+      const t = svg.append("text").attr("x", x).attr("y", y).attr("text-anchor", anchor).attr("fill", c).attr("class", cls ?? null).style("font-weight", 400);
+      for (const [str, it, sub] of parts) {
+        t.append("tspan").text(str).style("font-family", it ? "KaTeX_Math" : "KaTeX_Main").style("font-style", it ? "italic" : "normal")
+          .style("font-size", sub ? "15px" : "23px").attr("dy", sub === 1 ? 5 : sub === -1 ? -5 : null);
+      }
+      return t;
+    };
+    path(arc(R, -0.3, 0.3), C.ink_soft, 1.5, "5 4"); // the last scattering surface
+    text(rx(R, 0.3) - 8, ry(R, 0.3) + 4, "last scattering", C.ink_soft, "end", "14px");
+    for (const t of [a, -a]) path(d3.line()([[ox, oy], [rx(R, t), ry(R, t)]]), C.ink_soft, 1.3);
+    path(arc(R, -a, a), C.hot, 5); // the spot
+    path(arc(60, -a, a), C.gold, 2.5);
+    const before = swap ? `until-${swap}` : null, after = swap ? `step-${swap}` : null;
+    math(ox + 68, oy + 7, [["δθ", true]], C.gold, "start", before);
+    math(rx(R, 0) + 14, oy + 7, [["ℓ", false]], C.hot, "start", before);
+    if (swap) {
+      math(ox + 68, oy + 7, [["θ", true], ["hor", false, 1]], C.gold, "start", after);
+      math(rx(R, 0) + 14, oy + 7, [["d", true], ["hor", false, 1], ["(", false, -1], ["t", true], ["ls", false, 1], [")", false, -1]], C.hot, "start", after);
+    }
+    math(rx(R * 0.6, a), ry(R * 0.6, a) - 12, [["d", true], ["A", true, 1]], C.ink, "middle");
+    svg.append("circle").attr("cx", ox).attr("cy", oy).attr("r", 5).attr("fill", C.ink);
+    text(ox, oy + 24, "us", C.ink, "middle", "14px");
+    box.replaceChildren(svg.node());
+    if (swap) { showSteps(box); hideSteps(box); }
+  },
+
   separation: (box) => {
     const C = colours(), W = +(box.dataset.w ?? 280), H = +(box.dataset.h ?? 260), mw = W, mh = mw / 2, k = mw / 1600;
     const map = document.createElement("div");
@@ -573,7 +628,7 @@ const widgets = {
   },
 
   // a sky map of hot and cold spots, then (step 1) the three spherical harmonics Ylm it is the sum of
-  sky: (box) => {
+  sky: async (box) => {
     const C = colours(), W = +(box.dataset.w ?? 400), H = W / 2, w = Math.round(W * 0.45), h = w / 2;
     const comps = [[2, 1, 1], [5, -3, 0.6], [12, 8, 0.4]]; // l, m, amplitude
     const font = `600 16px ${css("--f-ui")}`;
@@ -581,9 +636,16 @@ const widgets = {
     const values = (sky, [l, m, A]) => { const v = sky.pts.map((p) => ylm(l, m, p[2], p[3])), max = d3.max(v, Math.abs) || 1; return v.map((x) => (A * x) / max); };
     const panel = (W, H, sky, vals, label) => {
       const [cv, g] = skyCanvas(C, W, H, sky, vals, 26);
-      g.fillStyle = C.ink; g.font = font; g.textAlign = "center"; g.fillText(label, W / 2, H + 19);
+      g.fillStyle = C.ink;
+      // the letters l and m in the KaTeX math font, as in the text; the rest in the figure font
+      const pieces = label.split(/(?<![A-Za-z])([lm])(?![A-Za-z])/).map((t, k) => [t, k % 2 ? "italic 400 19px KaTeX_Math" : font]);
+      const width = d3.sum(pieces, ([t, f]) => { g.font = f; return g.measureText(t).width; });
+      let x = W / 2 - width / 2;
+      g.textAlign = "left";
+      for (const [t, f] of pieces) { g.font = f; g.fillText(t, x, H + 19); x += g.measureText(t).width; }
       return cv;
     };
+    await document.fonts.load("italic 19px KaTeX_Math");
     const big = skyPixels(W, H), small = skyPixels(w, h), total = d3.sum(comps, (c) => c[2]);
     const parts = comps.map((c) => values(big, c));
     const map = panel(W, H, big, big.pts.map((_, i) => d3.sum(parts, (v) => v[i]) / total), "a sky of hot and cold spots");
@@ -655,60 +717,111 @@ const widgets = {
     box.replaceChildren(wrap);
   },
 
-  // acoustic oscillations: the photon-baryon fluid (dots) in three dark-matter wells (rings) of sizes
-  // 1, ½ and ⅓ of the sound horizon. Gravity pulls the fluid in, pressure pushes it out; a well half
-  // the size oscillates twice as fast. The clock runs from the Big Bang to last scattering, then stops:
-  // the biggest well is just at maximum compression (hot: 1st peak), the next has gone in and out again
-  // (rarefied, cool: 2nd peak), the smallest is compressed again (3rd peak). The PDF shows that moment.
+  // acoustic oscillations in one dark-matter potential well, seen from the side (after the classic
+  // "fluid oscillations in a potential well" picture, own drawing). Two balls: the baryons' mass, which
+  // gravity pulls into the well. The spring between them: the photons' pressure, which pushes back.
+  // The fluid swings between maximum compression (hot) and maximum rarefaction (cool). The PDF shows a
+  // moment mid-swing, with the gravity arrows.
   acoustic: (box) => {
     box._stop?.();
-    const C = colours(), W = +(box.dataset.w ?? 560), H = +(box.dataset.h ?? 360), pdf = /print-pdf/.test(location.search);
+    const C = colours(), W = +(box.dataset.w ?? 560), H = +(box.dataset.h ?? 340), pdf = /print-pdf/.test(location.search);
     const [cv, g] = canvas(W, H), font = (px, w = 600) => `${w} ${px}px ${css("--f-ui")}`;
-    const rng = d3.randomLcg(5), cy = 140;
-    const wells = [{ x: 120, R: 92, n: 1, k: 70 }, { x: 310, R: 46, n: 2, k: 26 }, { x: 450, R: 31, n: 3, k: 14 }].map((w) => ({
-      ...w, dots: d3.range(w.k).map(() => { const r = Math.sqrt(rng()), th = 2 * Math.PI * rng(); return [r * Math.cos(th), r * Math.sin(th)]; }),
-    }));
+    const cx = W / 2, y0 = 62, D = 180, sw = 130, rb = 13;
+    const well = (x) => y0 + D * Math.exp(-(((x - cx) / sw) ** 2));
+    const slope = (x) => (well(x + 0.5) - well(x - 0.5));
     const heat = d3.interpolateRgb(C.cool, C.hot);
-    const labels = [["compressed: hot", "1st peak"], ["rarefied: cool", "2nd peak"], ["compressed: hot", "3rd peak"]];
-    const draw = (s, done) => {
+    const Xmin = 28, Xmax = 150;
+    const arrow = (x0, y0_, x1, y1, col, w = 3) => {
+      const a = Math.atan2(y1 - y0_, x1 - x0), h = 10;
+      g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w; g.lineCap = "round";
+      g.beginPath(); g.moveTo(x0, y0_); g.lineTo(x1 - h * 0.6 * Math.cos(a), y1 - h * 0.6 * Math.sin(a)); g.stroke();
+      g.beginPath(); g.moveTo(x1, y1);
+      g.lineTo(x1 - h * Math.cos(a - 0.45), y1 - h * Math.sin(a - 0.45));
+      g.lineTo(x1 - h * Math.cos(a + 0.45), y1 - h * Math.sin(a + 0.45)); g.closePath(); g.fill();
+    };
+    // the centre of a ball resting on the curve at x
+    const ball = (x) => { const m = slope(x), n = Math.hypot(1, m); return [x + (m / n) * rb, well(x) - rb / n]; };
+    const draw = (X) => {
       g.clearRect(0, 0, W, H);
-      wells.forEach((w, i) => {
-        // the fluid starts spread out, falls in, bounces: f = 1 + 0.4 cos(n π s) is its size
-        const f = 1 + 0.4 * Math.cos(w.n * Math.PI * s), rr = (w.R * f) / 1.4;
-        g.fillStyle = d3.color(C.accent).copy({ opacity: 0.12 }).formatRgb();
-        g.beginPath(); g.arc(w.x, cy, w.R, 0, 2 * Math.PI); g.fill();
-        g.strokeStyle = C.accent; g.lineWidth = 2; g.stroke();
-        g.fillStyle = heat((1.4 - f) / 0.8);
-        for (const [dx, dy] of w.dots) { g.beginPath(); g.arc(w.x + dx * rr, cy + dy * rr, w.n === 1 ? 4 : 3, 0, 2 * Math.PI); g.fill(); }
-        g.textAlign = "center"; g.fillStyle = C.ink_soft; g.font = font(15);
-        g.fillText(["size = sound horizon", "½", "⅓"][i], w.x, cy - w.R - 12);
-        if (done) {
-          g.fillStyle = i === 1 ? C.cool : C.hot; g.font = font(17, 700);
-          g.fillText(labels[i][0], w.x, cy + 92 + 30);
-          g.fillStyle = C.ink; g.fillText(labels[i][1], w.x, cy + 92 + 52);
-        }
-      });
-      // the clock
-      const x0 = 30, x1 = W - 30, y = H - 16;
-      g.strokeStyle = C.edge; g.lineWidth = 6; g.lineCap = "round";
-      g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
-      g.strokeStyle = C.gold; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + (x1 - x0) * s, y); g.stroke();
-      g.font = font(15); g.fillStyle = C.ink_soft; g.textAlign = "left"; g.fillText("Big Bang", x0, y - 12);
-      g.textAlign = "right"; g.fillStyle = done ? C.ink : C.ink_soft; g.fillText("last scattering: the photons escape", x1, y - 12);
+      const f = (Xmax - X) / (Xmax - Xmin); // 1: compressed, 0: rarefied
+      // the well
+      g.beginPath();
+      for (let x = 10; x <= W - 10; x += 2) (x === 10 ? g.moveTo : g.lineTo).call(g, x, well(x));
+      g.strokeStyle = C.accent; g.lineWidth = 3.5; g.stroke();
+      g.textAlign = "right"; g.fillStyle = C.accent; g.font = font(16);
+      g.fillText("dark-matter", cx - 95, well(cx) - 34); g.fillText("potential well", cx - 95, well(cx) - 14);
+      // static marks: the two extremes
+      g.textAlign = "center"; g.font = font(16, 700);
+      g.fillStyle = C.hot; g.fillText("maximum compression: hot", cx, well(cx) + 30);
+      g.fillStyle = C.cool; g.fillText("maximum rarefaction: cool", cx, 18);
+      for (const sgn of [-1, 1]) {
+        const [bx, by] = ball(cx + sgn * Xmax);
+        g.setLineDash([4, 4]); g.strokeStyle = C.cool; g.lineWidth = 1.5;
+        g.beginPath(); g.arc(bx, by, rb, 0, 2 * Math.PI); g.stroke();
+        g.beginPath(); g.moveTo(cx + sgn * 40, 26); g.lineTo(bx - sgn * 4, by - rb - 4); g.stroke(); g.setLineDash([]);
+      }
+      // the two baryon balls and the photon spring between them
+      const [ax, ay] = ball(cx - X), [bx, by] = ball(cx + X);
+      const coils = 9, amp = 11, L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L;
+      g.beginPath(); g.moveTo(ax + ux * rb, ay + uy * rb);
+      const n = coils * 2;
+      for (let k = 1; k < n; k++) {
+        const t = rb + ((L - 2 * rb) * k) / n, o = (k % 2 ? 1 : -1) * amp;
+        g.lineTo(ax + ux * t - uy * o, ay + uy * t + ux * o);
+      }
+      g.lineTo(bx - ux * rb, by - uy * rb);
+      g.strokeStyle = heat(f); g.lineWidth = 2.5; g.lineJoin = "round"; g.stroke();
+      for (const [x, y] of [[ax, ay], [bx, by]]) {
+        g.beginPath(); g.arc(x, y, rb, 0, 2 * Math.PI); g.fillStyle = C.gold; g.fill();
+      }
+      // gravity: pulls each ball down the slope, into the well (an arrow on the uphill side of each ball)
+      if (X > 45) for (const sgn of [-1, 1]) {
+        const [x0, y0_] = ball(cx + sgn * (X + 52)), [x1, y1] = ball(cx + sgn * (X + 16));
+        arrow(x0, y0_, x1, y1, C.accent, 3);
+      }
+      // legend
+      const ly = H - 34;
+      g.font = font(15); g.textAlign = "left";
+      g.beginPath(); g.arc(40, ly - 5, 9, 0, 2 * Math.PI); g.fillStyle = C.gold; g.fill();
+      g.fillStyle = C.ink; g.fillText("baryons: mass, pulled in by gravity", 58, ly);
+      g.beginPath(); g.moveTo(26, ly + 22);
+      for (let k = 1; k < 8; k++) g.lineTo(26 + k * 4, ly + 22 + (k % 2 ? -6 : 6));
+      g.lineTo(58, ly + 22); g.strokeStyle = C.ink_soft; g.lineWidth = 2; g.stroke();
+      g.fillText("photons: pressure, pushes back out (spring)", 64, ly + 27);
     };
     let raf, last, t = 0;
-    const period = 6, hold = 3.5;
+    const period = 4;
     const frame = (ms) => {
       raf = requestAnimationFrame(frame);
-      if (pdf) { if (!last) { draw(1, true); last = 1; } return; }
+      if (pdf) { if (!last) { draw(100); last = 1; } return; }
       if (!box.closest("section").classList.contains("present")) { last = undefined; t = 0; return; }
-      const dt = last ? Math.min((ms - last) / 1000, 0.05) : 0; last = ms; t = (t + dt) % (period + hold);
-      draw(Math.min(t / period, 1), t >= period);
+      const dt = last ? Math.min((ms - last) / 1000, 0.05) : 0; last = ms; t += dt;
+      draw(Xmin + ((Xmax - Xmin) * (1 + Math.cos((2 * Math.PI * t) / period))) / 2);
     };
     box._stop = () => cancelAnimationFrame(raf);
     box.replaceChildren(cv);
     raf = requestAnimationFrame(frame);
   },
+};
+
+// the multipole l in figure text: in the KaTeX math font, as in the slide text (not the sans l)
+const mathL = (box) => {
+  const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) { const n = walk.currentNode; if (/(^|[^A-Za-z])l(?![A-Za-z])/.test(n.data) && !n.parentNode.closest(".katex, .mf")) nodes.push(n); }
+  for (const n of nodes) {
+    const svgNS = n.parentNode.namespaceURI === "http://www.w3.org/2000/svg";
+    const frag = document.createDocumentFragment();
+    n.data.split(/(?<![A-Za-z])(l)(?![A-Za-z])/).forEach((part, k) => {
+      if (k % 2 === 0) { if (part) frag.append(part); return; }
+      const e = svgNS ? document.createElementNS("http://www.w3.org/2000/svg", "tspan") : document.createElement("span");
+      e.setAttribute("class", "mf");
+      e.style.cssText = "font-family: KaTeX_Math; font-style: italic; font-weight: 400; font-size: 1.2em;";
+      e.textContent = "l";
+      frag.append(e);
+    });
+    n.replaceWith(frag);
+  }
 };
 
 for (const box of document.querySelectorAll(".w-fig[data-widget]")) {
@@ -721,7 +834,7 @@ for (const box of document.querySelectorAll(".w-fig[data-widget]")) {
   // a widget that fails shows a note instead of stopping the others
   const redraw = () => {
     read();
-    Promise.resolve().then(() => widgets[box.dataset.widget](box, s))
+    Promise.resolve().then(() => widgets[box.dataset.widget](box, s)).then(() => mathL(box))
       .catch((e) => { box.textContent = `(widget failed to load: ${e.message})`; console.error(e); });
   };
   for (const el of inputs) {

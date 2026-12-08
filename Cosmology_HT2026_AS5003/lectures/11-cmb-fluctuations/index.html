@@ -346,49 +346,76 @@
 
 <!-- ============ Origin of the fluctuations ============ -->
 
-<section id="spot-size" data-text-size="0.85">
+<section id="spot-size" data-text-size="0.8">
   <p class="kicker">Origin of the fluctuations</p>
   <h2>How big are the spots?</h2>
-  <p>A spot of angular size $\htmlClass{c-gold}{\delta\theta}$ had a physical size $\ell$ on the last scattering surface:</p>
-  $$d_A = \frac{\ell}{\htmlClass{c-gold}{\delta\theta}}, \qquad d_A = \frac{d_p(t_0)}{1+z_\text{ls}} \approx \frac{13\,800\ \text{Mpc}}{1091} \approx 12.7\ \text{Mpc}$$
-  <p style="font-size: 0.85em; margin-top: 0;">$d_p(t_0)$: the distance today to the last scattering surface (flat universe), about 98% of the horizon distance $d_\text{hor}(t_0)$.</p>
-  $$\ell = d_A\,\htmlClass{c-gold}{\delta\theta} = 3.7\ \text{kpc}\left(\frac{\htmlClass{c-gold}{\delta\theta}}{1\ \text{arcmin}}\right)$$
-  <div class="callout fragment" data-fragment-index="1" style="position: static; transform: none; width: auto; margin-top: 0.5em; font-size: 0.95em;"><strong>Q:</strong> The smallest spots Planck sees are about 5 arcmin across. How big were they at last scattering? And how big is that region today?</div>
-  <p class="fragment" data-fragment-index="2"><strong>A:</strong> $\ell \approx 18$ kpc then; $\ell\,(1 + z_\text{ls}) \approx 20$ Mpc today. The baryons in it: about $5\times10^{13}\ M_\odot$, a cluster of galaxies.</p>
-  <aside class="notes">Ryden eqs. 8.46–8.49, Benchmark Model. dA = dp(t0)/(1 + z) for a flat universe (Lecture 7). dp(t0) ≈ 13 800 Mpc is the proper distance today to the last scattering surface: the radius of the sphere the CMB map covers, not its size. It is 98% of the horizon distance dhor(t0) ≈ 14 100 Mpc, since light from t = 0 to tls covers only a tiny extra distance.
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start;">
+    <div>
+      <p>A spot of angular size $\htmlClass{c-gold}{\delta\theta}$ had a physical size <span style="white-space: nowrap;">$\ell = d_A\,\htmlClass{c-gold}{\delta\theta}$</span> at last scattering.</p>
+      <p class="fragment" data-fragment-index="1" style="margin-bottom: 0;">$d_A$ depends on the cosmology. For a flat universe (Benchmark Model), with $d_p(t_0)$ the proper distance today to the last scattering surface:</p>
+    </div>
+    <div class="w-fig" data-widget="angsize" data-w="360" data-h="160"></div>
+  </div>
+  <div class="fragment" data-fragment-index="1">
+  $$d_A = \frac{d_p(t_0)}{1+z_\text{ls}} = \frac{c}{1+z_\text{ls}}\int_{t_\text{ls}}^{t_0}\frac{dt}{a(t)} \approx \frac{13\,800\ \text{Mpc}}{1 + 1090} \approx 12.7\ \text{Mpc}$$
+  <p>So $\;\ell = 3.7\ \text{kpc}\,\left(\htmlClass{c-gold}{\delta\theta}/1\ \text{arcmin}\right)$.</p>
+  </div>
+  <div class="callout fragment" data-fragment-index="2" style="position: static; transform: none; width: auto; margin-top: 0.5em; font-size: 0.95em;"><strong>Q:</strong> The smallest spots the Planck telescope sees are about 5 arcmin across. How big were they at last scattering? And how big is that region today?</div>
+  <p class="fragment" data-fragment-index="3"><strong>A:</strong> $\ell \approx 18$ kpc then; $\ell\,(1 + z_\text{ls}) \approx 20$ Mpc today.</p>
+  <aside class="notes">Figure: a reminder of the angular-diameter distance (Lecture 7), angle drawn much larger than it is. δθ vs θ: the same kind of angle, the gold separation of C(θ). δθ is the separation between the two edges of one spot; the δ says it is small (arcmin to a degree), so ℓ = d_A δθ holds. A spot of size δθ shows up in C_l at l ~ 180°/δθ. Ryden's notation.
+    Ryden eqs. 8.46–8.49, Benchmark Model. The order: ℓ = d_A δθ is only the definition of d_A (small angles), true in any universe. The number 12.7 Mpc is a model: it needs d_p(t0), the integral of c dt/a over the Benchmark Model's a(t), and d_A = d_p(t0)/(1 + z) holds for a flat universe (Lecture 7). In a curved universe d_A changes, so a spot of known size ℓ looks bigger or smaller: this is how the CMB measures the curvature, later in this lecture.
+    dp(t0) ≈ 13 800 Mpc is the radius of the sphere the CMB map covers. (If asked: it is close to the horizon distance today, ≈ 14 100 Mpc, since light covers little distance between t = 0 and t_ls.)
     Only 12.7 Mpc: the CMB is the most distant thing we see, but at z = 1090 objects look big, since the universe was 1091 times smaller when the light left.</aside>
 </section>
 
 <section id="horizon" data-text-size="0.8">
   <p class="kicker">Origin of the fluctuations</p>
   <h2>The horizon at last scattering</h2>
-  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start;">
     <div>
       $$d_\text{hor}(t_\text{ls}) = a(t_\text{ls})\,c\int_0^{t_\text{ls}}\frac{dt}{a(t)}$$
       <ul>
-        <li class="fragment" data-fragment-index="1">Long before $\Lambda$ matters: use $a(t)$ for matter + radiation: $\;d_\text{hor}(t_\text{ls}) = 2.24\,c\,t_\text{ls} = 0.251$ Mpc.</li>
-        <li class="fragment" data-fragment-index="2">Seen from here: $\;\htmlClass{c-gold}{\theta_\text{hor}} = \dfrac{d_\text{hor}(t_\text{ls})}{d_A} = \dfrac{0.251}{12.7} \approx 0.020\ \text{rad} \approx 1.1^\circ$, &nbsp;so $l_\text{hor} \approx 160$.</li>
+        <li class="fragment" data-fragment-index="1">Long before $\Lambda$ matters, so $a(t)$ for matter + radiation (Ryden Eq. 5.110) gives <span style="white-space: nowrap;">$d_\text{hor}(t_\text{ls}) = 2.24\,c\,t_\text{ls} = 0.251$ Mpc.</span></li>
+        <li class="fragment" data-fragment-index="2">Seen from here: $$\htmlClass{c-gold}{\theta_\text{hor}} = \frac{d_\text{hor}(t_\text{ls})}{d_A} = \frac{0.251\ \text{Mpc}}{12.7\ \text{Mpc}} \approx 0.020\ \text{rad} \approx 1.1^\circ$$ $$l_\text{hor} \approx \frac{180^\circ}{\htmlClass{c-gold}{\theta_\text{hor}}} \approx 160$$</li>
         <li class="fragment" data-fragment-index="3">Bigger spots, $l &lt; 160$: regions too large for anything to have crossed them by last scattering.</li>
       </ul>
     </div>
-    <div class="w-fig" data-widget="spectrum" data-steps data-marks="horizon:2" data-w="520" data-h="400"></div>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+      <div class="w-fig" data-widget="angsize" data-swap="2" data-w="360" data-h="160"></div>
+      <div class="w-fig" data-widget="spectrum" data-steps data-marks="horizon:2" data-w="540" data-h="340"></div>
+    </div>
   </div>
-  <aside class="notes">Horizon distance: Lecture 4. The matter + radiation a(t): Ryden §5.4.4. The factor 2.24 comes from integrating a(t) of the matter + radiation model up to tls = 0.37 Myr (Ryden eq. 8.56).
+  <aside class="notes">Ryden §8.5, eqs. 8.55–8.57. Horizon distance: Lecture 4. The matter + radiation a(t): Ryden §5.4.4, Eq. 5.110 (t(a) in closed form); integrating c dt/a with it up to tls = 0.37 Myr gives the factor 2.24 (Eq. 8.56). The figure: the d_A sketch of the previous slide, with the horizon size d_hor(t_ls) in place of the spot (on the θ_hor click). Ryden divides by d_A = 12.8 Mpc (his d_hor(t0)/z_ls, Eq. 8.48); we use 12.7 Mpc from the previous slide: same 0.020 rad.
     Spots larger than the horizon cannot have been made by physics before last scattering: they show the initial conditions.</aside>
 </section>
 
 <section id="two-regimes" data-text-size="0.8">
   <p class="kicker">Origin of the fluctuations</p>
   <h2>Two kinds of fluctuations</h2>
-  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start;">
     <div>
       <ul>
-        <li class="fragment" data-fragment-index="1">Large scales, $l &lt; 40$ ($\htmlClass{c-gold}{\theta} > 4\,\htmlClass{c-gold}{\theta_\text{hor}}$): nearly flat, $\Delta_T \approx 30\ \mu$K: the <strong>Sachs–Wolfe plateau</strong>.</li>
-        <li class="fragment" data-fragment-index="2">Smaller than the horizon: peaks and valleys. The highest, the <strong>first peak</strong>, at $l \approx 220$ ($\htmlClass{c-gold}{\theta} \approx 0.8^\circ$); then $l \approx 540$ and $810$.</li>
-        <li class="fragment" data-fragment-index="3">Different physical causes on the two sides of the horizon.</li>
+        <li class="fragment" data-fragment-index="1">Large scales, $l &lt; 40$ ($\htmlClass{c-gold}{\theta} > 4\,\htmlClass{c-gold}{\theta_\text{hor}}$)
+          <ul class="sub">
+            <li>Nearly flat, $\Delta_T \approx 30\ \mu$K</li>
+            <li>The <strong>Sachs–Wolfe plateau</strong></li>
+          </ul>
+        </li>
+        <li class="fragment" data-fragment-index="2">Smaller than the horizon
+          <ul class="sub">
+            <li>Peaks and valleys</li>
+            <li>The highest, the <strong>first peak</strong>, at $l \approx 220$ ($\htmlClass{c-gold}{\theta} \approx 0.8^\circ$)</li>
+            <li>Then $l \approx 540$ and $810$</li>
+          </ul>
+        </li>
       </ul>
     </div>
-    <div class="w-fig" data-widget="spectrum" data-steps data-marks="horizon:0,plateau:1,peaks:2" data-w="560" data-h="420"></div>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+      <div style="width: 540px; height: 160px; display: flex; align-items: center;">
+        <p class="fragment" data-fragment-index="3" style="margin: 0; padding: 0.5em 0.8em; border-left: 4px solid var(--accent); font-weight: 600;">Different physical causes on the two sides of the horizon.</p>
+      </div>
+      <div class="w-fig" data-widget="spectrum" data-steps data-marks="horizon:0,plateau:1,peaks:2" data-w="540" data-h="340"></div>
+    </div>
   </div>
   <aside class="notes">Ryden §8.5. The peaks are called acoustic peaks: we will see why. The first one is the "fundamental", the others "harmonics". Ryden quotes l ≈ 520 and 800 for the next two; the Planck 2018 best fit has 540 and 810.</aside>
 </section>
@@ -400,24 +427,24 @@
     <div>
       <ul>
         <li>At last scattering, <strong>dark matter</strong> had most of the energy density, and set the gravitational potential. Denser regions make potential wells (Poisson): $$\nabla^2(\delta\Phi) = \frac{4\pi G}{c^2}\,\delta\varepsilon$$</li>
-        <li class="fragment" data-fragment-index="1">A photon in a well loses energy climbing out: <strong>redshifted, cool</strong>. On a hill it gains energy: <strong>hot</strong>. Sachs and Wolfe (1967): $$\frac{\delta T}{T} = \frac{1}{3}\,\frac{\delta\Phi}{c^2}$$</li>
+        <li class="fragment" data-fragment-index="1">A photon climbing out of a well loses energy (<strong>redshifted</strong>) and looks <strong>cool</strong>. One falling from a hill gains energy (<strong>blueshifted</strong>) and looks <strong>hot</strong>.<br>Sachs and Wolfe (1967) worked out the size of the effect: $$\frac{\delta T}{T} = \frac{1}{3}\,\frac{\delta\Phi}{c^2}$$</li>
         <li class="fragment" data-fragment-index="2">The plateau is flat: the potential fluctuations had the <strong>same size on all large scales</strong>. A clue to their origin (Lecture 13: inflation).</li>
       </ul>
     </div>
     <svg viewBox="0 0 580 270" style="width: 480px; height: auto;" aria-label="A potential well, where a photon loses energy climbing out, and a potential hill, where a photon gains energy">
       <line x1="20" y1="110" x2="560" y2="110" style="stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 5 5;"/>
-      <path d="M 20 110.1 L 25 110.1 L 30 110.2 L 35 110.3 L 40 110.4 L 45 110.7 L 50 111.1 L 55 111.7 L 60 112.5 L 65 113.7 L 70 115.3 L 75 117.4 L 80 120.1 L 85 123.6 L 90 127.8 L 95 132.9 L 100 138.7 L 105 145.3 L 110 152.4 L 115 159.9 L 120 167.5 L 125 174.8 L 130 181.5 L 135 187.1 L 140 191.4 L 145 194.1 L 150 195.0 L 155 194.1 L 160 191.4 L 165 187.1 L 170 181.5 L 175 174.8 L 180 167.5 L 185 159.9 L 190 152.4 L 195 145.3 L 200 138.7 L 205 132.9 L 210 127.8 L 215 123.6 L 220 120.1 L 225 117.4 L 230 115.3 L 235 113.7 L 240 112.5 L 245 111.7 L 250 111.1 L 255 110.7 L 260 110.4 L 265 110.3 L 270 110.2 L 275 110.1 L 280 110.0 L 285 110.0 L 290 110.0 L 295 109.9 L 300 109.9 L 305 109.8 L 310 109.6 L 315 109.4 L 320 109.0 L 325 108.5 L 330 107.8 L 335 106.7 L 340 105.3 L 345 103.5 L 350 101.1 L 355 98.0 L 360 94.3 L 365 89.8 L 370 84.7 L 375 78.9 L 380 72.5 L 385 65.9 L 390 59.3 L 395 52.8 L 400 47.0 L 405 42.0 L 410 38.2 L 415 35.8 L 420 35.0 L 425 35.8 L 430 38.2 L 435 42.0 L 440 47.0 L 445 52.8 L 450 59.3 L 455 65.9 L 460 72.5 L 465 78.9 L 470 84.7 L 475 89.8 L 480 94.3 L 485 98.0 L 490 101.1 L 495 103.5 L 500 105.3 L 505 106.7 L 510 107.8 L 515 108.5 L 520 109.0 L 525 109.4 L 530 109.6 L 535 109.8 L 540 109.9 L 545 109.9 L 550 110.0 L 555 110.0 L 560 110.0" style="fill: none; stroke: var(--accent); stroke-width: 3.5;"/>
+      <path d="M 20 114.9 L 25 119.9 L 30 124.8 L 35 129.6 L 40 134.4 L 45 139.1 L 50 143.7 L 55 148.1 L 60 152.5 L 65 156.7 L 70 160.8 L 75 164.6 L 80 168.3 L 85 171.8 L 90 175.1 L 95 178.2 L 100 181.0 L 105 183.6 L 110 186.0 L 115 188.0 L 120 189.9 L 125 191.4 L 130 192.7 L 135 193.7 L 140 194.4 L 145 194.9 L 150 195.0 L 155 194.9 L 160 194.4 L 165 193.7 L 170 192.7 L 175 191.4 L 180 189.9 L 185 188.0 L 190 186.0 L 195 183.6 L 200 181.0 L 205 178.2 L 210 175.1 L 215 171.8 L 220 168.3 L 225 164.6 L 230 160.8 L 235 156.7 L 240 152.5 L 245 148.1 L 250 143.7 L 255 139.1 L 260 134.4 L 265 129.6 L 270 124.8 L 275 119.9 L 280 114.9 L 285 110.0 L 290 105.6 L 295 101.3 L 300 97.0 L 305 92.7 L 310 88.5 L 315 84.3 L 320 80.3 L 325 76.3 L 330 72.5 L 335 68.8 L 340 65.2 L 345 61.8 L 350 58.5 L 355 55.4 L 360 52.5 L 365 49.8 L 370 47.3 L 375 45.0 L 380 43.0 L 385 41.1 L 390 39.5 L 395 38.2 L 400 37.0 L 405 36.1 L 410 35.5 L 415 35.1 L 420 35.0 L 425 35.1 L 430 35.5 L 435 36.1 L 440 37.0 L 445 38.2 L 450 39.5 L 455 41.1 L 460 43.0 L 465 45.0 L 470 47.3 L 475 49.8 L 480 52.5 L 485 55.4 L 490 58.5 L 495 61.8 L 500 65.2 L 505 68.8 L 510 72.5 L 515 76.3 L 520 80.3 L 525 84.3 L 530 88.5 L 535 92.7 L 540 97.0 L 545 101.3 L 550 105.6 L 555 110.0 L 560 114.9" style="fill: none; stroke: var(--accent); stroke-width: 3.5;"/>
       <text x="20" y="20" style="fill: var(--ink-soft); font: 600 16px var(--f-ui);">gravitational potential</text>
       <g class="fragment" data-fragment-index="1">
-        <path d="M 150.0 180 L 153.5 178 L 155.0 176 L 153.5 174 L 150.0 172 L 146.5 170 L 145.0 168 L 146.5 166 L 150.0 164 L 153.5 162 L 155.0 160 L 153.5 158 L 150.0 156 L 146.5 154 L 145.0 152 L 146.5 150 L 150.0 148 L 153.5 146 L 155.0 144 L 153.5 142 L 150.0 140 L 146.5 138 L 145.0 136 L 146.5 134 L 150.0 132 L 153.5 130 L 155.0 128 L 153.5 126 L 150.0 124 L 146.5 122 L 145.0 120 L 146.5 118 L 150.0 116 L 153.5 114 L 155.0 112 L 153.5 110 L 150.0 108 L 146.5 106 L 145.0 104" style="fill: none; stroke: var(--cool); stroke-width: 2.5;"/>
-        <polygon points="138,104 152,104 145,90" style="fill: var(--cool);"/>
-        <circle cx="150" cy="185" r="6" style="fill: var(--gold);"/>
-        <text x="150" y="58" text-anchor="middle" style="fill: var(--cool); font: 700 17px var(--f-ui);">loses energy:</text>
+        <path d="M 150.0 180.0 L 153.5 179.2 L 155.0 178.5 L 153.6 177.7 L 150.3 177.0 L 146.9 176.2 L 145.1 175.4 L 145.7 174.7 L 148.4 173.9 L 151.8 173.2 L 154.4 172.4 L 154.9 171.6 L 153.4 170.9 L 150.4 170.1 L 147.3 169.4 L 145.3 168.6 L 145.2 167.8 L 146.9 167.1 L 149.7 166.3 L 152.6 165.6 L 154.6 164.8 L 154.9 164.0 L 153.6 163.3 L 151.2 162.5 L 148.4 161.8 L 146.1 161.0 L 145.0 160.2 L 145.5 159.5 L 147.2 158.7 L 149.7 158.0 L 152.3 157.2 L 154.2 156.4 L 155.0 155.7 L 154.5 154.9 L 152.8 154.2 L 150.4 153.4 L 148.0 152.6 L 146.1 151.9 L 145.1 151.1 L 145.2 150.4 L 146.5 149.6 L 148.5 148.8 L 150.8 148.1 L 152.9 147.3 L 154.4 146.6 L 155.0 145.8 L 154.5 145.0 L 153.2 144.3 L 151.2 143.5 L 149.1 142.8 L 147.1 142.0 L 145.6 141.2 L 145.0 140.5 L 145.3 139.7 L 146.4 139.0 L 148.1 138.2 L 150.1 137.4 L 152.1 136.7 L 153.7 135.9 L 154.7 135.2 L 155.0 134.4 L 154.5 133.6 L 153.3 132.9 L 151.6 132.1 L 149.7 131.4 L 147.9 130.6 L 146.3 129.8 L 145.3 129.1 L 145.0 128.3 L 145.3 127.6 L 146.3 126.8 L 147.8 126.0 L 149.5 125.3 L 151.3 124.5 L 152.9 123.8 L 154.1 123.0 L 154.8 122.2 L 155.0 121.5 L 154.5 120.7 L 153.5 120.0 L 152.1 119.2 L 150.5 118.4 L 148.8 117.7 L 147.3 116.9 L 146.1 116.2 L 145.3 115.4 L 145.0 114.6 L 145.3 113.9 L 146.0 113.1 L 147.2 112.4 L 148.6 111.6 L 150.2 110.8 L 151.7 110.1 L 153.1 109.3 L 154.1 108.6 L 154.8 107.8 L 155.0 107.0 L 154.7 106.3 L 154.1 105.5 L 153.0 104.8 L 151.7 104.0" style="fill: none; stroke: var(--hot); stroke-width: 2.5;"/>
+        <polygon points="143,104 157,104 150,90" style="fill: var(--hot);"/>
+        <circle cx="150" cy="186" r="6" style="fill: var(--gold);"/>
+        <text x="150" y="58" text-anchor="middle" style="fill: var(--ink); font: 700 17px var(--f-ui);">redshifted:</text>
         <text x="150" y="78" text-anchor="middle" style="fill: var(--cool); font: 700 17px var(--f-ui);">cool spot</text>
-        <path d="M 420.0 44 L 423.5 46 L 425.0 48 L 423.5 50 L 420.0 52 L 416.5 54 L 415.0 56 L 416.5 58 L 420.0 60 L 423.5 62 L 425.0 64 L 423.5 66 L 420.0 68 L 416.5 70 L 415.0 72 L 416.5 74 L 420.0 76 L 423.5 78 L 425.0 80 L 423.5 82 L 420.0 84 L 416.5 86 L 415.0 88 L 416.5 90 L 420.0 92 L 423.5 94 L 425.0 96 L 423.5 98 L 420.0 100 L 416.5 102 L 415.0 104 L 416.5 106 L 420.0 108" style="fill: none; stroke: var(--hot); stroke-width: 2.5;"/>
-        <polygon points="413,108 427,108 420,122" style="fill: var(--hot);"/>
-        <circle cx="420" cy="27" r="6" style="fill: var(--gold);"/>
-        <text x="420" y="150" text-anchor="middle" style="fill: var(--hot); font: 700 17px var(--f-ui);">gains energy:</text>
+        <path d="M 420.0 44.0 L 421.2 44.6 L 422.4 45.3 L 423.5 45.9 L 424.3 46.6 L 424.8 47.2 L 425.0 47.8 L 424.9 48.5 L 424.4 49.1 L 423.6 49.8 L 422.6 50.4 L 421.4 51.0 L 420.0 51.7 L 418.7 52.3 L 417.4 53.0 L 416.3 53.6 L 415.5 54.2 L 415.1 54.9 L 415.0 55.5 L 415.3 56.2 L 416.1 56.8 L 417.1 57.4 L 418.4 58.1 L 419.8 58.7 L 421.3 59.4 L 422.6 60.0 L 423.8 60.6 L 424.6 61.3 L 425.0 61.9 L 424.9 62.6 L 424.4 63.2 L 423.4 63.8 L 422.1 64.5 L 420.6 65.1 L 419.1 65.8 L 417.6 66.4 L 416.3 67.0 L 415.4 67.7 L 415.0 68.3 L 415.2 69.0 L 415.8 69.6 L 417.0 70.2 L 418.5 70.9 L 420.2 71.5 L 421.8 72.2 L 423.3 72.8 L 424.4 73.4 L 425.0 74.1 L 424.9 74.7 L 424.2 75.4 L 422.9 76.0 L 421.3 76.6 L 419.4 77.3 L 417.7 77.9 L 416.2 78.6 L 415.3 79.2 L 415.0 79.8 L 415.5 80.5 L 416.7 81.1 L 418.4 81.8 L 420.3 82.4 L 422.3 83.0 L 423.9 83.7 L 424.8 84.3 L 424.9 85.0 L 424.2 85.6 L 422.7 86.2 L 420.7 86.9 L 418.6 87.5 L 416.7 88.2 L 415.4 88.8 L 415.0 89.4 L 415.6 90.1 L 417.2 90.7 L 419.3 91.4 L 421.6 92.0 L 423.6 92.6 L 424.8 93.3 L 424.9 93.9 L 423.8 94.6 L 421.8 95.2 L 419.3 95.8 L 417.0 96.5 L 415.4 97.1 L 415.0 97.8 L 416.0 98.4 L 418.2 99.0 L 420.9 99.7 L 423.3 100.3 L 424.8 101.0 L 424.8 101.6 L 423.2 102.2 L 420.5 102.9 L 417.6 103.5 L 415.6 104.2 L 415.0 104.8 L 416.4 105.4 L 419.1 106.1 L 422.3 106.7 L 424.5 107.4 L 424.9 108.0" style="fill: none; stroke: var(--cool); stroke-width: 2.5;"/>
+        <polygon points="413,108 427,108 420,122" style="fill: var(--cool);"/>
+        <circle cx="420" cy="26" r="6" style="fill: var(--gold);"/>
+        <text x="420" y="150" text-anchor="middle" style="fill: var(--ink); font: 700 17px var(--f-ui);">blueshifted:</text>
         <text x="420" y="170" text-anchor="middle" style="fill: var(--hot); font: 700 17px var(--f-ui);">hot spot</text>
       </g>
       <text x="150" y="232" text-anchor="middle" style="fill: var(--accent); font: 600 17px var(--f-ui);">denser:</text>
@@ -426,7 +453,7 @@
       <text x="420" y="254" text-anchor="middle" style="fill: var(--accent); font: 600 17px var(--f-ui);">potential hill</text>
     </svg>
   </div>
-  <aside class="notes">Ryden eqs. 8.61–8.63. Gold dots: photons at last scattering. Counter-intuitive: on large scales the denser regions look cooler, because the photons lose energy climbing out of them.
+  <aside class="notes">Ryden eqs. 8.61–8.63. Gold dots: photons at last scattering. Photon colours show the shift (red: redshifted, wavelength stretches as it climbs; blue: blueshifted); the spot labels use the map colours (blue cool, red hot). Counter-intuitive: on large scales the denser regions look cooler, because the photons lose energy climbing out of them.
     So the large-scale map is a map of the potential fluctuations δΦ at last scattering.</aside>
 </section>
 
@@ -439,14 +466,14 @@
         <li>Before decoupling, photons, electrons and protons move together: one <strong>photon-baryon fluid</strong>. It has less energy density than the dark matter, so it moves in the dark matter's potential wells.</li>
         <li class="fragment">Gravity pulls the fluid in; compressed, its pressure rises and pushes it out; then gravity wins again… <strong>Acoustic oscillations</strong>: a standing sound wave.</li>
         <li class="fragment">At last scattering the photons escape. Compressed fluid: hotter photons, $T \propto \varepsilon_\gamma^{1/4}$. Rarefied: cooler.</li>
-        <li class="fragment">A well half the size oscillates twice as fast. The <strong>peaks</strong>: wells caught at an extreme.</li>
+        <li class="fragment">A well half the size oscillates twice as fast. The <strong>peaks</strong>: well sizes where the fluid was at maximum compression <em>or</em> maximum rarefaction when the photons escaped (power $\propto \Delta_T^2$).</li>
       </ul>
     </div>
     <div class="w-fig" data-widget="acoustic" data-w="560" data-h="340"></div>
   </div>
-  <aside class="notes">The animation: rings are dark-matter wells of sizes 1, ½ and ⅓ of the sound horizon; dots the photon-baryon fluid, hot when compressed, cool when rarefied. The clock stops at last scattering.
+  <aside class="notes">The animation: one dark-matter well seen from the side (own drawing, after the classic picture by Wayne Hu used in HT25). Balls: the baryons' mass, which gravity pulls in. Spring: the photons' pressure, which pushes back. The spring colour shows the temperature: red when compressed, blue when rarefied. The fluid swings between the two extremes. A well half the size swings twice as fast.
     The first peak: wells that had just reached maximum compression. The second: wells half the size, which went in and back out (maximum rarefaction): also an extreme, so also a peak in the power. The third: compressed again.
-    Fluid moving towards or away from us at last scattering also shifts the temperature (Doppler); that fills in the valleys.</aside>
+    The valleys: sizes caught mid-swing, at average density, so the temperature fluctuation is small. Not maximum rarefaction: the power is the square, so a strongly cool spot counts as much as a strongly hot one. Fluid moving towards or away from us at last scattering also shifts the temperature (Doppler); that fills in the valleys. Even peaks are lower: the baryons' mass makes the fluid squeeze harder than it rebounds (see the η slide).</aside>
 </section>
 
 <section id="sound-horizon" data-text-size="0.85">
@@ -455,26 +482,60 @@
   <p>The first peak: wells in which the fluid has just reached maximum compression at last scattering. Their size: the furthest a sound wave can have travelled, the <strong>sound horizon</strong>:</p>
   $$d_s(t_\text{ls}) = a(t_\text{ls})\int_0^{t_\text{ls}}\frac{c_s(t)\,dt}{a(t)}$$
   <div class="fragment">
-    <p>The baryons are a small part of the fluid: take the speed of sound of a photon gas, $c_s = \sqrt{w}\,c \approx c/\sqrt{3}$:</p>
+    <p>The baryons are a small part of the fluid: take the speed of sound of a photon gas, $c_s = \sqrt{w}\,c \approx c/\sqrt{3}$ (each photon still moves at $c$; this is the speed of a pressure wave in the gas):</p>
     $$d_s(t_\text{ls}) \approx \frac{d_\text{hor}(t_\text{ls})}{\sqrt{3}} \approx 0.145\ \text{Mpc}$$
   </div>
   <p class="fragment">Seen from here: $\;\htmlClass{c-gold}{\theta_s} \approx \dfrac{0.145\ \text{Mpc}}{12.7\ \text{Mpc}} \approx 0.011\ \text{rad} \approx 0.7^\circ$. The first peak: $\htmlClass{c-gold}{\theta} \approx 0.8^\circ$. Similar!</p>
-  <aside class="notes">Ryden eqs. 8.64–8.66. w = 1/3 for radiation (Lecture 4).
+  <aside class="notes">Ryden eqs. 8.64–8.66. w = 1/3 for radiation (Lecture 4). c_s is a wave speed, not a particle speed: like air, where the molecules move at ~500 m/s but sound at ~340 m/s. The photons scatter off the free electrons all the time and zigzag; a squeeze is passed on through the gas as a wave. After last scattering there is no pressure and no sound wave; the photons fly straight at c.
     Why not exactly the same: baryons slow the sound a little, and the angle of a peak is not exactly the angle of the ruler (factors of order one from the projection on the sky). The full calculation (with CAMB, as on the next slides) gives l ≈ 220 for a flat universe.</aside>
+</section>
+
+<section id="harmonics" data-text-size="0.8">
+  <p class="kicker">Origin of the fluctuations</p>
+  <h2>The other peaks: overtones</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>Wells of all sizes oscillate at once. When the photons escape, each size is caught somewhere in its swing:</p>
+      <ul>
+        <li class="fragment" data-fragment-index="1">Size $d_s$: fell in once, maximum compression
+          <ul class="sub"><li>The <strong>1st peak</strong>, $l \approx 220$</li></ul></li>
+        <li class="fragment" data-fragment-index="2">Size $d_s/2$: in and out again, maximum rarefaction
+          <ul class="sub"><li>The <strong>2nd peak</strong>, $l \approx 540$</li></ul></li>
+        <li class="fragment" data-fragment-index="3">Size $d_s/3$: in, out, in, compressed again
+          <ul class="sub"><li>The <strong>3rd peak</strong>, $l \approx 810$</li></ul></li>
+        <li class="fragment" data-fragment-index="4">Sizes in between, caught mid-swing
+          <ul class="sub"><li>The valleys</li></ul></li>
+        <li class="fragment" data-fragment-index="5">Like a flute: a <strong>fundamental</strong> and its <strong>overtones</strong>, nearly evenly spaced, $\Delta l \approx 300$</li>
+      </ul>
+    </div>
+    <div class="w-fig" data-widget="spectrum" data-steps data-marks="harmonics:1" data-w="540" data-h="380"></div>
+  </div>
+  <aside class="notes">HT25: l = 220 "fundamental", the rest "harmonics". Smaller wells oscillate faster (frequency ∝ 1/size at fixed sound speed), so at last scattering a well of size d_s/n has made n half-swings: odd n compressed, even n rarefied. Both extremes give a peak, since the power is ΔT².
+    Not exactly 1 : 2 : 3 in l: the spacing is set by the sound horizon (Planck: θ* = 0.596°, so Δl ≈ π/θ* ≈ 300), but the peaks are shifted by the gravity driving the oscillation and by the projection on the sky. Our rough θ_s ≈ 0.7° gives the right size, not the exact number.
+    Odd (compression) peaks are boosted by the baryons' mass, the even one is lower: this is how the peak heights measure η (coming up). The valleys are not empty: the moving fluid gives a Doppler shift. Beyond the 3rd: more, smaller peaks; on small scales the photons diffuse out of the hot spots (damping), beyond Ryden.</aside>
 </section>
 
 <!-- ============ A standard ruler ============ -->
 
-<section id="ruler" data-text-size="0.9">
+<section id="ruler" data-text-size="0.8">
   <p class="kicker">Using the fluctuations</p>
   <h2>A standard ruler</h2>
-  <p>A <strong>standard ruler</strong>: an object whose physical size $\ell$ we know (Lecture 7 had standard candles). Its <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/07-parameters/#/da-def" target="_blank">angular-diameter distance</a>:</p>
+  <p>A <strong>standard ruler</strong>: an object whose physical size $\ell$ we know (Lecture 7 had standard candles). Its <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/07-parameters/#/da-def" target="_blank" style="white-space: nowrap;">angular-diameter distance</a>:</p>
   $$d_A = \frac{\ell}{\htmlClass{c-gold}{\delta\theta}} = \frac{S_\kappa(r)}{1+z}$$
   <ul>
-    <li class="fragment">From physics: $\ell = d_s(t_\text{ls}) \approx 0.145$ Mpc. Measured: the angle of the first peak. Together: $d_A$ to $z \approx 1090$.</li>
-    <li class="fragment">$S_\kappa(r)$ depends on the <strong>curvature</strong>: the same ruler at the same distance looks bigger or smaller.</li>
+    <li class="fragment">Measured: $\ell/\htmlClass{c-gold}{\delta\theta}$
+      <ul class="sub">
+        <li>$\ell = d_s(t_\text{ls}) \approx 0.145$ Mpc from physics, $\htmlClass{c-gold}{\delta\theta}$ from the first peak</li>
+        <li>So we know $d_A$, and $S_\kappa(r) = (1+z)\,d_A$, to $z \approx 1090$</li>
+      </ul></li>
+    <li class="fragment">Predicted by a cosmological model: $S_\kappa(r)/(1+z)$
+      <ul class="sub">
+        <li>$r$ from its expansion history ($H_0$, $\Omega_{m,0}$, $\Omega_{\Lambda,0}$)</li>
+        <li>$S_\kappa(r)$ from its <strong>curvature</strong>: the same ruler at the same $r$ looks bigger or smaller</li>
+      </ul></li>
+    <li class="fragment">Only models where the two match survive</li>
   </ul>
-  <aside class="notes">Sκ(r) = R0 sin(r/R0) for κ = +1, r for κ = 0, R0 sinh(r/R0) for κ = −1 (Lecture 3).</aside>
+  <aside class="notes">Sκ(r) = R0 sin(r/R0) for κ = +1, r for κ = 0, R0 sinh(r/R0) for κ = −1 (Lecture 3). One measured number, so one condition: a combination of curvature and expansion history, not the curvature alone. Different (Ωm,0, ΩΛ,0) can give the same Sκ(r) (the long thin CMB region on the CMB + supernovae slide); the supernovae break this.</aside>
 </section>
 
 <section id="quiz" data-text-size="0.95">
@@ -483,17 +544,21 @@
   <p>If the universe were positively curved ($\Omega_0 > 1$), with the same physics at last scattering, where would the first peak be?</p>
   <div class="choices" style="margin-top: 12px;">
     <details class="yes">
-      <summary>At a lower <i>l</i>: bigger spots</summary>
+      <summary>At a lower <i class="ml">l</i>: bigger spots</summary>
       <p><b>Yes.</b> $S_\kappa(r) = R_0\sin(r/R_0) &lt; r$: the ruler looks bigger, like two lines of longitude that meet again at the pole.</p>
     </details>
     <details class="no">
-      <summary>At a higher <i>l</i>: smaller spots</summary>
+      <summary>At a higher <i class="ml">l</i>: smaller spots</summary>
       <p><b>No.</b> That is an open universe, $\Omega_0 &lt; 1$, where $S_\kappa(r) = R_0\sinh(r/R_0) > r$.</p>
     </details>
     <details class="no">
-      <summary>At the same <i>l</i>: curvature changes distances, not angles</summary>
+      <summary>At the same <i class="ml">l</i>: curvature changes distances, not angles</summary>
       <p><b>No.</b> Curvature bends the paths of the light rays from the two ends of the ruler, so it changes the angle between them.</p>
     </details>
+  </div>
+  <div class="fragment aside" style="margin-top: 14px;">
+    <p><strong>Hint:</strong> $\htmlClass{c-gold}{\delta\theta} = \dfrac{\ell}{d_A} = \dfrac{\ell\,(1+z)}{S_\kappa(r)}$, with
+    $S_\kappa(r) = \begin{cases} R_0\sin(r/R_0) & \kappa = +1 \\ r & \kappa = 0 \\ R_0\sinh(r/R_0) & \kappa = -1 \end{cases}$</p>
   </div>
 </section>
 
@@ -510,7 +575,7 @@
       <line x1="265" y1="100" x2="265" y2="160" style="stroke: var(--gold); stroke-width: 6;"/>
       <circle cx="25" cy="130" r="6" style="fill: var(--ink);"/>
       <text x="150" y="25" text-anchor="middle" style="fill: var(--ink); font: 700 19px var(--f-ui);">closed, Ω₀ &gt; 1</text>
-      <text x="150" y="244" text-anchor="middle" style="fill: var(--ink-soft); font: 600 17px var(--f-ui);">looks bigger: lower l</text>
+      <text x="150" y="244" text-anchor="middle" style="fill: var(--ink-soft); font: 600 17px var(--f-ui);">looks bigger: lower <tspan style="font-family: KaTeX_Math; font-style: italic; font-weight: 400; font-size: 1.2em;">l</tspan></text>
     </g>
     <g transform="translate(330 0)">
       <line x1="265" y1="100" x2="265" y2="160" style="stroke: var(--gold); stroke-width: 6;"/>
@@ -518,7 +583,7 @@
       <line x1="25" y1="130" x2="265" y2="160" style="stroke: var(--ink); stroke-width: 2.5;"/>
       <circle cx="25" cy="130" r="6" style="fill: var(--ink);"/>
       <text x="150" y="25" text-anchor="middle" style="fill: var(--ink); font: 700 19px var(--f-ui);">flat, Ω₀ = 1</text>
-      <text x="150" y="244" text-anchor="middle" style="fill: var(--ink-soft); font: 600 17px var(--f-ui);">l ≈ 220</text>
+      <text x="150" y="244" text-anchor="middle" style="fill: var(--ink-soft); font: 600 17px var(--f-ui);"><tspan style="font-family: KaTeX_Math; font-style: italic; font-weight: 400; font-size: 1.2em;">l</tspan> ≈ 220</text>
       <text x="25" y="160" text-anchor="middle" style="fill: var(--ink); font: 600 16px var(--f-ui);">us</text>
       <text x="285" y="135" text-anchor="start" style="fill: var(--gold); font: 600 16px var(--f-ui);">ruler</text>
     </g>
@@ -531,7 +596,7 @@
       <line x1="265" y1="100" x2="265" y2="160" style="stroke: var(--gold); stroke-width: 6;"/>
       <circle cx="25" cy="130" r="6" style="fill: var(--ink);"/>
       <text x="150" y="25" text-anchor="middle" style="fill: var(--ink); font: 700 19px var(--f-ui);">open, Ω₀ &lt; 1</text>
-      <text x="150" y="244" text-anchor="middle" style="fill: var(--ink-soft); font: 600 17px var(--f-ui);">looks smaller: higher l</text>
+      <text x="150" y="244" text-anchor="middle" style="fill: var(--ink-soft); font: 600 17px var(--f-ui);">looks smaller: higher <tspan style="font-family: KaTeX_Math; font-style: italic; font-weight: 400; font-size: 1.2em;">l</tspan></text>
     </g>
   </svg>
   <ul>
@@ -574,7 +639,7 @@
       </ul>
     </div>
   </div>
-  <aside class="notes">After Ryden Fig. 8.7, computed here. The red band: the distance to last scattering Sκ(r) within 3% of the best fit, with Ωm,0 h² = 0.143 fixed (the heights of the peaks measure it, so H0 changes with Ωm,0). The width is illustrative, close to Planck alone.
+  <aside class="notes">After Ryden Fig. 8.7 (HT25), computed here and illustrative. The red ellipse: a 95% region from the distance to last scattering Sκ(r) (within ~1.5% of the best fit; Ωm,0 h² = 0.143 fixed by the heights of the peaks, so H0 changes with Ωm,0), plus a broad Gaussian in Ωm,0 (σ = 0.12) standing in for the rest of the spectrum, which closes the band. It stays above q0 = 0, as in Ryden.
     Each probe alone allows a long strip; they cross at one place. Adding the clusters and dynamics of Lecture 9 (Ωm,0 ≈ 0.3) gives the same point.</aside>
 </section>
 
