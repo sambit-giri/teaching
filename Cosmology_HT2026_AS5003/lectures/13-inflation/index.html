@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 13 · Inflation · Cosmology AS5003</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../../../assets/tokens.css">
+<link rel="stylesheet" href="../../../assets/slides.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/slides.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script type="module" src="widgets.js"></script>
+<style>
+  /* the flatness table */
+  #flatness table.flat { border-collapse: collapse; margin: 0.3em 0 0.5em; font-size: 0.95em; }
+  #flatness table.flat td { padding: 4px 18px 4px 0; border-bottom: 1px solid var(--edge); }
+  /* the force-unification diagram */
+  #gut svg text { font-family: var(--f-ui); }
+  /* the inflation timeline of the pairs question */
+  .epochs { display: grid; grid-template-columns: 1fr 1.3fr 1fr; margin: 0.5em 0 0.6em; font: 600 20px var(--f-ui); text-align: center; }
+  .epochs div { padding: 10px 6px; border: 2px solid var(--edge); }
+  .epochs div + div { border-left: none; }
+  .epochs .mid { background: color-mix(in srgb, var(--violet) 12%, transparent); color: var(--violet); }
+</style>
+</head>
+<body>
+<a class="deck-home" href="../../">&larr; AS5003</a>
+<div class="reveal"><div class="slides">
+<!-- One <section> per slide, in the order of HT25's Lecture13_251212 (Ryden ch. 10), with text from the
+     HT22 deck (Lecture13_22Dec09) and Ryden; the id is the slide's link (#/id).
+     Ryden's figures 10.3 and 10.4 are replaced by widgets (widgets.js); Fig. 10.2 by an SVG below.
+     Kept off the slides and notes (Problem set 6, question 2): the derivation of 1 − Ω(t) ∝ 1/(H² a²), how
+     |1 − Ω| evolves in the radiation, matter and inflation eras, and why accelerated expansion drives Ω to 1.
+     class="fragment"          appears on the next click, like a Keynote build
+     <section data-text-size="1.2">   fixes the text size of a slide (1 = 30px) instead of the automatic fit
+     $...$ and $$...$$          maths (LaTeX)
+     "Try it" slides: <div class="w-fig" data-widget="..."> is drawn by widgets.js from the inputs with data-k.
+     Edit and see the result:  ./build.sh --edit, then reload the page after saving. -->
+
+<section id="title" class="cover">
+  <p class="kicker">Stockholm University · Department of Astronomy</p>
+  <h1>AS5003 (Cosmology) HT26</h1>
+  <p class="sub">Lecture 13 (11 Dec 2026)</p>
+  <!-- every lecture: the timeline first, then one figure for the lecture's theme -->
+  <div class="cover-figs">
+    <figure>
+      <img src="../../figures/history-of-universe-timeline.jpg" alt="Timeline of the Universe from the Big Bang to today">
+      <p class="credit">Image credit: NASA</p>
+    </figure>
+    <figure>
+      <div class="w-fig" data-widget="history" data-n="65" data-w="520" data-h="395" style="align-self: start;"></div>
+      <p class="credit">The horizon during 65 e-foldings of inflation, and without inflation</p>
+    </figure>
+  </div>
+</section>
+
+<section id="admin">
+  <h2>Practical information</h2>
+  <ul>
+    <!-- TODO: Canvas link to Problem set 6 -->
+    <li><strong>Home assignment:</strong> <em>Problem set 6</em> is due <strong>Thursday 17 December, 10:00</strong>, in Canvas.</li>
+    <li><strong>Literature review:</strong> the written report is due <strong>Tuesday 15 December</strong>; the <a href="https://canvas.su.se/courses/12102/modules/items/210476" target="_blank">presentations</a> are on <strong style="white-space: nowrap;">Thursday 17</strong> and <strong style="white-space: nowrap;">Friday 18 December</strong> (see the link for your day).</li>
+    <li><strong>Today:</strong> the final lecture with new content. Next lecture: exercises, catch-up and a course summary.</li>
+  </ul>
+</section>
+
+<section id="recap" data-text-size="0.95">
+  <p class="kicker">From the <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/#/summary" target="_blank">previous lecture</a></p>
+  <h2>Recap: Big Bang nucleosynthesis</h2>
+  <ul>
+    <li>At $t \approx 1$ s the neutrons and protons freeze out; neutron decay and the <strong>deuterium bottleneck</strong> delay fusion until $t \approx 3$ min.</li>
+    <li>Then nearly all neutrons end up in $^4$He: a helium mass fraction $Y_p \approx 0.24$, with traces of D, $^3$He and <span style="white-space: nowrap;">$^7$Li</span>.</li>
+    <li>The abundances depend on the baryon-to-photon ratio $\eta$: from deuterium, $\eta \approx 6\times10^{-10}$, the same as from the CMB peaks.</li>
+    <li>Our knowledge of the hot early universe reaches back to $t \approx 1$ s. Today: earlier still.</li>
+  </ul>
+  <aside class="notes">Ryden ch. 9. Keep it short. The PS6 question on the maximum helium mass fraction is theirs to do: no formula for Y_max here.</aside>
+</section>
+
+<section id="plan">
+  <h2>Today: inflation</h2>
+  <ol>
+    <li>Three problems of the Hot Big Bang: <strong>flatness</strong>, <strong>horizon</strong>, <strong>monopoles</strong></li>
+    <li>The <strong>inflation</strong> solution: a short burst of exponential expansion</li>
+    <li>The physics of inflation: the <strong>inflaton</strong> field</li>
+    <li>Inflation and the <strong>fluctuations</strong> we see in the CMB</li>
+  </ol>
+</section>
+
+<!-- ============ The problems ============ -->
+
+<section id="problems">
+  <p class="kicker">Three problems</p>
+  <h2>The universe is a bit too simple</h2>
+  <p>The Hot Big Bang works back to $t \approx 1$ s. But it leaves three puzzles:</p>
+  <ul>
+    <li class="fragment"><strong>Flatness:</strong> the universe is nearly flat today, and was even flatter in the past.</li>
+    <li class="fragment"><strong>Horizon:</strong> the universe is nearly homogeneous and isotropic today, on scales that were never in causal contact, and was even more so in the past.</li>
+    <li class="fragment"><strong>Monopoles:</strong> the universe is apparently free of magnetic monopoles.</li>
+  </ul>
+  <p class="fragment callout inline">One idea solves all three: <strong>inflation</strong> (Alan Guth, 1981).</p>
+  <aside class="notes">Ryden ch. 10 introduction. The first two are the important ones; the monopole problem depends on Grand Unified Theories.</aside>
+</section>
+
+<section id="flatness" data-text-size="0.8">
+  <p class="kicker">Three problems</p>
+  <h2>The flatness problem</h2>
+  <p><a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/plane" target="_blank">The CMB and supernovae</a>, with other data:</p>
+  $$|1 - \Omega_0| \le 0.005$$
+  <p>No law of physics forbids $\Omega_0 = 10^{-6}$ or $10^{6}$. So why so close to 1?</p>
+  <div class="fragment">
+    <p>Back in time, in the Benchmark Model, $\Omega$ was even closer to 1:</p>
+    <table class="flat">
+      <tr><td>Radiation–matter equality</td><td>$a \approx 2.9\times10^{-4}$</td><td>$|1-\Omega| \le 2\times10^{-6}$</td></tr>
+      <tr><td>Nucleosynthesis</td><td>$t \approx 3$ min</td><td>$|1-\Omega| \le 7\times10^{-16}$</td></tr>
+      <tr><td>Planck time</td><td>$t \approx 5\times10^{-44}$ s</td><td>$|1-\Omega| \le 2\times10^{-62}$</td></tr>
+    </table>
+  </div>
+  <ul>
+    <li class="fragment">Like changing the mass of the Sun by a twentieth of an electron</li>
+    <li class="fragment">A part per million at nucleosynthesis instead: a Big Crunch or a Big Chill within a few decades. No galaxies, no cosmologists.</li>
+  </ul>
+  <p class="fragment aside">How $|1-\Omega|$ changes with time: <strong>Problem set 6</strong>.</p>
+  <aside class="notes">Ryden §10.1, eqs. 10.3 and 10.9–10.11. The constraint |1 − Ω0| ≤ 0.005 implies R0 ≥ 14 c/H0.
+    Problem set 6, question 2, asks them to derive the relation behind these numbers and to explain how flatness evolves: do not derive it here, and do not explain why the deviation grows. If asked: "that is the problem set".
+    The point of the slide: either an extremely fine-tuned start, or a physical mechanism that flattened the universe early on.</aside>
+</section>
+
+<section id="horizon" data-text-size="0.8">
+  <p class="kicker">Three problems</p>
+  <h2>The horizon problem</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>The <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/horizon" target="_blank">horizon at last scattering</a>, seen from here:
+          <ul class="sub"><li>$\htmlClass{c-gold}{\theta_\text{hor}} = \dfrac{d_\text{hor}(t_\text{ls})}{d_A} \approx \dfrac{0.251\ \text{Mpc}}{12.7\ \text{Mpc}} \approx 1.1^\circ$</li></ul></li>
+        <li class="fragment" data-fragment-index="1">Points further apart than $\htmlClass{c-gold}{1.1^\circ}$ had never been in causal contact
+          <ul class="sub"><li>The sky: about <strong>40 000</strong> such patches</li></ul></li>
+        <li class="fragment" data-fragment-index="2">Yet all have $T_0 = 2.7255$ K, to 1 part in $10^5$</li>
+      </ul>
+      <p class="fragment callout inline" data-fragment-index="3">How did they agree, with no time to exchange heat or signals?</p>
+    </div>
+    <figure style="margin: 0;">
+      <div class="w-fig" data-widget="patches" data-steps data-w="540" data-h="330"></div>
+      <p class="credit">A CMB-like patch of sky, 30° across (illustration, colours exaggerated)</p>
+    </figure>
+  </div>
+  <aside class="notes">Ryden §10.2, Eq. 10.13 (with dA = 12.8 Mpc; we used 12.7 Mpc in Lecture 11). Antipodal points on the last scattering surface are 1.96 dhor(t0) apart today: far outside each other's horizon.
+    Ryden's potluck analogy: invite 40 000 people, all bring potato salad: they must have been in contact ("Psst... let's all be at 2.7255 K. Pass it on.").
+    The circles appear on the first click: each is about one horizon across at last scattering.</aside>
+</section>
+
+<section id="gut" data-text-size="0.8">
+  <p class="kicker">Three problems</p>
+  <h2>Unifying the forces</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <ul>
+      <li><strong>Electroweak</strong> unification (Weinberg, Salam, Glashow): above $E_\text{ew} \sim 1$ TeV the electromagnetic and weak forces are one
+        <ul class="sub"><li>$T \sim 10^{16}$ K, $t \sim 10^{-12}$ s</li></ul></li>
+      <li class="fragment">A <strong>Grand Unified Theory</strong> (GUT): the strong and electroweak forces united above $E_\text{GUT} \sim 10^{12}$ TeV
+        <ul class="sub"><li>$T_\text{GUT} \sim 10^{28}$ K, $t_\text{GUT} \sim 10^{-36}$ s</li></ul></li>
+      <li class="fragment">With gravity: a "theory of everything" near the Planck energy, $\sim 10^{16}$ TeV, $t \sim 10^{-43}$ s</li>
+    </ul>
+    <svg viewBox="0 0 580 330" style="width: 580px; height: auto;" aria-label="Force unification: the electromagnetic and weak forces join at 1 TeV, the electroweak and strong forces at 10^12 TeV, and gravity perhaps at 10^16 TeV">
+      <g style="fill: none; stroke-width: 3.5;">
+        <path d="M 70 70 C 110 60, 140 40, 200 40 L 470 40" style="stroke: var(--ink);"/>
+        <path d="M 200 95 L 470 95" style="stroke: var(--hot);"/>
+        <path d="M 120 120 C 150 120, 170 98, 200 95" style="stroke: var(--hot);"/>
+        <path d="M 120 120 C 150 120, 170 140, 200 150 L 380 150 C 400 150, 410 140, 430 140 L 470 140" style="stroke: var(--violet);"/>
+        <path d="M 380 150 C 400 150, 410 165, 430 185 L 470 185" style="stroke: var(--accent);"/>
+        <path d="M 70 70 C 90 80, 100 120, 120 120" style="stroke: var(--ink-soft); stroke-dasharray: 5 5;"/>
+      </g>
+      <g style="font: 700 18px var(--f-ui);">
+        <text x="478" y="46" style="fill: var(--ink);">gravity</text>
+        <text x="478" y="101" style="fill: var(--hot);">strong</text>
+        <text x="478" y="146" style="fill: var(--violet);">weak</text>
+        <text x="478" y="191" style="fill: var(--accent);">electro-</text>
+        <text x="478" y="211" style="fill: var(--accent);">magnetic</text>
+      </g>
+      <g style="font: 600 18px var(--f-ui); fill: var(--ink-soft);">
+        <text x="62" y="56" text-anchor="middle">TOE ?</text>
+        <text x="112" y="146" text-anchor="middle">GUT</text>
+        <text x="370" y="176" text-anchor="end">electroweak</text>
+        <line x1="40" y1="236" x2="575" y2="236" style="stroke: var(--edge); stroke-width: 1.5;"/>
+        <text x="478" y="262">E (TeV)</text><text x="478" y="288">T (K)</text><text x="478" y="314">t (s)</text>
+        <text x="70" y="262" text-anchor="middle">10¹⁶</text><text x="70" y="288" text-anchor="middle">10³²</text><text x="70" y="314" text-anchor="middle">10⁻⁴³</text>
+        <text x="130" y="262" text-anchor="middle">10¹²</text><text x="130" y="288" text-anchor="middle">10²⁸</text><text x="130" y="314" text-anchor="middle">10⁻³⁶</text>
+        <text x="380" y="262" text-anchor="middle">1</text><text x="380" y="288" text-anchor="middle">10¹⁶</text><text x="380" y="314" text-anchor="middle">10⁻¹²</text>
+        <text x="250" y="288" text-anchor="middle" style="font-size: 15px;">time →</text>
+      </g>
+    </svg>
+  </div>
+  <aside class="notes">Ryden §10.3 and Fig. 10.2 (redrawn). The electroweak theory was confirmed experimentally (Nobel Prize 1979); a GUT is not yet established, and the TOE is a hope. The horizontal axis is not to scale.</aside>
+</section>
+
+<section id="monopoles" data-text-size="0.8">
+  <p class="kicker">Three problems</p>
+  <h2>The monopole problem</h2>
+  <ul>
+    <li>The GUT <strong>phase transition</strong> at $t_\text{GUT}$ breaks a symmetry, as water does when it freezes
+      <ul class="sub"><li>Ice crystals start in many places, with their axes misaligned: <strong>defects</strong> where they meet</li></ul></li>
+    <li class="fragment">GUTs predict point-like defects: <strong>magnetic monopoles</strong>, a lone north or south pole
+      <ul class="sub"><li>$m_M c^2 \sim 10^{12}$ TeV: a nanogram, like a bacterium</li>
+        <li>About one per horizon volume: $n_M \sim 1/(2ct_\text{GUT})^3 \sim 10^{82}$ m$^{-3}$</li></ul></li>
+    <li class="fragment">Massive, so $\varepsilon_M \propto a^{-3}$, while radiation falls as $a^{-4}$
+      <ul class="sub"><li>Monopoles would dominate the universe by $t \sim 10^{-16}$ s</li></ul></li>
+    <li class="fragment">Observed: none. $n_{M,0} &lt; 10^{-29}\,n_{\text{bary},0}$, so $\Omega_{M,0} &lt; 5\times10^{-16}$</li>
+  </ul>
+  <p class="fragment callout inline">Where have all the monopoles gone?</p>
+  <aside class="notes">Ryden §10.3, eqs. 10.14–10.16. Other phase transitions give domain walls (2D) or cosmic strings (1D). Some GUTs make no monopoles, so this problem is weaker than the other two; Guth introduced inflation to solve all three.</aside>
+</section>
+
+<!-- ============ The inflation solution ============ -->
+
+<section id="inflation" data-text-size="0.8">
+  <p class="kicker">The inflation solution</p>
+  <h2>Inflation: accelerated expansion, early on</h2>
+  <p><strong>Inflation:</strong> a period in the early universe when $\ddot a > 0$. The <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/04-friedmann/" target="_blank">acceleration equation</a>:</p>
+  $$\frac{\ddot a}{a} = -\frac{4\pi G}{3c^2}\,(\varepsilon + 3P) > 0 \quad\Longleftrightarrow\quad w &lt; -\tfrac{1}{3}$$
+  <ul>
+    <li class="fragment">Simplest: a temporary cosmological constant $\Lambda_i$, with a constant Hubble parameter
+      $$H_i = \left(\frac{\Lambda_i}{3}\right)^{1/2}, \qquad a(t) \propto e^{H_i t}$$</li>
+    <li class="fragment">One model: inflation starts near $t_i \approx t_\text{GUT} \approx 10^{-36}$ s, with $H_i \approx 1/t_i \approx 10^{36}$ s$^{-1}$
+      <ul class="sub"><li>$\varepsilon_{\Lambda_i} \sim 10^{105}$ TeV m$^{-3}$, today $\varepsilon_{\Lambda,0} \approx 0.0034$ TeV m$^{-3}$: 107 orders of magnitude more</li></ul></li>
+  </ul>
+  <aside class="notes">Ryden §10.4, eqs. 10.17–10.20 and 10.24. Same as today's dark energy in kind (w = −1), but vastly larger, and temporary.</aside>
+</section>
+
+<section id="scale-pairs" data-text-size="0.85">
+  <p class="kicker">Try in pairs</p>
+  <h2>The scale factor through inflation</h2>
+  <div class="epochs"><div>Radiation dominated</div><div class="mid">Cosmological constant, Hubble parameter $H_i$</div><div>Radiation dominated</div></div>
+  <p>Inflation starts at $t_i$, with $a(t_i) = a_i$, and ends at $t_f$, with $a(t_f) = a_f$.</p>
+  <p>Write $a(t)$ for $t &lt; t_i$, $t_i &lt; t &lt; t_f$ and $t &gt; t_f$, in terms of $t_i$, $t_f$, $a_i$ and $H_i$.</p>
+  <div class="fragment">
+    $$a(t) = \begin{cases} a_i\,(t/t_i)^{1/2} & t &lt; t_i \\ a_i\,e^{H_i(t - t_i)} & t_i &lt; t &lt; t_f \\ a_i\,e^{H_i(t_f - t_i)}\,(t/t_f)^{1/2} & t &gt; t_f \end{cases}$$
+  </div>
+  <p class="fragment">The number of <strong>e-foldings</strong>: $\;N \equiv H_i\,(t_f - t_i)$, $\;\dfrac{a_f}{a_i} = e^N$.</p>
+  <aside class="notes">Ryden eqs. 10.21–10.23. Pairs for about 5 minutes. Hint if stuck: match a(t) at ti and at tf, so that it is continuous.</aside>
+</section>
+
+<section id="scale" data-text-size="0.8">
+  <p class="kicker">Try it</p>
+  <h2>Counting e-foldings</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>Inflation from $t_i = 10^{-36}$ s with $H_i = 1/t_i$, then radiation again.</p>
+      <label class="olbers-label">$N$ = <span data-v="N"></span> e-foldings</label>
+      <input class="olbers-slider" data-k="N" type="range" min="0" max="70" step="1" value="65" aria-label="number of e-foldings">
+      <ul>
+        <li>It lasts only $t_f - t_i = N/H_i \approx 6.5\times10^{-35}$ s for $N = 65$</li>
+        <li>But $a$ grows by $e^{65} \approx 10^{28}$</li>
+      </ul>
+    </div>
+    <figure style="margin: 0;">
+      <div class="w-fig" data-widget="scale" data-w="560" data-h="380"></div>
+      <p class="credit">Dashed: no inflation. Shaded: inflation</p>
+    </figure>
+  </div>
+  <aside class="notes">The scale factor after inflation is fixed by today's universe (Ryden Eq. 10.30), so more e-foldings mean a smaller universe before inflation.</aside>
+</section>
+
+<section id="flat-solved" data-text-size="0.9">
+  <p class="kicker">The inflation solution</p>
+  <h2>Inflation solves the flatness problem</h2>
+  <ul>
+    <li>During exponential expansion, $|1 - \Omega|$ shrinks very fast: inflation drives $\Omega$ towards 1</li>
+    <li class="fragment">Even a strongly curved start, $|1 - \Omega(t_i)| \sim 1$, ends extremely flat</li>
+    <li class="fragment">To match $|1 - \Omega_0| \le 0.005$ today: at least $N \approx 60$ e-foldings
+      <ul class="sub"><li>The scale factor grows by at least $e^{60} \sim 10^{26}$</li></ul></li>
+    <li class="fragment">$N$ may well have been larger: then $\Omega_0$ is even closer to 1</li>
+  </ul>
+  <p class="fragment aside">Why exponential expansion flattens the universe: <strong>Problem set 6</strong>.</p>
+  <aside class="notes">Ryden §10.4, the result N ≈ 60 (from eqs. 10.29 and 10.31). Problem set 6, question 2, asks them to derive 1 − Ω ∝ 1/(H²a²) and explain this: no formula for |1 − Ω(t)| during inflation here.</aside>
+</section>
+
+<section id="horizon-pairs" data-text-size="0.9">
+  <p class="kicker">Try in pairs</p>
+  <h2>The horizon through inflation</h2>
+  <p>With the $a(t)$ of the three epochs, find the horizon distance before inflation (at $t_i$) and after it (at $t_f$):</p>
+  $$d_\text{hor}(t) = a(t)\,c\int_0^t \frac{dt'}{a(t')}$$
+  <div class="fragment">
+    $$d_\text{hor}(t_i) = 2ct_i, \qquad d_\text{hor}(t_f) = e^N c\,\left(2t_i + H_i^{-1}\right) \quad (N \gg 1)$$
+  </div>
+  <p class="fragment">The horizon grows <strong>exponentially</strong> during inflation, like $a$.</p>
+  <aside class="notes">Ryden eqs. 10.32–10.35. The integral during inflation: ∫ dt/[ai e^{Hi(t−ti)}] = (1 − e^{−N})/(ai Hi).</aside>
+</section>
+
+<section id="horizon-solved" data-text-size="0.8">
+  <p class="kicker">Try it</p>
+  <h2>Inflation solves the horizon problem</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 26px; align-items: center;">
+    <div>
+      <label class="olbers-label">$N$ = <span data-v="N"></span> e-foldings</label>
+      <input class="olbers-slider" data-k="N" type="range" min="0" max="70" step="1" value="40" aria-label="number of e-foldings" data-pdf="65">
+      <p class="w-out olbers-out">Before inflation, the region we see today was <span data-v="ratio"></span></p>
+      <ul>
+        <li class="fragment">$N = 65$: the horizon grows from $6\times10^{-28}$ m to about 15 m, "the size of a whale"</li>
+        <li class="fragment">At last scattering: $d_\text{hor} \sim 200$ Mpc instead of 0.25 Mpc</li>
+        <li class="fragment">The whole sky was in causal contact <strong>before</strong> inflation, then stretched apart</li>
+      </ul>
+    </div>
+    <figure style="margin: 0;">
+      <div class="w-fig" data-widget="history" data-w="540" data-h="400"></div>
+      <p class="credit">After Ryden Fig. 10.3, computed. Dashed: no inflation</p>
+    </figure>
+  </div>
+  <aside class="notes">Ryden eqs. 10.36–10.39. The slider starts at 40 (not enough); move it past about 63 (HT25: N > 63 makes the last scattering surface isotropic).
+    The red line: the part of the universe we see today (proper distance to last scattering, 14 000 Mpc today) at earlier times, a(t) × 14 000 Mpc: 0.9 m just after inflation, 4×10⁻²⁹ m before, inside the horizon 6×10⁻²⁸ m.
+    Ryden's footnote: the horizon distances of earlier chapters are really "since the end of inflation".</aside>
+</section>
+
+<section id="mono-solved" data-text-size="0.85">
+  <p class="kicker">The inflation solution</p>
+  <h2>Inflation solves the monopole problem</h2>
+  <ul>
+    <li>Monopoles made before or during inflation are diluted: $n_M \propto a^{-3} \propto e^{-3N}$</li>
+    <li class="fragment">After 65 e-foldings: from $10^{82}$ m$^{-3}$ to $e^{-195}\times10^{82} \approx 0.002$ m$^{-3}$
+      <ul class="sub"><li>Today: $\sim 5\times10^{-16}$ Mpc$^{-3}$, probably not one inside the last scattering surface</li></ul></li>
+    <li class="fragment">But inflation dilutes <strong>everything</strong>, photons too
+      <ul class="sub"><li>$T$ falls by $e^{-N}$: from $10^{28}$ K to about 0.6 K</li>
+        <li>So something must <strong>reheat</strong> the universe afterwards</li></ul></li>
+  </ul>
+  <aside class="notes">Ryden §10.4 (monopoles) and §10.5 (the temperature drop, before reheating).</aside>
+</section>
+
+<!-- ============ The physics of inflation ============ -->
+
+<section id="inflaton" data-text-size="0.85">
+  <p class="kicker">The physics of inflation</p>
+  <h2>The inflaton field</h2>
+  <p>A scalar field $\phi(\vec r, t)$ with a potential energy $V(\phi)$. Where it is homogeneous:</p>
+  $$\varepsilon_\phi = \frac{1}{2}\frac{1}{\hbar c^3}\,\dot\phi^2 + V(\phi), \qquad P_\phi = \frac{1}{2}\frac{1}{\hbar c^3}\,\dot\phi^2 - V(\phi)$$
+  <ul>
+    <li class="fragment">If $\phi$ changes slowly, $\dot\phi^2 \ll \hbar c^3 V$: then $\;\varepsilon_\phi \approx -P_\phi \approx V$
+      <ul class="sub"><li>Like a cosmological constant, $w \approx -1$: inflation, while $V$ dominates</li></ul></li>
+    <li class="fragment">The fluid equation gives its equation of motion:
+      $$\ddot\phi + 3H\dot\phi = -\hbar c^3\,\frac{dV}{d\phi}$$
+      <ul class="sub"><li>A ball rolling down the potential, slowed by "Hubble friction" $3H\dot\phi$</li></ul></li>
+  </ul>
+  <aside class="notes">Ryden §10.5, eqs. 10.40–10.45. Ryden's analogy for a scalar field: the height above sea level at each point on Earth, with V = gφ. The name: the inflaton drives inflation ("not a typo"). Like a skydiver at terminal velocity, the field can roll at φ̇ = −(ħc³/3H) dV/dφ (Eq. 10.47); the slow-roll condition then needs a shallow slope, (EP/V)(dV/dφ) ≪ 1 (Eq. 10.51).</aside>
+</section>
+
+<section id="roll" data-text-size="0.8">
+  <p class="kicker">The physics of inflation</p>
+  <h2>Slow roll and reheating</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <ul>
+      <li>Start near $\phi = 0$: the <strong>false vacuum</strong>, a broad, nearly flat plateau, $V \approx V_0$
+        <ul class="sub"><li>$\phi$ rolls slowly for many Hubble times: inflation</li>
+          <li>A broader, flatter plateau: more e-foldings</li></ul></li>
+      <li class="fragment">At $\phi_0$, the <strong>true vacuum</strong>: inflation ends
+        <ul class="sub"><li>$\phi$ oscillates about the minimum</li></ul></li>
+      <li class="fragment">The oscillations decay into photons and other particles: <strong>reheating</strong>
+        <ul class="sub"><li>The energy $V_0$ heats the universe back to $T_i$, like the latent heat of freezing water</li></ul></li>
+    </ul>
+    <div class="w-fig" data-widget="inflaton" data-w="560" data-h="340"></div>
+  </div>
+  <aside class="notes">Ryden §10.5, Fig. 10.4 (redrawn; the potential is V0(1 − (φ/φ0)⁴)², an illustration) and eqs. 10.52–10.58. Inflation starts when V0 dominates over radiation: Ti ≈ 2×10²⁸ K for V0 ~ 10¹⁰⁵ TeV m⁻³ (Eq. 10.53).
+    Ryden's footnote: orange growers spray their trees with water before a frost, for the latent heat.
+    The animation is scripted, not solved: the e-folding counter is only there to show that inflation happens on the plateau.</aside>
+</section>
+
+<section id="fluctuations" data-text-size="0.85">
+  <p class="kicker">The physics of inflation</p>
+  <h2>Inflation and the fluctuations</h2>
+  <ul>
+    <li>Too successful? Inflation smooths everything: $\delta\varepsilon/\bar\varepsilon \sim 1$ before becomes $\sim e^{-65} \sim 10^{-28}$
+      <ul class="sub"><li>Much smoother than the CMB, $\delta T/T \sim 10^{-5}$</li></ul></li>
+    <li class="fragment">But on submicroscopic scales, the inflaton has <strong>quantum fluctuations</strong>. Inflation stretches them to macroscopic sizes:
+      <ul class="sub"><li>Small variations in $N$ from place to place</li>
+        <li>Slightly different times of reheating</li>
+        <li>Small fluctuations in $\varepsilon$ after inflation</li></ul></li>
+    <li class="fragment">They come out with about the <strong>same size on all scales</strong>: the flat <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/sachs-wolfe" target="_blank">Sachs–Wolfe plateau</a> of Lecture 11</li>
+  </ul>
+  <p class="fragment callout inline">"Great superclusters from tiny quantum fluctuations grow." (Ryden)</p>
+  <aside class="notes">Ryden §10.5, Eq. 10.59 and the end of the chapter. HT25: inflation, by growing the horizon, prevents large fluctuations (δT/T ~ 1), and, by inflating quantum fluctuations, causes the small ones (δT/T ~ 10⁻⁵).
+    Beyond Ryden: nearly scale-invariant means a spectral index ns close to 1; Planck 2018 measures ns = 0.965 ± 0.004, slightly below 1, as most inflation models predict.</aside>
+</section>
+
+<section id="summary" data-text-size="0.95">
+  <h2>Summary: inflation</h2>
+  <ul>
+    <li class="fragment">The Hot Big Bang leaves three puzzles: the universe is too <strong>flat</strong>, too <strong>uniform</strong> across regions never in contact (patches $> 1.1^\circ$), and free of <strong>monopoles</strong>.</li>
+    <li class="fragment"><strong>Inflation:</strong> a short burst of exponential expansion, $a \propto e^{H_i t}$, near $t \sim 10^{-36}$ s, for $N \gtrsim 60$ e-foldings.</li>
+    <li class="fragment">It flattens the universe, makes the horizon grow exponentially (the visible universe was in contact before inflation), and dilutes the monopoles.</li>
+    <li class="fragment">Driven by an <strong>inflaton</strong> field rolling slowly down a potential; <strong>reheating</strong> refills the universe with particles.</li>
+    <li class="fragment">Its quantum fluctuations seed the CMB fluctuations and the galaxies.</li>
+  </ul>
+</section>
+
+<section id="course-done" data-text-size="0.8">
+  <h2>That's it for the content of the course!</h2>
+  <p class="aside">Learning objectives (from the course plan, <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/01-observables/#/learning-objectives" target="_blank">Lecture 1</a>)</p>
+  <div class="cols" style="grid-template-columns: 1fr 300px; gap: 32px; align-items: start;">
+    <ul style="margin-top: 0.4em;">
+      <li>Describe the theoretical background of modern cosmology, the main outlines of the history of the universe, and contemporary presentations of problems in cosmology</li>
+      <li>Describe and do calculations regarding the dynamics of the universe, the energy content in different components, the cosmic microwave background, nucleosynthesis and thermodynamics in the early universe, and the inflation model</li>
+      <li>Describe and do calculations regarding the observational methods that can be used to determine the properties of the Universe</li>
+      <li>Show in-depth knowledge of modern research results and methods within some area of cosmology, and express this knowledge in written and oral form</li>
+    </ul>
+    <div class="fig">
+      <img src="../../figures/history-of-universe-timeline.jpg" alt="Timeline of the Universe" style="width: 300px;">
+      <p class="credit">Image credit: NASA / WMAP</p>
+    </div>
+  </div>
+  <aside class="notes">The last objective is the literature project: reports on Tuesday, presentations on Thursday and Friday.</aside>
+</section>
+
+<section id="before-next-time" data-text-size="0.95">
+  <h2>Before next time</h2>
+  <ul>
+    <li>Next lecture: <strong>Tuesday 15 December</strong>: exercises, catch-up and a course summary</li>
+    <li>Read <strong>Ryden chapter 10</strong></li>
+    <li><em>Problem set 6</em> is due <strong>Thursday 17 December, 10:00</strong>, in Canvas</li>
+    <li>Literature review: the report is due <strong>Tuesday 15 December</strong>, the presentations are on Thursday 17 and Friday 18 December</li>
+  </ul>
+</section>
+
+</div></div>
+</body>
+</html>
