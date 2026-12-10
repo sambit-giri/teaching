@@ -9,7 +9,20 @@ renderMathInElement(document.querySelector(".reveal .slides"), {
     { left: "$", right: "$", display: false },
   ],
   throwOnError: false,
-  trust: (ctx) => ctx.command === "\\htmlClass",   // \htmlClass{c-hot}{...} colours with the theme
+  // \htmlClass{c-hot}{...} colours with the theme; \htmlData{fragment-index=1}{\htmlClass{fragment}{...}}
+  // reveals part of an equation on a click
+  trust: (ctx) => ctx.command === "\\htmlClass" || ctx.command === "\\htmlData",
+});
+// \htmlData puts the index on a wrapper span: hand it to the fragment inside. A fragment that is
+// the label of an \underbrace brings its brace in with it.
+document.querySelectorAll(".katex .fragment:not([data-fragment-index])").forEach((e) => {
+  const w = e.closest("[data-fragment-index]");
+  if (w) e.dataset.fragmentIndex = w.dataset.fragmentIndex;
+  const u = e.closest(".munder");
+  if (u) u.querySelectorAll(".stretchy").forEach((s) => {
+    s.classList.add("fragment");
+    if (w) s.dataset.fragmentIndex = w.dataset.fragmentIndex;
+  });
 });
 
 // Size a slide's text (titles keep their size) to the largest that fits: up to 1.5× on text-only

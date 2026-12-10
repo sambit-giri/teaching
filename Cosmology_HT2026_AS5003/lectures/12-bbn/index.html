@@ -22,6 +22,28 @@
   .reveal img.photo { display: block; margin: 0 auto; border-radius: 10px; }
   /* nuclear reactions in two columns */
   .reveal .reactions .katex-display { margin: 0.25em 0; }
+  /* four forces: one card per force */
+  .reveal .forces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 22px; position: relative; margin-top: 0.4em; }
+  .reveal .forces .card4 { grid-row: 1; padding: 10px 12px 12px; text-align: center; font-size: 0.82em; line-height: 1.35; }
+  .reveal .forces .card4 h3 { margin: 4px 0 6px; font-size: 1.3em; color: var(--fc); text-transform: none; }
+  .reveal .forces .card4 svg { width: 100%; height: 160px; }
+  .reveal .forces .card4 .row { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding: 3px 0; text-align: left; }
+  .reveal .forces .card4 .row span:first-child { color: var(--ink-soft); }
+  .reveal .forces .card4 .row span:last-child { text-align: right; }
+  .reveal .forces .card4:nth-child(1) { grid-column: 1; }
+  .reveal .forces .card4:nth-child(2) { grid-column: 2; }
+  .reveal .forces .card4:nth-child(3) { grid-column: 3; }
+  .reveal .forces .card4:nth-child(4) { grid-column: 4; }
+  .reveal .forces .strength { grid-column: 1 / 5; grid-row: 2; position: relative; text-align: center; font-size: 0.8em; color: var(--ink-soft); border-bottom: 3px solid var(--ink-soft); margin-right: 14px; padding-bottom: 2px; }
+  .reveal .forces .strength::after { content: ""; position: absolute; right: -16px; bottom: -10px; border: 8.5px solid transparent; border-left: 16px solid var(--ink-soft); border-right: 0; }
+  /* one faint colour per force: the cards on the forces slide and every reaction box after it */
+  .reveal .f-grav { --fc: var(--violet); }
+  .reveal .f-weak { --fc: var(--good); }
+  .reveal .f-em { --fc: var(--gold); }
+  .reveal .f-strong { --fc: var(--pink); }
+  .reveal .rbox { width: fit-content; margin: 0.3em auto; padding: 0.1em 1em; }
+  .reveal .ibox { padding: 0.05em 0.35em; border-width: 1.5px; border-radius: 8px; white-space: nowrap; }
+  .reveal .fbox { background: color-mix(in srgb, var(--fc) 12%, transparent); border: 2px solid color-mix(in srgb, var(--fc) 65%, transparent); border-radius: 12px; }
 </style>
 </head>
 <body>
@@ -32,7 +54,7 @@
      Ryden's figures are replaced by widgets (widgets.js): B/A from AME2020 values, n/p and nD/nn from
      Ryden's equations, a small n–p–D–4He network for the abundances against time, and fits to full BBN
      codes for the abundances against η.
-     Problem set 6 (due 17 December) asks for the maximum helium fraction from n/p and for a shorter
+     Problem set 6 (due 22 December) asks for the maximum helium fraction from n/p and for a shorter
      neutron lifetime: keep both off the slides and the notes.
      class="fragment"          appears on the next click, like a Keynote build
      <section data-text-size="1.2">   fixes the text size of a slide (1 = 30px) instead of the automatic fit
@@ -53,24 +75,28 @@
       <p class="credit">Image credit: NASA</p>
     </figure>
     <figure>
-      <div class="w-fig" data-widget="history" data-w="520" data-h="395" style="align-self: start;"></div>
-      <p class="credit">The first minutes: neutrons, protons, deuterium and helium (a simplified calculation)</p>
+      <div class="w-fig" data-widget="fusion" data-w="520" data-h="395" style="align-self: start;"></div>
+      <p class="credit">The first minutes: protons (blue) and neutrons (red) fuse into deuterium and helium</p>
     </figure>
   </div>
 </section>
 
-<section id="admin">
+<section id="admin" data-text-size="1.15">
   <h2>Practical information</h2>
   <ul>
     <li><strong>Home assignments:</strong>
       <ul class="sub">
         <li><a href="https://canvas.su.se/courses/12102/modules/items/204296" target="_blank"><em>Problem set 5</em></a> was due <strong>today</strong>, 10:00, in Canvas.</li>
-        <li><em>Problem set 6</em> (today and tomorrow's lectures) is due <strong>Thursday 17 December</strong>, 10:00, in Canvas.</li>
-        <!-- TODO: Canvas link to Problem set 6 -->
+        <li><a href="https://canvas.su.se/courses/12102/modules/items/204295" target="_blank"><em>Problem set 6</em></a> is due <strong>Tuesday 22 December</strong>, 10:00, in Canvas.</li>
       </ul>
     </li>
-    <li><strong>Literature review:</strong> the written report is due <strong>Tuesday 15 December</strong>; the <a href="https://canvas.su.se/courses/12102/modules/items/210476" target="_blank">presentations</a> are on <strong style="white-space: nowrap;">Thursday 17</strong> and <strong style="white-space: nowrap;">Friday 18 December</strong> (see the link for your day).</li>
-    <li><strong>Tomorrow:</strong> the final lecture with new content, on inflation.</li>
+    <li><strong>Literature review:</strong>
+      <ul class="sub">
+        <li>The <a href="https://canvas.su.se/courses/12102/modules/items/218964" target="_blank">written report</a> is due <strong>Tuesday 15 December</strong>.</li>
+        <li>The <a href="https://canvas.su.se/courses/12102/modules/items/210476" target="_blank">presentations</a> are on <strong style="white-space: nowrap;">Thursday 17</strong> and <strong style="white-space: nowrap;">Friday 18 December</strong> (see the link for your day).</li>
+      </ul>
+    </li>
+    <li><strong>Tomorrow:</strong> the final lecture with new content (inflation).</li>
   </ul>
 </section>
 
@@ -81,21 +107,33 @@
     <li>Fluctuations $\delta T/T \sim 10^{-5}$, described by the power spectrum $\Delta_T(l)$.</li>
     <li>Larger than the horizon at last scattering: the <strong>Sachs–Wolfe plateau</strong>.</li>
     <li>Smaller: <strong>acoustic peaks</strong>, sound waves in the photon-baryon fluid. The first peak is a standard ruler: the universe is <strong>flat</strong>.</li>
-    <li>The heights of the peaks measure the baryons: $\eta = 6.1\times10^{-10}$, one baryon for every 1.6 billion photons.</li>
+    <li>The heights of the peaks measure the baryons: $\eta = 6.1\times10^{-10}$ <span style="white-space: nowrap;">($\Omega_{\text{bary},0} = 0.048$)</span>, one baryon for every 1.6 billion photons.</li>
   </ul>
   <p class="fragment">Today: the same $\eta$, from a completely different measurement.</p>
 </section>
 
 <section id="plan">
   <h2>Today: Big Bang nucleosynthesis</h2>
-  <ol>
-    <li>Conditions in the very early universe</li>
-    <li>The neutron-to-proton ratio</li>
-    <li>Deuterium, then helium</li>
-    <li>Lithium (and the "lithium problem")</li>
-    <li>Matter and antimatter</li>
-  </ol>
-  <aside class="notes">Ryden chapter 9. Steven Weinberg's popular book "The First Three Minutes" (1977) tells this story.</aside>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 40px; align-items: center;">
+    <div>
+    <div style="margin: 0 0 0.6em; padding: 0.5em 0.8em; border-left: 4px solid var(--accent);">
+      <p style="margin: 0 0 0.3em;">Previous lectures on the CMB: <strong>atomic physics</strong>, ionising and recombining atoms, energies of a few eV.</p>
+      <p style="margin: 0;">Today we become <strong>nuclear physicists</strong>: energies of MeV.</p>
+    </div>
+    <ol class="fragment">
+      <li>Conditions in the very early universe</li>
+      <li>The neutron-to-proton ratio</li>
+      <li>Deuterium, and then helium formation</li>
+      <li>Lithium formation (and the "lithium problem")</li>
+      <li>Matter and antimatter</li>
+    </ol>
+    </div>
+    <figure style="margin: 0; text-align: center;">
+      <img class="shadow" src="../../figures/book-weinberg-the-first-three-minutes.jpg" alt="Cover of The First Three Minutes by Steven Weinberg" style="height: 400px;">
+      <p class="credit" style="margin-top: 10px;">Further reading: S. Weinberg,<br><em>The First Three Minutes</em> (1977)</p>
+    </figure>
+  </div>
+  <aside class="notes">Energy scales: hydrogen ionisation 13.6 eV (recombination happened at kT ≈ 0.3 eV); deuterium binding 2.22 MeV ≈ 1.6×10⁵ × 13.6 eV, helium-4 binding 28.3 MeV ≈ 2×10⁶ × 13.6 eV. Ryden chapter 9. Steven Weinberg's popular book "The First Three Minutes" (1977) tells this story.</aside>
 </section>
 
 <!-- ============ Before nucleosynthesis ============ -->
@@ -122,35 +160,83 @@
 <section id="radiation-era">
   <p class="kicker">The early universe</p>
   <h2>The radiation era</h2>
-  <p>For $t \ll 50\,000$ yr the universe is radiation-dominated:</p>
-  $$a(t) \propto t^{1/2}, \qquad T \propto \frac{1}{a}$$
+  <p>For $t \ll 50\,000$ yr the universe is radiation-dominated, with $a(t) \propto t^{1/2}$.</p>
   <div class="fragment">
-    <p>For the blackbody photons:</p>
+    <p>The photon temperature always falls as $T \propto 1/a$, so here $T \propto t^{-1/2}$:</p>
     $$T(t) \approx 10^{10}\ \text{K}\left(\frac{t}{1\ \text{s}}\right)^{-1/2} \qquad\text{or}\qquad kT(t) \approx 1\ \text{MeV}\left(\frac{t}{1\ \text{s}}\right)^{-1/2}$$
   </div>
   <ul>
     <li class="fragment">At $t \sim 1$ s the typical photon energy, about $3\,kT \approx 3$ MeV, is enough to <strong>break nuclei apart</strong>.</li>
-    <li class="fragment">"The poor man's particle accelerator": at $t \approx 2\times10^{-13}$ s, particle energies matched the Large Hadron Collider.</li>
+    <li class="fragment"><strong>The poor man's particle accelerator:</strong> at $t \approx 2\times10^{-13}$ s, particle energies matched the Large Hadron Collider (built with several billions of euros).</li>
   </ul>
   <aside class="notes">Ryden eqs. 9.1–9.3; matter–radiation equality at a_rm ≈ 2.9×10⁻⁴, t_rm ≈ 50 000 yr (Lecture 6). Mean photon energy E_mean ≈ 2.7 kT.
     Compare the scales: atomic physics ~10 eV (ionization), nuclear physics ~MeV (binding). So nuclei form at temperatures ~10⁵ times higher than recombination.</aside>
 </section>
 
-<section id="binding" data-text-size="0.85">
+<section id="forces" data-text-size="0.85">
+  <p class="kicker">The early universe</p>
+  <h2>The four forces of nature</h2>
+  <div class="forces">
+    <div class="card4 fbox f-grav">
+      <svg viewBox="5 25 190 80"><ellipse cx="100" cy="65" rx="85" ry="30" style="fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 4 4;"/><circle cx="100" cy="65" r="30" style="fill: var(--violet);"/><circle cx="178" cy="77" r="9" style="fill: var(--ink-soft);"/></svg>
+      <h3>Gravity</h3>
+      <div class="row"><span>carrier</span><span>graviton?</span></div>
+      <div class="row"><span>range</span><span>infinite</span></div>
+      <div class="row"><span>strength</span><span>$10^{-38}$</span></div>
+      <div class="row"><span>example</span><span>orbits, galaxies</span></div>
+    </div>
+    <div class="card4 fbox f-weak">
+      <svg viewBox="8 5 186 125"><circle cx="32" cy="65" r="17" style="fill: var(--hot);"/><text x="32" y="70" text-anchor="middle" style="fill: var(--bg); font: 700 15px var(--f-ui);">n</text><path d="M56 65 H96" style="stroke: var(--ink); stroke-width: 2.5;"/><path d="M96 65 l-9 -6 v12 z" style="fill: var(--ink);"/><circle cx="124" cy="65" r="17" style="fill: var(--cool);"/><text x="124" y="70" text-anchor="middle" style="fill: var(--bg); font: 700 15px var(--f-ui);">p</text><circle cx="172" cy="34" r="7" style="fill: var(--gold);"/><text x="172" y="20" text-anchor="middle" style="fill: var(--gold); font: 600 14px var(--f-ui);">e⁻</text><circle cx="172" cy="98" r="5" style="fill: none; stroke: var(--ink-soft); stroke-width: 2;"/><text x="172" y="124" text-anchor="middle" style="fill: var(--ink-soft); font: 600 14px var(--f-ui);">ν̄</text></svg>
+      <h3>Weak</h3>
+      <div class="row"><span>carrier</span><span>W and Z bosons</span></div>
+      <div class="row"><span>range</span><span>$10^{-18}$ m</span></div>
+      <div class="row"><span>strength</span><span>$10^{-6}$</span></div>
+      <div class="row"><span>example</span><span>neutron decay</span></div>
+    </div>
+    <div class="card4 fbox f-em">
+      <svg viewBox="10 0 180 130"><ellipse cx="80" cy="65" rx="62" ry="24" style="fill: none; stroke: var(--ink-soft); stroke-width: 1.5;"/><ellipse cx="80" cy="65" rx="62" ry="24" transform="rotate(60 80 65)" style="fill: none; stroke: var(--ink-soft); stroke-width: 1.5;"/><circle cx="80" cy="65" r="13" style="fill: var(--cool);"/><text x="80" y="70" text-anchor="middle" style="fill: var(--bg); font: 700 15px var(--f-ui);">p</text><circle cx="142" cy="65" r="6" style="fill: var(--gold);"/><path d="M150 40 q6 -8 12 0 t12 0 t12 0" style="fill: none; stroke: var(--gold); stroke-width: 2.5;"/><text x="172" y="28" text-anchor="middle" style="fill: var(--gold); font: 600 14px var(--f-ui);">γ</text></svg>
+      <h3>Electromagnetic</h3>
+      <div class="row"><span>carrier</span><span>photon</span></div>
+      <div class="row"><span>range</span><span>infinite</span></div>
+      <div class="row"><span>strength</span><span>$10^{-2}$</span></div>
+      <div class="row"><span>example</span><span>atoms, light</span></div>
+    </div>
+    <div class="card4 fbox f-strong">
+      <svg viewBox="30 10 140 110"><path d="M84 52 L116 80 M116 52 L84 80" style="stroke: var(--pink); stroke-width: 3; stroke-dasharray: 3 3;"/><circle cx="84" cy="52" r="17" style="fill: var(--cool);"/><text x="84" y="57" text-anchor="middle" style="fill: var(--bg); font: 700 15px var(--f-ui);">p</text><circle cx="116" cy="52" r="17" style="fill: var(--hot);"/><text x="116" y="57" text-anchor="middle" style="fill: var(--bg); font: 700 15px var(--f-ui);">n</text><circle cx="84" cy="80" r="17" style="fill: var(--hot);"/><text x="84" y="85" text-anchor="middle" style="fill: var(--bg); font: 700 15px var(--f-ui);">n</text><circle cx="116" cy="80" r="17" style="fill: var(--cool);"/><text x="116" y="85" text-anchor="middle" style="fill: var(--bg); font: 700 15px var(--f-ui);">p</text></svg>
+      <h3>Strong</h3>
+      <div class="row"><span>carrier</span><span>gluons</span></div>
+      <div class="row"><span>range</span><span>$10^{-15}$ m</span></div>
+      <div class="row"><span>strength</span><span>$1$</span></div>
+      <div class="row"><span>example</span><span>nuclei</span></div>
+    </div>
+    <div class="strength">increasing strength</div>
+  </div>
+  <aside class="notes">Four known forces of interaction in nature. Until now gravity ran the show (expansion, Friedmann equation); the CMB lectures added electromagnetism (recombination, Thomson scattering). Today the weak force (neutron decay, n ↔ p through neutrinos: slow, freezes out) and the strong force (binds nuclei: fast). Strengths are the usual rough values relative to the strong force at about 1 fm (e.g. HyperPhysics): strong 1, EM 1/137, weak ~10⁻⁶, gravity ~6×10⁻³⁹. The graviton is hypothetical. The weak force has a tiny range because W and Z are heavy (~80–90 GeV).</aside>
+</section>
+
+<section id="binding" data-text-size="0.78">
   <p class="kicker">The early universe</p>
   <h2>How tightly are nuclei bound?</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
-      <p>The <strong>binding energy</strong> $B$: the energy needed to pull a nucleus apart into its protons and neutrons.</p>
+      <p>At $t \sim 1$ s a typical photon carries about <strong>3 MeV</strong>. 
+        <!-- <br>Is that enough to break a nucleus? -->
+      </p>
+      <p>The <strong>binding energy</strong> $B$: the energy needed to pull a nucleus apart into its protons and neutrons. 
+        <br> Binding energy per nucleon: $B/A$.
+      </p>
       <ul>
-        <li class="fragment">Deuterium (D, one proton and one neutron): only $B_D = 2.22$ MeV, the weakest link.</li>
-        <li class="fragment">$^4$He: $B/A = 7.07$ MeV per nucleon, tightly bound for a light nucleus.</li>
-        <li class="fragment">The most tightly bound: iron and nickel, $B/A \approx 8.8$ MeV.</li>
+        <li class="fragment">Hydrogen ($^1$H): a single proton (nothing to break apart).</li>
+        <li class="fragment">Deuterium (D or $^2$H = one proton and one neutron): only $B/A = 1.11$ MeV ($B_D = 2.22$ MeV in total), the weakest link.</li>
+        <li class="fragment">$^4$He: $B/A = 7.07$ MeV, tightly bound for a light nucleus.</li>
+        <li class="fragment">The most tightly bound: iron and nickel have <span style="white-space: nowrap;">$B/A \approx 8.8$ MeV</span>.</li>
       </ul>
     </div>
     <div class="w-fig" data-widget="binding" data-w="520" data-h="400"></div>
   </div>
-  <aside class="notes">After Ryden Fig. 9.1, own plot with AME2020 values. A = Z + N, the mass number. Filled dots: stable nuclei; open dots: ³H and ⁷Be (unstable, but long-lived compared to BBN).
+  <aside class="notes">After Ryden Fig. 9.1, own plot with AME2020 values: for each mass number A = Z + N up to 209, the stable nucleus (the lowest-mass isobar; there is none at A = 5 and 8). Filled dots: stable nuclei, plus ²³⁸U (unstable, half-life 4.5 Gyr; B/A = 7.57 MeV); open dots: ³H and ⁷Be (unstable, but long-lived compared to BBN). The peak is at ⁶²Ni (8.79 MeV), just above ⁵⁶Fe (8.79 MeV); heavy nuclei such as uranium release energy by fission into more stable, medium-mass nuclei.
+    B/A against 3 MeV is a rough guide: what a photon must supply is the energy to knock out one nucleon, which is of order B/A (2.22 MeV for D, about 20 MeV for ⁴He). Photons in the high-energy tail of the blackbody matter too (next part, the deuterium bottleneck).
+    Hydrogen: the nucleus is one proton (B = 0, not on the plot). The hydrogen atom, a proton and an electron bound by 13.6 eV, forms only much later, at recombination (Lecture 10).
     Nuclear energy scale ~8 MeV per nucleon versus ~10 eV in atomic physics. Lighter than iron: fusion releases energy; heavier: fission. The energetically preferred universe would be made of iron: BBN is very incomplete.</aside>
 </section>
 
@@ -160,87 +246,110 @@
   <p class="kicker">Neutrons and protons</p>
   <h2>The building blocks</h2>
   <ul>
-    <li>A neutron is heavier than a proton: $Q_n = (m_n - m_p)c^2 = 1.29$ MeV.</li>
-    <li class="fragment">A free neutron is unstable, with a decay time $\tau_n = 880$ s (about 15 minutes):
-      $$n \rightarrow p + e^- + \bar\nu_e$$</li>
-    <li class="fragment">At $t < 1$ s, electrons and positrons are made by pair production: $\gamma + \gamma \rightleftharpoons e^- + e^+$.</li>
-    <li class="fragment">At $t < 1$ s, neutrinos still interact with the baryons, so neutrons and protons turn into each other:
-      $$n + \nu_e \rightleftharpoons p + e^-, \qquad n + e^+ \rightleftharpoons p + \bar\nu_e$$</li>
+    <li>Free neutrons are unstable, with a decay time $\tau_n = 880$ s (about 15 minutes):
+      <div class="reactions rbox fbox f-weak">$$n \rightarrow p + e^- + \bar\nu_e$$</div></li>
+    <li class="fragment">At $t < 1$ s:
+      <ul class="sub">
+        <li>Free neutrons have not yet decayed ($t \ll \tau_n$).</li>
+        <li class="fragment">Electrons and positrons are made by pair production: <span class="ibox fbox f-em">$\gamma + \gamma \rightleftharpoons e^- + e^+$</span>.</li>
+        <li class="fragment">Neutrinos still interact with the baryons, so neutrons and protons turn into each other:
+          <div class="reactions rbox fbox f-weak">$$n + \nu_e \rightleftharpoons p + e^-, \qquad n + e^+ \rightleftharpoons p + \bar\nu_e$$</div></li>
+      </ul>
+    </li>
   </ul>
-  <aside class="notes">Ryden §9.2, eqs. 9.6–9.10. Half-life τn ln 2 = 610 s. A neutron bound in a stable nucleus does not decay: that is why neutrons are still around today.</aside>
+  <aside class="notes">Ryden §9.2, eqs. 9.6–9.10. Half-life τn ln 2 = 610 s. The decay clock matters later: the neutrons keep decaying until they are locked into deuterium at t ≈ 200 s. A neutron bound in a stable nucleus does not decay: that is why neutrons are still around today.</aside>
 </section>
 
-<section id="np-equilibrium" data-text-size="0.8">
+<section id="np-equilibrium" data-text-size="0.7">
   <p class="kicker">Neutrons and protons</p>
   <h2>The neutron-to-proton ratio</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
-      <p>In kinetic equilibrium, both follow the Maxwell–Boltzmann distribution (Lecture 10):</p>
-      $$n_n = g_n\left(\frac{m_nkT}{2\pi\hbar^2}\right)^{3/2}\exp\left(-\frac{m_nc^2}{kT}\right)$$
-      <p>and the same for protons. With $g_n = g_p$ and $m_n/m_p \approx 1$:</p>
-      $$\frac{n_n}{n_p} = \exp\left(-\frac{Q_n}{kT}\right)$$
+      <p>In kinetic equilibrium, both neutrons and protons follow the Maxwell–Boltzmann distribution:</p>
+      $$n_i = g_i\left(\frac{m_ikT}{2\pi\hbar^2}\right)^{3/2}\exp\left(-\frac{m_ic^2}{kT}\right)$$
+      <p>where $i$ stands for either neutrons ($n$) or protons ($p$). 
+      </br> With statistical weight $g_n = g_p$:</p>
+      $$\frac{n_n}{n_p} = \underbrace{\left(\frac{m_n}{m_p}\right)^{3/2}}_{\htmlData{fragment-index=1}{\htmlClass{fragment}{\approx\,1}}}\exp\left(-\frac{(m_n - m_p)\,c^2}{kT}\right) \htmlData{fragment-index=1}{\htmlClass{fragment}{= \exp\left(-\frac{Q_n}{kT}\right)}}$$
+      <p class="fragment" data-fragment-index="1">The neutron is slightly heavier: <span style="white-space: nowrap;">$Q_n = (m_n - m_p)c^2 = 1.29$ MeV</span>.</p>
       <ul>
-        <li class="fragment" data-fragment-index="1">$kT \gg 1.29$ MeV: as many neutrons as protons.</li>
-        <li class="fragment" data-fragment-index="1">Cooler: protons win, and the neutrons die out exponentially...</li>
+        <li class="fragment" data-fragment-index="2">Very early ($t \ll 1$ s, so $kT \gg Q_n$): as many neutrons as protons.</li>
+        <li class="fragment" data-fragment-index="2">Later ($t \gtrsim 1$ s, $kT \lesssim Q_n$): protons win, and the neutrons die out exponentially...</li>
       </ul>
     </div>
-    <div class="w-fig" data-widget="np" data-eq data-w="520" data-h="400"></div>
+    <div>
+      <p class="fragment" data-fragment-index="1" style="margin: 0 0 0.2em; text-align: center;">Temperature falls with time:<br>$kT(t) \approx 1\ \text{MeV}\left(\dfrac{t}{1\ \text{s}}\right)^{-1/2}$</p>
+      <div class="w-fig" data-widget="np" data-eq data-steps data-w="520" data-h="350"></div>
+    </div>
   </div>
   <aside class="notes">Ryden eqs. 9.11–9.14 (Fig. 9.2, here against time with kT = 1 MeV (t/1 s)^−1/2). (mn/mp)^3/2 = 1.002. If equilibrium lasted, at six minutes there would be one neutron per million protons. It does not last: next slide.</aside>
 </section>
 
-<section id="freeze-out" data-text-size="0.8">
+<section id="freeze-out" data-text-size="0.72">
   <p class="kicker">Neutrons and protons</p>
   <h2>Neutrino decoupling: the ratio freezes</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
-      <p>Neutrinos feel only the <strong>weak force</strong>, with cross-section $\sigma_w \sim 10^{-47}\ \text{m}^2\,(kT/1\ \text{MeV})^2$.</p>
+      <p>Neutrinos feel only the <strong>weak force</strong>, with cross-section 
+        <br>$\sigma_w \sim 10^{-47}\ \text{m}^2\,(kT/1\ \text{MeV})^2$.</p>
       <ul>
-        <li class="fragment" data-fragment-index="1">With $n_\nu \propto a^{-3}$ and $T \propto a^{-1}$: $\Gamma = n_\nu c\,\sigma_w \propto t^{-5/2}$, but $H \propto t^{-1}$.</li>
-        <li class="fragment" data-fragment-index="1">$\Gamma = H$ at $kT_\text{freeze} \approx 0.8$ MeV ($t \approx 1$ s): the neutrinos <strong>decouple</strong> (like the photons at last scattering).</li>
-        <li class="fragment" data-fragment-index="2">The neutron-to-proton ratio is <strong>frozen</strong>:
-          $$\frac{n_n}{n_p} = \exp\left(-\frac{1.29}{0.8}\right) \approx 0.2$$</li>
-        <li class="fragment" data-fragment-index="3">The decoupled neutrinos are still around: the <strong>cosmic neutrino background</strong>.</li>
+        <li class="fragment" data-fragment-index="1">With $n_\nu \propto a^{-3}$, $T \propto a^{-1}$ and $a \propto t^{1/2}$ (radiation era): <br>scattering rate $\Gamma = n_\nu c\,\sigma_w \propto t^{-5/2}$<span class="fragment" data-fragment-index="2">, whereas <span style="white-space: nowrap;">expansion rate $H \propto t^{-1}$.</span></span></li>
+        <li class="fragment" data-fragment-index="3">$\Gamma = H$ at $kT_\text{freeze} \approx 0.8$ MeV ($t \approx 1$ s): the neutrinos <strong>decouple</strong> (like the photons at last scattering).</li>
+        <li class="fragment" data-fragment-index="4">After that, a nucleon waits longer than the age of the universe for its next $n \rightleftharpoons p$ reaction. The neutron-to-proton ratio is <strong>frozen</strong>:
+          $$\frac{n_n}{n_p} = \exp\left(-\frac{Q_n}{kT_\text{freeze}}\right) = \exp\left(-\frac{1.29}{0.8}\right) \approx 0.2$$</li>
+        <li class="fragment" data-fragment-index="5">The decoupled neutrinos are still around: the <strong>cosmic neutrino background</strong>.</li>
       </ul>
     </div>
-    <div class="w-fig" data-widget="rates" data-steps data-w="480" data-h="380"></div>
-  </div>
-  <aside class="notes">Ryden eqs. 9.15–9.17. Compare the Thomson cross-section σe = 6.65×10⁻²⁹ m²: the weak cross-section is ~10¹⁸ times smaller. The exact kT_freeze needs the measured weak cross-sections. Figure: Γ normalized so that Γ = H at 0.8 MeV (t ≈ 1.6 s with Ryden's clock).
-    The cosmic neutrino background: Tν = 1.95 K today (Lecture 5), never detected directly.</aside>
-</section>
-
-<section id="np-history" data-text-size="0.8">
-  <p class="kicker">Neutrons and protons</p>
-  <h2>Frozen, then decaying</h2>
-  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
-      <ul>
-        <li class="fragment" data-fragment-index="1">After $t \approx 1$ s: one neutron for every five protons.</li>
-        <li class="fragment" data-fragment-index="2">The free neutrons then <strong>decay</strong>, with $\tau_n = 880$ s. By $t \approx 200$ s (next slides):
-          $$\frac{n_n}{n_p} \approx \frac{\exp(-200/880)}{5 + [1 - \exp(-200/880)]} \approx 0.15$$
-          about one neutron for every seven protons.</li>
-        <li class="fragment" data-fragment-index="3">What survives is the neutrons that get locked into nuclei.</li>
-      </ul>
+      <div class="reactions fbox f-weak" style="width: fit-content; margin: 0 auto 0.4em; padding: 0.1em 1em;">
+        $$\begin{aligned} n + \nu_e &\rightleftharpoons p + e^- \\ n + e^+ &\rightleftharpoons p + \bar\nu_e \end{aligned}$$
+      </div>
+      <div class="w-fig" data-widget="rates" data-steps data-w="480" data-h="340"></div>
     </div>
-    <div class="w-fig" data-widget="np" data-steps data-w="520" data-h="400"></div>
   </div>
-  <aside class="notes">Ryden eq. 9.32: each decay turns a neutron into a proton, so the numerator falls as exp(−t/τn) and the denominator gains the same amount. Ryden's Fig. 9.2 shows the freeze-out (dotted) against temperature; here against time, with the decay added.</aside>
+  <aside class="notes">Ryden eqs. 9.15–9.17. Compare the Thomson cross-section σe = 6.65×10⁻²⁹ m²: the weak cross-section is ~10¹⁸ times smaller. The exact kT_freeze needs the measured weak cross-sections.
+    What freezes: the n ⇌ p conversions (n + ν ⇌ p + e⁻, n + e⁺ ⇌ p + ν̄) use the same weak interaction, so they become rarer than one per Hubble time (1/H, the age of the universe). They do not stop at once, but they can no longer keep n/p at exp(−Q_n/kT) as T falls: the chemical equilibrium between n and p is lost. Kinetic equilibrium is not lost: n and p still scatter off electrons, positrons and photons (electromagnetic force), so their velocities stay thermal. After freeze-out only free neutron decay changes n/p (the neutron clock, after the deuterium slides). Figure: Γ normalized so that Γ = H at 0.8 MeV (t ≈ 1.6 s with Ryden's clock).
+    The cosmic neutrino background: Tν = 1.95 K today (Lecture 5), never detected directly.</aside>
 </section>
 
 <section id="helium-fraction" data-text-size="0.9">
   <p class="kicker">Neutrons and protons</p>
   <h2>Why the neutrons matter</h2>
   <ul>
-    <li>A proton and a neutron fuse easily (strong force, no electric repulsion): $p + n \rightarrow D + \gamma$.</li>
-    <li class="fragment">Two protons hardly fuse: the diproton almost always falls apart again. In the Sun this takes billions of years; BBN is over in less than an hour.</li>
-    <li class="fragment">So BBN runs until the <strong>neutrons</strong> are used up, and most end up in $^4$He. The leftover protons stay alone.</li>
-    <li class="fragment">Helium is measured as the primordial mass fraction
-      $$Y_p \equiv \frac{\rho(^4\text{He})}{\rho_\text{bary}}$$
-      Stars and gas clouds everywhere have <strong>at least 24%</strong> helium by mass: $Y_p \approx 0.24$.</li>
+    <li>A proton and a neutron form a <strong>stable</strong> nucleus, deuterium (strong force, no electric repulsion to overcome): <span class="ibox fbox f-strong">$p + n \rightarrow D + \gamma$</span>.</li>
+    <li class="fragment"><strong>Two protons hardly fuse</strong>: the diproton almost always falls apart again. 
+    <br>In the Sun this takes billions of years; BBN is over in less than an hour.</li>
+    <li class="fragment"><strong>BBN runs until the neutrons are used up</strong>, and most end up in $^4$He. 
+    <br>The leftover protons stay alone, as hydrogen nuclei ($^1$H).</li>
+    <li class="fragment">How much helium: the <strong>primordial helium fraction</strong> (by mass)
+      $$Y_p \equiv \frac{\rho_\text{He}}{\rho_\text{bary}} \approx \frac{\rho_\text{He}}{\rho_\text{H} + \rho_\text{He}} \approx \frac{4\,n_\text{He}}{n_\text{H} + 4\,n_\text{He}}$$
+      <span class="aside">(H: free protons; $m_\text{He} \approx 4\,m_p$; the trace of other nuclei is ignored)</span></li>
   </ul>
-  <p class="fragment aside">Problem set 6: how much helium can one neutron per five (or seven) protons make?</p>
-  <aside class="notes">Ryden §9.2, eqs. 9.18–9.20 and 9.5. The diproton ²He splits in ~10⁻²³ s; decaying to D through the weak force takes > 10⁻² s, so the chance is < 10⁻²¹. The Sun's outer layers have Y = 0.27, but they contain helium made in earlier stars; the minimum, Y = 0.24, is taken as primordial.
-    Do not work out the maximum helium fraction here: it is Problem set 6, question 1.</aside>
+  <aside class="notes">Ryden §9.2, eqs. 9.18–9.20 and 9.5. The diproton ²He splits in ~10⁻²³ s; decaying to D through the weak force takes > 10⁻² s, so the chance is < 10⁻²¹.
+    The next slide counts the maximum helium for one neutron per five protons (as HT25). Do not derive the general formula Y_max = 2f/(1+f): it is Problem set 6, question 1a.</aside>
+</section>
+
+<section id="ymax" data-text-size="0.95">
+  <p class="kicker">Think</p>
+  <h2>How much helium?</h2>
+  <p>Freeze-out leaves <strong>one neutron for every five protons</strong> ($n_n/n_p\approx 0.2$).<br>Suppose every neutron ends up in <span style="white-space: nowrap;">$^4$He</span>.</p>
+  <p><strong>What is the largest helium mass fraction $Y$ the universe can have?</strong></p>
+  <div class="fragment">
+    <svg viewBox="0 0 820 130" style="width: 760px; height: auto; display: block; margin: 6px auto 18px;" aria-label="Ten protons and two neutrons become one helium-4 nucleus (two protons, two neutrons) and eight free protons">
+        <circle cx="30" cy="45" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="70" cy="45" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="110" cy="45" r="15" style="fill: var(--hot); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="150" cy="45" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="190" cy="45" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="230" cy="45" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="30" cy="85" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="70" cy="85" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="110" cy="85" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="150" cy="85" r="15" style="fill: var(--hot); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="190" cy="85" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="230" cy="85" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/>
+        <text x="130" y="122" text-anchor="middle" style="fill: var(--ink); font: 600 17px var(--f-ui);">10 p + 2 n</text>
+        <line x1="270" y1="65" x2="440" y2="65" style="stroke: var(--ink); stroke-width: 4; marker-end: url(#ym-arrow);"/>
+        <defs><marker id="ym-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" style="fill: var(--ink);"/></marker></defs>
+        <circle cx="520" cy="52" r="15" style="fill: var(--hot); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="546" cy="52" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="520" cy="78" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="546" cy="78" r="15" style="fill: var(--hot); stroke: var(--ink); stroke-opacity: 0.35;"/>
+        <text x="533" y="122" text-anchor="middle" style="fill: var(--good); font: 700 17px var(--f-ui);">one ⁴He</text>
+        <circle cx="640" cy="45" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="680" cy="45" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="720" cy="45" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="760" cy="45" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="640" cy="85" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="680" cy="85" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="720" cy="85" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/><circle cx="760" cy="85" r="15" style="fill: var(--cool); stroke: var(--ink); stroke-opacity: 0.35;"/>
+        <text x="700" y="122" text-anchor="middle" style="fill: var(--ink); font: 600 17px var(--f-ui);">+ 8 free p</text>
+      </svg>
+  </div>
+  <p class="fragment">$n_\text{He} = 1$, $n_\text{H} = 8$: $\;Y_\text{max} = \dfrac{4 \times 1}{8 + 4 \times 1} = \dfrac{4}{12} \approx 0.33$</p>
+  <p class="fragment">Measured: stars and gas clouds everywhere have <strong>at least 24%</strong> helium by mass, $Y_p \approx 0.24$. Less than the maximum: where did the missing neutrons go?</p>
+  <aside class="notes">As HT25 (and Ryden §9.2, eq. 9.21 with f = 1/5): count, do not derive the general formula, which is Problem set 6, question 1a. Use as a quick think (30 s) or rhetorically.
+    Mass fraction: m_n ≈ m_p, so mass is counted in nucleons.
+    The measurement: the Sun's outer layers have Y = 0.27, but they contain helium made in earlier stars; the minimum, Y = 0.24, is taken as primordial. Next: deuterium, and the neutron clock.</aside>
 </section>
 
 <!-- ============ Deuterium ============ -->
@@ -248,27 +357,31 @@
 <section id="deuterium" data-text-size="0.95">
   <p class="kicker">Deuterium</p>
   <h2>The first step: deuterium</h2>
-  <p>When nucleosynthesis starts, there is about one neutron for every five to seven protons. The first step:</p>
-  $$p + n \rightleftharpoons D + \gamma, \qquad B_D = (m_p + m_n - m_D)c^2 = 2.22\ \text{MeV}$$
+  <p>The first step towards helium (with one neutron for every five protons):</p>
+  <div class="reactions rbox fbox f-strong">$$p + n \rightleftharpoons D + \gamma, \qquad B_D = (m_p + m_n - m_D)c^2 = 2.22\ \text{MeV}$$</div>
   <ul>
     <li class="fragment">A photon with energy above $B_D$ breaks the deuteron apart again.</li>
-    <li class="fragment">The same form as recombination (Lecture 10): $p + e^- \rightleftharpoons \text{H} + \gamma$, with 13.6 eV. Only the energy scale differs.</li>
-    <li class="fragment">So the same tool works: the <strong>Saha equation</strong>.</li>
+    <li class="fragment">The same form as recombination: <span class="ibox fbox f-em">$p + e^- \rightleftharpoons \text{H} + \gamma$</span>, but with 13.6 eV.<br>Only the energy scale differs.</li>
+    <li class="fragment">So the same tool works: the <strong>Saha equation</strong> (<a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/#/saha" target="_blank">Lecture 10</a>).</li>
   </ul>
   <aside class="notes">Ryden §9.3, eqs. 9.22–9.25. Rough estimate from the analogy: BD/Q = 1.6×10⁵, so T_nuc ≈ 1.6×10⁵ × 3760 K ≈ 6×10⁸ K (t ≈ 300 s). The full calculation gives a bit more.</aside>
 </section>
 
-<section id="saha-d" data-text-size="0.9">
+<section id="saha-d" data-text-size="0.8">
   <p class="kicker">Deuterium</p>
   <h2>The Saha equation for deuterium</h2>
-  <p>With $g_D = 3$, $g_p = g_n = 2$ and $m_p \approx m_n \approx m_D/2$:</p>
-  $$\frac{n_D}{n_p\,n_n} = 6\left(\frac{m_nkT}{\pi\hbar^2}\right)^{-3/2}\exp\left(\frac{B_D}{kT}\right)$$
-  <div class="fragment">
-    <p>Most baryons are free protons, $n_p \approx 0.8\,n_\text{bary} = 0.8\,\eta\,n_\gamma$, so</p>
-    $$\frac{n_D}{n_n} \approx 6.5\,\eta\left(\frac{kT}{m_nc^2}\right)^{3/2}\exp\left(\frac{B_D}{kT}\right)$$
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p>Just like for recombination, the numbers of protons, neutrons and deuterons at temperature $T$ follow the Saha equation, here in the form:</p>
+      $$\frac{n_D}{n_n} = 6.5\,\eta\left(\frac{kT}{m_nc^2}\right)^{3/2}\exp\left(\frac{B_D}{kT}\right)$$
+      <p class="fragment" data-fragment-index="1">Deuterium forms gradually. Define the start of nucleosynthesis as $n_D/n_n = 1$.</p>
+      <p class="fragment" data-fragment-index="2">With $\eta = 6.1\times10^{-10}$: <span style="white-space: nowrap;"><br>$kT_\text{nuc} \approx 66$ keV $\approx B_D/34$</span> <span style="white-space: nowrap;"><br>$\Rightarrow T_\text{nuc} \approx 7.6\times10^8$ K</span> <span style="white-space: nowrap;">$\Rightarrow t_\text{nuc} \approx 200$ s</span>.</p>
+      <p class="fragment" data-fragment-index="3">The <strong>deuterium bottleneck</strong>: nothing heavier forms until deuterium survives.</p>
+    </div>
+    <div class="w-fig" data-widget="sahaD" data-steps data-w="500" data-h="380"></div>
   </div>
-  <p class="fragment">Define the start of nucleosynthesis: $n_D/n_n = 1$, half the free neutrons in deuterons.</p>
-  <aside class="notes">Ryden eqs. 9.26–9.31. Compare the Saha equation for hydrogen in Lecture 10: the same structure, with me → mn and Q → BD.</aside>
+  <aside class="notes">Ryden eqs. 9.26–9.31, Fig. 9.3 (own plot). Where the form comes from: n_D/(n_p n_n) = 6 (m_n kT/(π ħ²))^(−3/2) exp(B_D/kT), with g_D = 3, g_p = g_n = 2 and m_p ≈ m_n ≈ m_D/2; then most baryons are free protons, n_p ≈ 0.8 n_bary = 0.8 η n_γ. Compare the Saha equation for hydrogen in Lecture 10: the same structure, with m_e → m_n and Q → B_D.
+    As with recombination (kT_rec = Q/42), the many photons per baryon delay deuterium until kT ≪ B_D. The time uses kT = 1 MeV (t/1 s)^−1/2, which gives ~230 s; Ryden quotes t_nuc ≈ 200 s.</aside>
 </section>
 
 <section id="quiz-eta" data-text-size="0.95">
@@ -291,44 +404,52 @@
   </div>
 </section>
 
-<section id="saha-try" data-text-size="0.8">
-  <p class="kicker">Deuterium</p>
-  <h2>Try it: when does deuterium form?</h2>
-  <div class="cols" style="grid-template-columns: auto 1fr; gap: 30px; align-items: center;">
-    <div class="w-fig" data-widget="sahaD" data-w="540" data-h="400"></div>
+<section id="np-history" data-text-size="0.72">
+  <p class="kicker">Neutrons and protons</p>
+  <h2>Helium, revisited: the neutron clock</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
-      <label class="olbers-label">$\eta$ = <span data-v="eta"></span></label>
-      <input class="olbers-slider" data-k="leta" type="range" min="-11" max="-8" step="any" value="-9.2147" aria-label="log10 of eta">
-      <p class="w-out olbers-out">$n_D = n_n$ at $kT_\text{nuc}$ = <span data-v="kT"></span> keV, $T_\text{nuc}$ = <span data-v="T"></span> K, $t \approx$ <span data-v="t"></span> s</p>
-      <p class="aside">Grey: $\eta = 6.1\times10^{-10}$.</p>
-      <p class="fragment"><strong>Our universe:</strong> $kT_\text{nuc} \approx 66$ keV $\approx B_D/34$, $T_\text{nuc} \approx 7.6\times10^8$ K, $t_\text{nuc} \approx 200$ s.</p>
-      <p class="fragment">The <strong>deuterium bottleneck</strong>: nothing heavier forms until deuterium survives.</p>
+      <ul>
+        <li class="fragment" data-fragment-index="1">At freeze-out ($t \approx 1$ s): one neutron for every five protons.</li>
+        <li class="fragment" data-fragment-index="2">Until deuterium forms at $t \approx 200$ s, the free neutrons <strong>decay</strong> <span style="white-space: nowrap;">($\tau_n = 880$ s)</span>:
+          $$\frac{n_n}{n_p} \approx \frac{\exp(-200/880)}{5 + [1 - \exp(-200/880)]} \approx 0.15$$
+          about one neutron for every seven protons.</li>
+        <li class="fragment" data-fragment-index="3">So less helium: $Y_\text{max}$ drops from 0.33 to <strong>≈ 0.26</strong>, close to the measured 0.24.</li>
+        <li class="fragment" data-fragment-index="3">Once deuterium forms (BBN starts), the neutrons are locked into nuclei and stop decaying.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="reactions fbox f-weak fragment" data-fragment-index="2" style="width: fit-content; margin: 0 auto 0.4em; padding: 0.1em 1em;">
+        $$n \rightarrow p + e^- + \bar\nu_e$$
+      </div>
+      <div class="w-fig" data-widget="np" data-steps data-w="520" data-h="360"></div>
     </div>
   </div>
-  <aside class="notes">After Ryden Fig. 9.3. As with recombination (kT_rec = Q/42), the many photons per baryon delay deuterium until kT ≪ BD. The time uses kT = 1 MeV (t/1 s)^−1/2, which gives ~230 s; Ryden quotes t_nuc ≈ 200 s.
-    Move η: a factor 10 in η moves T_nuc by only ~10%, as for recombination.</aside>
+  <aside class="notes">Ryden eq. 9.32: each decay turns a neutron into a proton, so the numerator falls as exp(−t/τn) and the denominator gains the same amount. HT25 quoted Y_max ≈ 0.27 here; with n_n/n_p = 0.15 the count gives 2 × 0.15 / 1.15 ≈ 0.26 (do not show this formula: PS6 1a). Do not discuss τn = 88 s (PS6 1b).
+    Ryden's Fig. 9.2 shows the freeze-out (dotted) against temperature; here against time, with the decay added.</aside>
 </section>
 
 <!-- ============ Beyond deuterium ============ -->
 
-<section id="beyond-d">
+<section id="beyond-d" data-text-size="0.9">
   <p class="kicker">Beyond deuterium</p>
   <h2>From deuterium to helium</h2>
   <p>Once deuterium survives, many reactions open up:</p>
   <div class="cols reactions" style="grid-template-columns: 1fr 1fr; gap: 40px; flex: none; align-items: start;">
-    <div class="fragment">
+    <div class="fragment fbox f-strong" style="padding: 0.1em 0.8em;">
       $$D + p \rightleftharpoons {}^3\text{He} + \gamma$$
       $$D + n \rightleftharpoons {}^3\text{H} + \gamma$$
       $$D + D \rightleftharpoons {}^3\text{H} + p, \ {}^3\text{He} + n$$
     </div>
-    <div class="fragment">
+    <div class="fragment fbox f-strong" style="padding: 0.1em 0.8em;">
       $${}^3\text{H} + p \rightleftharpoons {}^4\text{He} + \gamma$$
       $${}^3\text{He} + n \rightleftharpoons {}^4\text{He} + \gamma$$
       $${}^3\text{H} + D \rightleftharpoons {}^4\text{He} + n$$
     </div>
   </div>
-  <ul>
-    <li class="fragment">All through the strong force: fast. $^3$H and $^3$He are quickly turned into <strong>$^4$He</strong>.</li>
+  <ul style="margin-top: 1em;">
+    <li class="fragment">All these reactions are very fast (strong force).</li>
+    <li class="fragment">$^3$H and $^3$He are quickly turned into <strong>$^4$He</strong>.</li>
   </ul>
   <aside class="notes">Ryden §9.4, eqs. 9.33–9.38. Also ³He + D → ⁴He + p. ³H (tritium) decays to ³He with an 18-year decay time: stable during BBN. No neutrinos in any of these: large cross-sections.</aside>
 </section>
@@ -342,8 +463,8 @@
         <li class="fragment" data-fragment-index="1">No stable nuclei with <strong>$A = 5$</strong>: adding a proton or neutron to $^4$He does not work.</li>
         <li class="fragment" data-fragment-index="1">No stable nuclei with <strong>$A = 8$</strong>: two $^4$He make $^8$Be, which falls apart in $10^{-16}$ s.</li>
         <li class="fragment" data-fragment-index="2">A little lithium and beryllium:
-          $${}^4\text{He} + D \rightleftharpoons {}^6\text{Li} + \gamma, \quad {}^4\text{He} + {}^3\text{H} \rightleftharpoons {}^7\text{Li} + \gamma$$
-          $${}^4\text{He} + {}^3\text{He} \rightleftharpoons {}^7\text{Be} + \gamma$$</li>
+          <div class="reactions rbox fbox f-strong">$${}^4\text{He} + D \rightleftharpoons {}^6\text{Li} + \gamma, \quad {}^4\text{He} + {}^3\text{H} \rightleftharpoons {}^7\text{Li} + \gamma$$
+          $${}^4\text{He} + {}^3\text{He} \rightleftharpoons {}^7\text{Be} + \gamma$$</div></li>
         <li class="fragment" data-fragment-index="3">... and that is basically it. The rest of the periodic table comes from stars.</li>
       </ul>
     </div>
@@ -362,7 +483,7 @@
         <li class="fragment" data-fragment-index="1">Up to $\sim 100$ s: free protons and neutrons; the neutrons slowly decay.</li>
         <li class="fragment" data-fragment-index="2">Deuterium builds up, following the Saha equation.</li>
         <li class="fragment" data-fragment-index="3">At $\sim 200$ s the bottleneck breaks: almost all neutrons go into <strong>$^4$He</strong> within a minute.</li>
-        <li class="fragment" data-fragment-index="4">By $\sim 1000$ s it is over: protons, $^4$He, a trace of D (and of $^3$He, $^7$Li).</li>
+        <li class="fragment" data-fragment-index="4">By $\sim 1000$ s it is over: protons, $^4$He, a trace of D (and of $^3$He, $^7$Li: see Ryden Fig. 9.4 for all the curves).</li>
       </ul>
     </div>
     <div class="w-fig" data-widget="history" data-steps data-w="560" data-h="420"></div>
@@ -380,14 +501,18 @@
     <div>
       <ul>
         <li>Larger $\eta$: deuterium forms earlier, more of it is burnt to $^4$He. More helium, <strong>less deuterium</strong>.</li>
-        <li class="fragment" data-fragment-index="1">Measure the primordial abundances (gold): each gives a range of $\eta$.</li>
-        <li class="fragment" data-fragment-index="2">The CMB (blue): $\eta = 6.1\times10^{-10}$.</li>
-        <li class="fragment" data-fragment-index="3">If the theory is right, all should agree on <strong>one</strong> $\eta$.</li>
+        <li class="fragment" data-fragment-index="1">Lithium has a dip near $\eta \approx 3\times10^{-10}$, because it is made in two ways:
+          <ul class="sub">
+            <li>Directly ($^4$He + $^3$H): falls with $\eta$, as more protons destroy it.</li>
+            <li>As $^7$Be ($^4$He + $^3$He): rises with $\eta$. Later the $^7$Be turns into $^7$Li: <span class="ibox fbox f-weak">$^7\text{Be} + e^- \rightarrow {}^7\text{Li} + \nu_e$</span>.</li>
+          </ul>
+        </li>
+        <li class="fragment" data-fragment-index="2">Measure the primordial abundances: each gives a range of $\eta$. If the theory is right, all should agree on <strong>one</strong> $\eta$.</li>
       </ul>
     </div>
-    <div class="w-fig" data-widget="etaAbund" data-steps data-w="520" data-h="480"></div>
+    <div class="w-fig" data-widget="etaAbund" data-w="520" data-h="480"></div>
   </div>
-  <aside class="notes">After Ryden Fig. 9.5 (Cyburt et al. 2016). Curves: smooth fits to full BBN calculations (good to a few per cent near η = 6×10⁻¹⁰, and the right shape over the range). Measured bands: Yp = 0.245 ± 0.003 (H II regions in metal-poor galaxies), D/H = (2.53 ± 0.04)×10⁻⁵ (Ryden: quasar absorption), ⁷Li/H = (1.6 ± 0.3)×10⁻¹⁰ (old metal-poor stars, the "Spite plateau").
+  <aside class="notes">After Ryden Fig. 9.5 (Cyburt et al. 2016). Curves: smooth fits to full BBN calculations (good to a few per cent near η = 6×10⁻¹⁰, and the right shape over the range).
     Helium is a poor measure of η: Yp changes by only ~0.02 over a factor 10 in η. Deuterium is the best: D/H ∝ η^−1.6.
     ⁷Li has a minimum near η ≈ 3×10⁻¹⁰: direct ⁷Li falls with η, ⁷Be (later ⁷Li) rises.</aside>
 </section>
@@ -411,14 +536,32 @@
     BBN at t ~ 200 s, the CMB at 0.37 Myr.</aside>
 </section>
 
+<section id="eta-test" data-text-size="0.8">
+  <p class="kicker">Testing Big Bang nucleosynthesis</p>
+  <h2>Do they agree on one $\eta$?</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>Deuterium (gold): $\eta = (6.0 \pm 0.1)\times10^{-10}$.</li>
+        <li>Helium, measured in gas in galaxies with few stars: agrees, but changes little with $\eta$.</li>
+        <li class="fragment" data-fragment-index="1">Lithium, measured in the atmospheres of <strong>old stars</strong> (made from almost primordial gas): <span style="white-space: nowrap;">$^7\text{Li/H} \approx 1.6\times10^{-10}$</span>.</li>
+        <li class="fragment" data-fragment-index="2">The CMB (blue): $\eta = 6.1\times10^{-10}$. Helium and deuterium agree, but lithium does not: the <strong>lithium problem</strong>.</li>
+      </ul>
+    </div>
+    <div class="w-fig" data-widget="etaAbund" data-bands="D:0 Y:0 Li:1 cmb:2" data-steps data-w="520" data-h="480"></div>
+  </div>
+  <aside class="notes">The same figure as before, now with the measurements. Measured bands: Yp = 0.245 ± 0.003 (H II regions in metal-poor galaxies), D/H = (2.53 ± 0.04)×10⁻⁵ (Ryden: quasar absorption), ⁷Li/H = (1.6 ± 0.3)×10⁻¹⁰ (old metal-poor stars in the halo of the Milky Way, the "Spite plateau": the same lithium in stars of different temperature and metallicity, so taken as primordial).
+    Helium is a poor measure of η: Yp changes by only ~0.02 over a factor 10 in η.</aside>
+</section>
+
 <section id="lithium" data-text-size="0.85">
   <p class="kicker">Testing Big Bang nucleosynthesis</p>
   <h2>The lithium problem</h2>
-  <div class="w-fig" data-widget="lithium" data-steps data-w="340" data-h="220" style="display: flex; justify-content: center;"></div>
+  <div class="w-fig" data-widget="lithium" data-w="340" data-h="220" style="display: flex; justify-content: center;"></div>
   <ul>
-    <li>Blue: the prediction for $\eta$ from the CMB. <span class="fragment" data-fragment-index="1">Gold: the measured primordial abundance.</span></li>
-    <li class="fragment" data-fragment-index="2">Helium and deuterium agree. Lithium: the old stars have about <strong>3 times less</strong> than predicted.</li>
-    <li class="fragment" data-fragment-index="3">Not solved: lithium destroyed in the stars themselves? Nuclear rates? New physics?</li>
+    <li>Blue: the prediction for $\eta$ from the CMB. Gold: the measured primordial abundance.</li>
+    <li>Helium and deuterium agree. Lithium: the old stars have about <strong>3 times less</strong> than predicted.</li>
+    <li>Not solved: lithium destroyed in the stars themselves? Nuclear rates? New physics?</li>
   </ul>
   <aside class="notes">After HT25 (Fields 2011, Annu. Rev. Nucl. Part. Sci. 61, 47), own plot. Predictions for the Planck η (Fields et al. 2020, JCAP 03, 010): Yp = 0.2471 ± 0.0002, D/H = (2.46 ± 0.04)×10⁻⁵, ⁷Li/H = (5.5 ± 0.2)×10⁻¹⁰ (rounded). Measurements as on the η slide.
     The deuterium difference here is ~1σ; recent compilations agree at the 2% level.</aside>
@@ -431,10 +574,10 @@
   <h2>Where did the antimatter go?</h2>
   <ul>
     <li>At BBN: $n_\text{antibary} \ll n_\text{bary} \ll n_\gamma$. Why so few baryons, and why no antibaryons?</li>
-    <li class="fragment">Before $t \sim$ a few microseconds ($kT \gtrsim 150$ MeV): a soup of free quarks, made and destroyed in pairs, $\gamma + \gamma \rightleftharpoons q + \bar q$.</li>
+    <li class="fragment">Before $t \sim$ a few microseconds ($kT \gtrsim 150$ MeV): a soup of free quarks, made and destroyed in pairs, <span class="ibox fbox f-em">$\gamma + \gamma \rightleftharpoons q + \bar q$</span>.</li>
     <li class="fragment">Suppose a tiny asymmetry: $$\delta_q \equiv \frac{n_q - n_{\bar q}}{n_q + n_{\bar q}} \ll 1$$</li>
     <li class="fragment">As it cools, the pairs annihilate. The leftover quarks: $n_q/n_\gamma \sim \delta_q$.</li>
-    <li class="fragment">800 000 003 quarks for every 800 000 000 antiquarks: one baryon and 1.6 billion photons, $\eta \sim 6\times10^{-10}$.</li>
+    <li class="fragment">800 000 003 quarks for every 800 000 000 antiquarks: one baryon and 1.6 billion photons, <br>$\eta \sim 6\times10^{-10}$.</li>
   </ul>
   <aside class="notes">Ryden §9.5, eqs. 9.45–9.47. The origin of the asymmetry is still unknown; Andrei Sakharov (1967) listed the conditions needed to produce it (baryon number violation, C and CP violation, departure from equilibrium).
     BBN conditions are not exotic: ρ_bary(t_nuc) ≈ 0.009 kg m⁻³ (the stratosphere), photon energies ≈ 0.18 MeV (dental X-rays). The physics is well understood; the initial conditions (η, no antimatter) are the puzzle.</aside>
@@ -453,17 +596,16 @@
 
 <section id="exercises">
   <h2>Exercise session</h2>
-  <p>Exercises on <strong>Big Bang nucleosynthesis</strong>: on Canvas.</p>
-  <!-- TODO: Canvas link to the BBN exercises -->
+  <p><a href="https://canvas.su.se/courses/12102/modules/items/234668" target="_blank">Exercises on Big Bang nucleosynthesis</a>: available on Canvas under the Lecture 12 module.</p>
 </section>
 
 <section id="before-next-time">
   <h2>Before next time</h2>
   <ul>
-    <li>Next lecture: <strong>Friday 11 December</strong>: inflation</li>
+    <li><a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/13-inflation/" target="_blank">Next lecture</a>: <strong>Friday 11 December</strong>: inflation</li>
     <li>Read <strong>Ryden chapter 10</strong></li>
-    <li><em>Problem set 6</em> is due <strong>Thursday 17 December</strong>, 10:00, in Canvas</li>
-    <li>Literature review: the written report is due <strong>Tuesday 15 December</strong></li>
+    <li><a href="https://canvas.su.se/courses/12102/modules/items/204295" target="_blank"><em>Problem set 6</em></a> is due <strong>Tuesday 22 December</strong>, 10:00, in Canvas</li>
+    <li>Literature review: the <a href="https://canvas.su.se/courses/12102/modules/items/218964" target="_blank">written report</a> is due <strong>Tuesday 15 December</strong></li>
   </ul>
 </section>
 
