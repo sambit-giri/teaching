@@ -48,7 +48,6 @@ Most were taken from Sambit's Keynote decks (Lecture 1: `Lecture1_26Nov03.key`, 
 | `freedman-2001-hubble-diagram.png` | Modern Hubble diagram (Cepheid distances, HST Key Project) | Freedman et al. (2001), ApJ 553, 47; as Fig. 2.5 in Ryden, *Introduction to Cosmology*, 2nd ed. | check |
 | `leavitt-portrait.jpg` | Henrietta Leavitt at her desk | Harvard College Observatory (public domain) | free |
 | `leavitt-1912-period-luminosity.jpg` | Leavitt's period–luminosity diagram (Fig. 2) | Leavitt & Pickering (1912), Harvard College Observatory Circular 173 | free |
-| `cepheid-light-curve.jpg` | Schematic Cepheid light curve | unknown | check |
 | `doppler-shift-light.png` | Doppler shift of a moving light source | unknown | check |
 | `traffic-light.png` | Traffic light | stock vector, unknown | check |
 | `spectrum-redshift-blueshift.png` | Unshifted, redshifted and blueshifted absorption lines | unknown | check |
