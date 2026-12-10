@@ -44,6 +44,9 @@
   .reveal .rbox { width: fit-content; margin: 0.3em auto; padding: 0.1em 1em; }
   .reveal .ibox { padding: 0.05em 0.35em; border-width: 1.5px; border-radius: 8px; white-space: nowrap; }
   .reveal .fbox { background: color-mix(in srgb, var(--fc) 12%, transparent); border: 2px solid color-mix(in srgb, var(--fc) 65%, transparent); border-radius: 12px; }
+  /* exercise slide: seven true/false hints, smaller boxes */
+  #exercises .choices summary { font-size: 22px; padding: 7px 14px; }
+  #exercises .choices { gap: 7px; }
 </style>
 </head>
 <body>
@@ -510,7 +513,7 @@
         <li class="fragment" data-fragment-index="2">Measure the primordial abundances: each gives a range of $\eta$. If the theory is right, all should agree on <strong>one</strong> $\eta$.</li>
       </ul>
     </div>
-    <div class="w-fig" data-widget="etaAbund" data-w="520" data-h="480"></div>
+    <div class="w-fig" data-widget="etaAbund" data-bands="Y:2" data-steps data-w="520" data-h="480"></div>
   </div>
   <aside class="notes">After Ryden Fig. 9.5 (Cyburt et al. 2016). Curves: smooth fits to full BBN calculations (good to a few per cent near η = 6×10⁻¹⁰, and the right shape over the range).
     Helium is a poor measure of η: Yp changes by only ~0.02 over a factor 10 in η. Deuterium is the best: D/H ∝ η^−1.6.
@@ -525,9 +528,7 @@
       <ul>
         <li>Stars destroy deuterium, so look at gas with almost no stars: <strong>intergalactic clouds</strong>, lit from behind by a distant quasar.</li>
         <li class="fragment">The heavier nucleus shifts the Lyman-α line: 121.567 nm for H, 121.534 nm for D.</li>
-        <li class="fragment">Many clouds: $\text{D/H} = (2.53 \pm 0.04)\times10^{-5}$, so
-          $$\eta = (6.0 \pm 0.1)\times10^{-10}$$</li>
-        <li class="fragment">The CMB: $\eta = 6.1\times10^{-10}$. Two independent measurements, <strong>300 000 years</strong> apart in cosmic time, agree.</li>
+        <li class="fragment">Many clouds: $\text{D/H} = (2.53 \pm 0.04)\times10^{-5}$.</li>
       </ul>
     </div>
     <div class="w-fig" data-widget="dline" data-w="480" data-h="320"></div>
@@ -542,16 +543,16 @@
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <div>
       <ul>
-        <li>Deuterium (gold): $\eta = (6.0 \pm 0.1)\times10^{-10}$.</li>
-        <li>Helium, measured in gas in galaxies with few stars: agrees, but changes little with $\eta$.</li>
+        <li>Helium (gold): changes little with $\eta$, so a weak test.</li>
+        <li>Deuterium (gold), from the quasar clouds: <span style="white-space: nowrap;">$\eta = (6.0 \pm 0.1)\times10^{-10}$</span>.</li>
         <li class="fragment" data-fragment-index="1">Lithium, measured in the atmospheres of <strong>old stars</strong> (made from almost primordial gas): <span style="white-space: nowrap;">$^7\text{Li/H} \approx 1.6\times10^{-10}$</span>.</li>
-        <li class="fragment" data-fragment-index="2">The CMB (blue): $\eta = 6.1\times10^{-10}$. Helium and deuterium agree, but lithium does not: the <strong>lithium problem</strong>.</li>
+        <li class="fragment" data-fragment-index="2">The CMB (blue): $\eta = 6.1\times10^{-10}$. Deuterium and the CMB, two independent measurements <strong>300 000 years</strong> apart in cosmic time, agree. Lithium does not: the <strong>lithium problem</strong>.</li>
       </ul>
     </div>
     <div class="w-fig" data-widget="etaAbund" data-bands="D:0 Y:0 Li:1 cmb:2" data-steps data-w="520" data-h="480"></div>
   </div>
   <aside class="notes">The same figure as before, now with the measurements. Measured bands: Yp = 0.245 ± 0.003 (H II regions in metal-poor galaxies), D/H = (2.53 ± 0.04)×10⁻⁵ (Ryden: quasar absorption), ⁷Li/H = (1.6 ± 0.3)×10⁻¹⁰ (old metal-poor stars in the halo of the Milky Way, the "Spite plateau": the same lithium in stars of different temperature and metallicity, so taken as primordial).
-    Helium is a poor measure of η: Yp changes by only ~0.02 over a factor 10 in η.</aside>
+    Helium is a poor measure of η: Yp changes by only ~0.02 over a factor 10 in η. BBN at t ~ 200 s, the CMB at 0.37 Myr.</aside>
 </section>
 
 <section id="lithium" data-text-size="0.85">
@@ -594,9 +595,42 @@
   </ul>
 </section>
 
-<section id="exercises">
+<section id="exercises" data-text-size="0.75">
   <h2>Exercise session</h2>
-  <p><a href="https://canvas.su.se/courses/12102/modules/items/234668" target="_blank">Exercises on Big Bang nucleosynthesis</a>: available on Canvas under the Lecture 12 module.</p>
+  <p><a href="https://canvas.su.se/courses/12102/modules/items/234668" target="_blank">Exercises on Big Bang nucleosynthesis</a> (Canvas, Lecture 12 module).</p>
+  <div class="fragment">
+  <p>First, true or false? One hint for each exercise.</p>
+  <div class="choices" style="margin-top: 12px;">
+    <details class="yes">
+      <summary>Ex 1: A temperature 10<sup>9</sup> times today's 2.7 K means <i>a</i> ≈ 10<sup>−9</sup></summary>
+      <p><b>True.</b> $T \propto a^{-1}$, so $a = 2.7\ \text{K}/T$.</p>
+    </details>
+    <details class="no">
+      <summary>Ex 2: Λ is about 70% of the energy today, so it also matters at radiation–matter equality</summary>
+      <p><b>False.</b> $\varepsilon_\Lambda$ is constant while $\varepsilon_\text{m} \propto a^{-3}$: at $z \sim 3600$, Λ is negligible. Equality: $\varepsilon_\text{r} = \varepsilon_\text{m}$, so $a_\text{rm} = \Omega_\text{r,0}/\Omega_\text{m,0}$.</p>
+    </details>
+    <details class="yes">
+      <summary>Ex 3: In the radiation era, a universe 4 times older is half as hot</summary>
+      <p><b>True.</b> $a \propto t^{1/2}$ and $T \propto 1/a$, so $T \propto t^{-1/2}$.</p>
+    </details>
+    <details class="yes">
+      <summary>Ex 4: A region was smaller in the past by the same factor that the temperature was higher</summary>
+      <p><b>True.</b> Size $\propto a$ and $T \propto 1/a$: size $= 30\ \text{Mpc}\times(2.7\ \text{K}/T)$.</p>
+    </details>
+    <details class="no">
+      <summary>Ex 5: Once the neutrons freeze out, the neutron-to-proton ratio stays fixed until helium forms</summary>
+      <p><b>False.</b> Free neutrons still decay (lifetime about 15 minutes), and minutes pass before helium forms: the ratio keeps dropping.</p>
+    </details>
+    <details class="no">
+      <summary>Ex 6: The Universe at BBN was hotter than the Sun's core, so it was also denser</summary>
+      <p><b>False.</b> In the Sun, gravity squeezes the gas: hot and dense. The early Universe was hot because of its radiation, about a billion photons per baryon; the baryons were spread thin, much thinner than water.</p>
+    </details>
+    <details class="no">
+      <summary>Ex 7: Most of the helium in our Galaxy was made in stars</summary>
+      <p><b>False.</b> Stars add only $\Delta Y \approx 0.02$ to the primordial $Y \approx 0.24$.</p>
+    </details>
+  </div>
+  </div>
 </section>
 
 <section id="before-next-time">

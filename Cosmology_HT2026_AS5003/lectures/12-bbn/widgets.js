@@ -341,7 +341,7 @@ const widgets = {
       x: bottom ? { ...x, label: "baryon-to-photon ratio η (10⁻¹⁰) →", labelAnchor: "right", labelArrow: "none" } : { ...x, tickFormat: () => "" },
       y: { ...y, label: null },
       marks: [
-        k in at ? Plot.rect([0], { x1: 1, x2: 10, y1: ob[0] - ob[1], y2: ob[0] + ob[1], fill: C.gold, fillOpacity: 0.45, className: step(box, at[k]) }) : null,
+        k in at ? Plot.rect([0], { x1: 1, x2: 10, y1: ob[0] - ob[1], y2: ob[0] + ob[1], fill: C.gold, fillOpacity: 0.45, stroke: C.gold, strokeWidth: 1.5, className: step(box, at[k]) }) : null,
         "cmb" in at ? Plot.rect([0], { x1: 6.0, x2: 6.2, y1: y.domain[0], y2: y.domain[1], fill: C.accent, fillOpacity: 0.3, className: step(box, at.cmb) }) : null,
         Plot.line(e10s, { x: (e) => e, y: fn, stroke: colour, strokeWidth: 3 }),
         Plot.text([[1.05, y.domain[1]]], { text: () => name, fill: colour, fontWeight: 700, textAnchor: "start", lineAnchor: "top", dy: 4 }),
