@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 14 · Course summary and problem discussion · Cosmology AS5003</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../../../assets/tokens.css">
+<link rel="stylesheet" href="../../../assets/slides.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="../../../assets/slides.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<!-- the figures are the widgets of Lectures 9–13, each drawn by its own lecture's widgets.js -->
+<script type="module" src="../09-dark-matter/widgets.js"></script>
+<script type="module" src="../10-cmb/widgets.js"></script>
+<script type="module" src="../11-cmb-fluctuations/widgets.js"></script>
+<script type="module" src="../12-bbn/widgets.js"></script>
+<script type="module" src="../13-inflation/widgets.js"></script>
+<style>
+  /* the maps of the two halves of the course: boxes joined by arrows, each box links to its lecture (as in Lecture 8) */
+  .reveal .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 46px; margin-top: 0.6em; }
+  .reveal .flow a { position: relative; display: block; padding: 12px 16px; border: 1px solid var(--edge); border-radius: 12px;
+    background: var(--card); color: var(--ink); text-decoration: none; font: 500 0.7em/1.35 var(--f-ui); }
+  .reveal .flow a strong { display: block; font-size: 1.15em; color: var(--accent); }
+  .reveal .flow a:hover { border-color: var(--accent); }
+  .reveal .flow a.right::after { content: "→"; position: absolute; right: -36px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-size: 1.6em; }
+  .reveal .flow a.down::after { content: "↓"; position: absolute; left: 50%; bottom: -33px; transform: translateX(-50%); color: var(--ink-soft); font-size: 1.6em; }
+  .reveal .flow a.left::after { content: "←"; position: absolute; left: -36px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-size: 1.6em; }
+  /* the three categories of the review, one per row of the map, also on the plan slide */
+  .reveal .cat1, .reveal .cat1::marker { color: var(--good); } .reveal .cat2, .reveal .cat2::marker { color: var(--violet); } .reveal .cat3, .reveal .cat3::marker { color: var(--gold); }
+  .reveal .flow a.cat1 strong { color: var(--good); } .reveal .flow a.cat2 strong { color: var(--violet); } .reveal .flow a.cat3 strong { color: var(--gold); }
+  /* a box still to come shows only its header, faded; a box of the category reviewed next fills in on a click */
+  .reveal .flow a { transition: opacity 0.4s; }
+  .reveal .flow a.dim, .reveal .flow a.next:not(:has(.d.visible)) { opacity: 0.4; }
+  .reveal .flow a.dim .d { visibility: hidden; }
+</style>
+</head>
+<body>
+<a class="deck-home" href="../../">&larr; AS5003</a>
+<div class="reveal"><div class="slides">
+<!-- One <section> per slide. Course summary (Lectures 1–13) and problem discussion with old exams and the
+     exercises of Lectures 9–13; built like Lecture 8. The id is the slide's link (#/id).
+     class="fragment"          appears on the next click, like a Keynote build
+     <section data-text-size="1.2">   fixes the text size of a slide (1 = 30px) instead of the automatic fit
+     $...$ and $$...$$          maths (LaTeX)
+     Questions: <div class="choices"> of <details class="yes|no|partly">; a click on an option opens its verdict.
+     Edit and see the result:  ./build.sh --edit, then reload the page after saving. -->
+
+<section id="title" class="cover">
+  <p class="kicker">Stockholm University · Department of Astronomy</p>
+  <h1>AS5003 (Cosmology) HT26</h1>
+  <p class="sub">Lecture 14 (15 Dec 2026)</p>
+  <!-- every lecture: the timeline first, then one figure for the lecture's theme -->
+  <div class="cover-figs">
+    <figure>
+      <img src="../../figures/history-of-universe-timeline.jpg" alt="Timeline of the Universe from the Big Bang to today">
+      <p class="credit">Image credit: NASA</p>
+    </figure>
+    <figure style="grid-template-rows: auto auto; align-content: center;">
+      <img src="../../figures/planck-cmb-map.jpg" alt="Planck's all-sky map of the cosmic microwave background" style="width: 520px; height: auto; align-self: center;">
+      <p class="credit">The CMB seen by Planck. Image: ESA and the Planck Collaboration (CC BY 4.0)</p>
+    </figure>
+  </div>
+</section>
+
+<section id="admin" data-text-size="0.9">
+  <h2>Practical information</h2>
+  <ul>
+    <li><strong>Literature review:</strong>
+      <ul class="sub">
+        <li>The <a href="https://canvas.su.se/courses/12102/modules/items/218964" target="_blank">written report</a> is due <strong>today</strong>.</li>
+        <li>The <a href="https://canvas.su.se/courses/12102/modules/items/210476" target="_blank">presentations</a> are on <strong style="white-space: nowrap;">Thursday 17</strong> (10:15–12:00) and <span style="white-space: nowrap;"><strong>Friday 18 December</strong> (13:15–15:00)</span>.</li>
+      </ul>
+    </li>
+    <li><strong>Home assignment:</strong>
+      <ul class="sub">
+        <li><a href="https://canvas.su.se/courses/12102/modules/items/204295" target="_blank"><em>Problem set 6</em></a> is due <strong>Tuesday 22 December</strong>, 10:00, in Canvas.</li>
+      </ul>
+    </li>
+    <li><strong>Exercises:</strong>
+      <ul class="sub">
+        <li>The exercise sheets of all lectures, with answers, are on Canvas.</li>
+      </ul>
+    </li>
+    <li><strong>Exam:</strong> <strong>Tuesday 12 January 2027</strong>, 09:00–13:00. <strong class="c-hot">Registration is required.</strong></li>
+  </ul>
+</section>
+
+<!-- ============ The first half ============ -->
+
+<section id="first-half" data-text-size="1">
+  <h2>Topics from the first half of the course</h2>
+  <div class="flow">
+    <a class="right cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/02-expansion/#/hubble-law" target="_blank" style="grid-area: 1 / 1;"><strong>Expansion</strong><span class="d">Hubble's law $v = H_0 d$: the universe expands. Hubble time $1/H_0$</span></a>
+    <a class="right cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/03-curvature/#/robertson-walker" target="_blank" style="grid-area: 1 / 2;"><strong>Geometry</strong><span class="d">Homogeneous and isotropic: the Robertson–Walker metric, with $a(t)$ and $\kappa$</span></a>
+    <a class="down cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/03-curvature/#/proper-distance" target="_blank" style="grid-area: 1 / 3;"><strong>Distances</strong><span class="d">Light travels on $ds = 0$: proper distance, redshift $1 + z = 1/a$</span></a>
+    <a class="left cat2" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/04-friedmann/#/friedmann" target="_blank" style="grid-area: 2 / 3;"><strong>Dynamics</strong><span class="d">General relativity: the Friedmann, fluid and acceleration equations</span></a>
+    <a class="left cat2" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/04-friedmann/#/eos" target="_blank" style="grid-area: 2 / 2;"><strong>Contents</strong><span class="d">Equation of state $P = w\varepsilon$: $\varepsilon \propto a^{-3(1+w)}$, and $\Omega$</span></a>
+    <a class="down cat2" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/05-single/#/flat-general" target="_blank" style="grid-area: 2 / 1;"><strong>Model universes</strong><span class="d">$a(t)$ for one or several components: the Benchmark Model</span></a>
+    <a class="right cat3" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/06-multiple/#/distances-z" target="_blank" style="grid-area: 3 / 1;"><strong>Predictions</strong><span class="d">Distances against redshift in each model universe</span></a>
+    <a class="right cat3" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/07-parameters/#/measure" target="_blank" style="grid-area: 3 / 2;"><strong>Observations</strong><span class="d">Standard candles and yardsticks: $d_L$ and $d_A$ against $z$</span></a>
+    <a class="cat3" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/07-parameters/#/sn-plane" target="_blank" style="grid-area: 3 / 3;"><strong>Parameters</strong><span class="d">Fit the models: $H_0$, $q_0$, $\Omega_{m,0}$, $\Omega_{\Lambda,0}$, …</span></a>
+  </div>
+  <p class="aside" style="margin-top: 0.9em;">Each box links to the slides where it was introduced.</p>
+  <aside class="notes">The map from Lecture 8. One sentence per row: (1) the universe expands, and light travels through it on ds = 0; (2) general relativity gives a(t) from the contents; (3) each model predicts distances against redshift, and supernovae fit the parameters. The second half adds what is in the universe and how it began; at the end, the two halves meet (the CMB in the Ωm–ΩΛ plane, η from BBN and the CMB).</aside>
+</section>
+
+<section id="plan">
+  <h2>Today's plan</h2>
+  <ul>
+    <li>The second half of the course, in three broad categories:
+      <ol style="margin-top: 0.15em;">
+        <li class="cat1" style="margin-bottom: 0.15em;">Dark matter</li>
+        <li class="cat2" style="margin-bottom: 0.15em;">The cosmic microwave background</li>
+        <li class="cat3" style="margin-bottom: 0.15em;">The early universe: nucleosynthesis and inflation</li>
+      </ol>
+    </li>
+    <li>Exam practice: old exam questions and exercises</li>
+  </ul>
+  <aside class="notes">Timing, about 45 + 45 min: first half 5 min; each category about 12 min (map, recap, one think-pair-share); break; exam-style short answers 10 min; two boards 30 min; the exam and wrap-up 5 min.</aside>
+</section>
+
+<!-- ============ Dark matter ============ -->
+
+<section id="map-dark-matter" data-text-size="1">
+  <h2>Topics from the second half of the course</h2>
+  <div class="flow">
+    <a class="right cat1 next" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/baryons" target="_blank" style="grid-area: 1 / 1;"><strong>Luminous matter</strong><span class="d fragment" data-fragment-index="1">Stars and gas: $\Omega_{\text{bary},0} \approx 0.048$; stars alone $0.003$</span></a>
+    <a class="right cat1 next" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/rotation" target="_blank" style="grid-area: 1 / 2;"><strong>Evidence for dark matter</strong><span class="d fragment" data-fragment-index="2">Rotation curves, clusters, lensing: far more mass than we see</span></a>
+    <a class="down cat1 next" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/lcdm" target="_blank" style="grid-area: 1 / 3;"><strong>Cold dark matter</strong><span class="d fragment" data-fragment-index="3">A new, slow particle, not yet detected: $\Omega_{m,0} \approx 0.31$</span></a>
+    <a class="left cat2 dim" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/#/blackbody" target="_blank" style="grid-area: 2 / 3;"><strong>The CMB</strong><span class="d">A blackbody, $T_0 = 2.7255$ K, $T \propto 1/a$; $\eta = 6.1\times10^{-10}$</span></a>
+    <a class="left cat2 dim" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/#/events" target="_blank" style="grid-area: 2 / 2;"><strong>Recombination and decoupling</strong><span class="d">Saha: recombination at $z \approx 1380$; $\Gamma = H$ at $z \approx 1090$</span></a>
+    <a class="down cat2 dim" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/power" target="_blank" style="grid-area: 2 / 1;"><strong>CMB fluctuations</strong><span class="d">$\delta T/T \sim 10^{-5}$: Sachs–Wolfe plateau, acoustic peaks: flat</span></a>
+    <a class="right cat3 dim" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/#/freeze-out" target="_blank" style="grid-area: 3 / 1;"><strong>Freeze-out</strong><span class="d">$n_n/n_p$ freezes at $kT \approx 0.8$ MeV, $t \sim 1$ s</span></a>
+    <a class="right cat3 dim" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/#/bottleneck" target="_blank" style="grid-area: 3 / 2;"><strong>Nucleosynthesis</strong><span class="d">Deuterium bottleneck, $Y_p \approx 0.24$; D gives the same $\eta$ as the CMB</span></a>
+    <a class="cat3 dim" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/13-inflation/#/problems" target="_blank" style="grid-area: 3 / 3;"><strong>Inflation</strong><span class="d">Flat, uniform, no monopoles: $N \gtrsim 60$ e-foldings at $t \sim 10^{-36}$ s</span></a>
+  </div>
+  <p class="aside" style="margin-top: 0.9em;">Each box links to the slides where it was introduced.</p>
+  <aside class="notes">Same layout as the first half. First row: what is in the universe (Lecture 9). Three clicks fill in its boxes.</aside>
+</section>
+
+<section id="dark-matter" data-text-size="0.78">
+  <p class="kicker">Chapter 7 · <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/" target="_blank">Lecture 9</a></p>
+  <h2>Dark matter</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start; margin-top: 0.3em;">
+    <ul>
+      <li><strong>What we see</strong>: stars $\Omega_{\star,0} \approx 0.003$; all baryons (mostly hot gas) $\Omega_{\text{bary},0} \approx 0.048$.</li>
+      <li class="fragment"><strong>What gravity weighs</strong>, much more:
+        <ul class="sub">
+          <li>Galaxies: flat rotation curves, $\;M(R) = v^2R/G \propto R$</li>
+          <li>Clusters: virial theorem, $\;M = \dfrac{\langle v^2\rangle\,r_h}{\alpha G}$, $\;\langle v^2\rangle = 3\sigma_r^2$</li>
+          <li>Gravitational lensing: $\;\theta_E \propto M^{1/2}$, without assumptions about motions</li>
+        </ul>
+      </li>
+      <li class="fragment"><strong>What it is</strong>: not MACHOs (microlensing), not neutrinos (too hot): a cold, new particle, not yet detected. $\;\Omega_{m,0} \approx 0.31$: more than 80% of the matter is dark.</li>
+    </ul>
+    <div class="w-fig" data-widget="rotcurve" data-w="480" data-h="380"></div>
+  </div>
+  <aside class="notes">Mass-to-light ratio: stars ≈ 4, Milky Way ≈ 60, clusters ≈ 400 (dark matter exercises 1 and 2). The bullet cluster: the mass (lensing) follows the galaxies, not the gas.</aside>
+</section>
+
+<section id="quiz-clusters" data-text-size="1">
+  <p class="kicker">Think-Pair-Share</p>
+  <h2 style="margin-bottom: 0.15em;">Clusters A and B have the same size, but the galaxies in B move twice as fast as those in A. The mass of B is…</h2>
+  <p class="aside">Think alone, discuss with your neighbour, then share. Click an option to check.</p>
+  <div class="choices" style="margin-top: 12px;">
+    <details class="no">
+      <summary>the same as A <span>the size sets the mass</span></summary>
+      <p><b>No.</b> The speeds measure how deep the potential well is: faster galaxies need more mass to hold them.</p>
+    </details>
+    <details class="partly">
+      <summary>twice that of A</summary>
+      <p><b>Not quite.</b> The mass goes as the square of the speed.</p>
+    </details>
+    <details class="yes">
+      <summary>four times that of A</summary>
+      <p><b>Yes.</b> $M = \langle v^2\rangle r_h/(\alpha G) \propto v^2$ at fixed $r_h$, as $M = v^2R/G$ for a galaxy.</p>
+    </details>
+    <details class="no">
+      <summary>too small to hold B together</summary>
+      <p><b>No.</b> B is bound if its mass is large enough; that is how Zwicky found the dark matter in Coma.</p>
+    </details>
+  </div>
+  <aside class="notes">Follow-up: why measure σr, the speed along the line of sight, and use 3σr²? We only see the line-of-sight velocity; for isotropic motions the three directions contribute equally (dark matter exercise 2).</aside>
+</section>
+
+<!-- ============ The CMB ============ -->
+
+<section id="map-cmb" data-text-size="1">
+  <h2>Topics from the second half of the course</h2>
+  <div class="flow">
+    <a class="right cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/baryons" target="_blank" style="grid-area: 1 / 1;"><strong>Luminous matter</strong><span class="d">Stars and gas: $\Omega_{\text{bary},0} \approx 0.048$; stars alone $0.003$</span></a>
+    <a class="right cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/rotation" target="_blank" style="grid-area: 1 / 2;"><strong>Evidence for dark matter</strong><span class="d">Rotation curves, clusters, lensing: far more mass than we see</span></a>
+    <a class="down cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/lcdm" target="_blank" style="grid-area: 1 / 3;"><strong>Cold dark matter</strong><span class="d">A new, slow particle, not yet detected: $\Omega_{m,0} \approx 0.31$</span></a>
+    <a class="left cat2 next" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/#/blackbody" target="_blank" style="grid-area: 2 / 3;"><strong>The CMB</strong><span class="d fragment" data-fragment-index="1">A blackbody, $T_0 = 2.7255$ K, $T \propto 1/a$; $\eta = 6.1\times10^{-10}$</span></a>
+    <a class="left cat2 next" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/#/events" target="_blank" style="grid-area: 2 / 2;"><strong>Recombination and decoupling</strong><span class="d fragment" data-fragment-index="2">Saha: recombination at $z \approx 1380$; $\Gamma = H$ at $z \approx 1090$</span></a>
+    <a class="down cat2 next" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/power" target="_blank" style="grid-area: 2 / 1;"><strong>CMB fluctuations</strong><span class="d fragment" data-fragment-index="3">$\delta T/T \sim 10^{-5}$: Sachs–Wolfe plateau, acoustic peaks: flat</span></a>
+    <a class="right cat3 dim" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/#/freeze-out" target="_blank" style="grid-area: 3 / 1;"><strong>Freeze-out</strong><span class="d">$n_n/n_p$ freezes at $kT \approx 0.8$ MeV, $t \sim 1$ s</span></a>
+    <a class="right cat3 dim" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/#/bottleneck" target="_blank" style="grid-area: 3 / 2;"><strong>Nucleosynthesis</strong><span class="d">Deuterium bottleneck, $Y_p \approx 0.24$; D gives the same $\eta$ as the CMB</span></a>
+    <a class="cat3 dim" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/13-inflation/#/problems" target="_blank" style="grid-area: 3 / 3;"><strong>Inflation</strong><span class="d">Flat, uniform, no monopoles: $N \gtrsim 60$ e-foldings at $t \sim 10^{-36}$ s</span></a>
+  </div>
+  <p class="aside" style="margin-top: 0.9em;">Each box links to the slides where it was introduced.</p>
+  <aside class="notes">Second row: the cosmic microwave background (Lectures 10 and 11). Right to left, as in the first map.</aside>
+</section>
+
+<section id="cmb" data-text-size="0.8">
+  <p class="kicker">Chapter 8 · <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/" target="_blank">Lecture 10</a></p>
+  <h2>The cosmic microwave background</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start; margin-top: 0.3em;">
+    <ul>
+      <li>A near-perfect <strong>blackbody</strong>, $T_0 = 2.7255$ K, and $T \propto 1/a$.<br>$\varepsilon_\gamma = \alpha T^4$, $\;n_\gamma = \beta T^3 = 411$ cm⁻³; $\;\eta = n_\text{bary}/n_\gamma = 6.1\times10^{-10}$.</li>
+      <li class="fragment"><strong>Recombination</strong>: protons and electrons form hydrogen (Saha, $X = \tfrac{1}{2}$): $z \approx 1380$, $T \approx 3760$ K.<br>Only at $kT \approx 0.3$ eV $\ll 13.6$ eV: there are $1/\eta \sim 10^9$ photons per baryon.</li>
+      <li class="fragment"><strong>Decoupling</strong> ($\Gamma = H$) and <strong>last scattering</strong>: $z \approx 1090$, $t \approx 370\,000$ yr. Not the same as radiation–matter equality, $z \approx 3400$.</li>
+    </ul>
+    <div class="w-fig" data-widget="firas" data-w="480" data-h="380"></div>
+  </div>
+  <aside class="notes">Γ = ne σe c falls mostly because the free electrons disappear at recombination, not because of the a⁻³ dilution (CMB exercise 3d). Without recombination, decoupling would be at z ≈ 40 (CMB exercise 2, on the board later).</aside>
+</section>
+
+<section id="fluctuations" data-text-size="0.78">
+  <p class="kicker">Chapter 8 · <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/" target="_blank">Lecture 11</a></p>
+  <h2>CMB fluctuations</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start; margin-top: 0.3em;">
+    <ul>
+      <li>After the dipole (our motion, $\delta T/T \sim 10^{-3}$): fluctuations $\delta T/T \sim 10^{-5}$. Power spectrum $\Delta_T(l)$, with $\theta \sim 180^\circ/l$.</li>
+      <li class="fragment">Larger than the horizon at last scattering ($1.1^\circ$, $l \lesssim 160$): the <strong>Sachs–Wolfe plateau</strong>, from the dark-matter potential wells.</li>
+      <li class="fragment">Smaller: <strong>acoustic peaks</strong>, sound waves in the photon–baryon fluid. The first peak <span style="white-space: nowrap;">($l \approx 220$)</span> is the sound horizon, a standard ruler: the universe is <strong>flat</strong>.</li>
+      <li class="fragment">The heights of the peaks: $\eta = 6.1\times10^{-10}$, <span style="white-space: nowrap;">$\Omega_{\text{bary},0} = 0.048$.</span> With the supernovae: $\Omega_{m,0} \approx 0.31$, $\Omega_{\Lambda,0} \approx 0.69$.</li>
+    </ul>
+    <div class="w-fig" data-widget="spectrum" data-steps data-marks="horizon:1,plateau:1,peaks:2" data-w="500" data-h="360"></div>
+  </div>
+  <aside class="notes">Where the halves meet: the CMB band crosses the supernova contours in the Ωm–ΩΛ plane (<a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/plane" target="_blank">Lecture 11</a>). A closed universe would make the spots look bigger (first peak at lower l).</aside>
+</section>
+
+<section id="quiz-cmb" data-text-size="0.95">
+  <p class="kicker">Think-Pair-Share · From an old exam</p>
+  <h2 style="margin-bottom: 0.15em;">True or false? Motivate your answer.</h2>
+  <p class="aside">Re-exam HT14, question 6 (three of its four statements). Think alone, discuss with your neighbour, then share. Click a statement to check.</p>
+  <div class="choices" style="margin-top: 12px;">
+    <details class="no">
+      <summary>The universe recombined when the average energy of a photon became less than the ionization energy of hydrogen.</summary>
+      <p><b>False.</b> That happened much earlier. With $\sim10^9$ photons per baryon, the high-energy tail keeps hydrogen ionized until $kT \approx 0.3$ eV, while the mean photon energy is $2.7\,kT \approx 0.9$ eV $\ll 13.6$ eV.</p>
+    </details>
+    <details class="yes">
+      <summary>The largest anisotropy component in the CMB is the dipole distortion, caused by our motion with respect to the CMB.</summary>
+      <p><b>True.</b> $\delta T/T \sim 10^{-3}$ (3.4 mK), from our speed of about 370 km/s; the intrinsic fluctuations are $\sim10^{-5}$.</p>
+    </details>
+    <details class="yes">
+      <summary>If the density of baryons would have been lower, recombination would have taken place later.</summary>
+      <p><b>True.</b> Lower $\eta$ means more photons per baryon: the tail of ionizing photons stays large down to a lower $T$, so recombination happens later.</p>
+    </details>
+  </div>
+  <aside class="notes">A real exam question: each statement needs a few sentences of motivation, not just T/F. Ask pairs to write the motivation down for one statement, as on the exam. The HT14 exam had the same format with the statements of CMB exercise 3. Left out: "helium (24.6 eV) recombined before hydrogen" (true), only mentioned in passing in Lecture 10.</aside>
+</section>
+
+<!-- ============ The early universe ============ -->
+
+<section id="map-early" data-text-size="1">
+  <h2>Topics from the second half of the course</h2>
+  <div class="flow">
+    <a class="right cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/baryons" target="_blank" style="grid-area: 1 / 1;"><strong>Luminous matter</strong><span class="d">Stars and gas: $\Omega_{\text{bary},0} \approx 0.048$; stars alone $0.003$</span></a>
+    <a class="right cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/rotation" target="_blank" style="grid-area: 1 / 2;"><strong>Evidence for dark matter</strong><span class="d">Rotation curves, clusters, lensing: far more mass than we see</span></a>
+    <a class="down cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/lcdm" target="_blank" style="grid-area: 1 / 3;"><strong>Cold dark matter</strong><span class="d">A new, slow particle, not yet detected: $\Omega_{m,0} \approx 0.31$</span></a>
+    <a class="left cat2" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/#/blackbody" target="_blank" style="grid-area: 2 / 3;"><strong>The CMB</strong><span class="d">A blackbody, $T_0 = 2.7255$ K, $T \propto 1/a$; $\eta = 6.1\times10^{-10}$</span></a>
+    <a class="left cat2" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/#/events" target="_blank" style="grid-area: 2 / 2;"><strong>Recombination and decoupling</strong><span class="d">Saha: recombination at $z \approx 1380$; $\Gamma = H$ at $z \approx 1090$</span></a>
+    <a class="down cat2" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/power" target="_blank" style="grid-area: 2 / 1;"><strong>CMB fluctuations</strong><span class="d">$\delta T/T \sim 10^{-5}$: Sachs–Wolfe plateau, acoustic peaks: flat</span></a>
+    <a class="right cat3 next" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/#/freeze-out" target="_blank" style="grid-area: 3 / 1;"><strong>Freeze-out</strong><span class="d fragment" data-fragment-index="1">$n_n/n_p$ freezes at $kT \approx 0.8$ MeV, $t \sim 1$ s</span></a>
+    <a class="right cat3 next" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/#/bottleneck" target="_blank" style="grid-area: 3 / 2;"><strong>Nucleosynthesis</strong><span class="d fragment" data-fragment-index="2">Deuterium bottleneck, $Y_p \approx 0.24$; D gives the same $\eta$ as the CMB</span></a>
+    <a class="cat3 next" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/13-inflation/#/problems" target="_blank" style="grid-area: 3 / 3;"><strong>Inflation</strong><span class="d fragment" data-fragment-index="3">Flat, uniform, no monopoles: $N \gtrsim 60$ e-foldings at $t \sim 10^{-36}$ s</span></a>
+  </div>
+  <p class="aside" style="margin-top: 0.9em;">Each box links to the slides where it was introduced.</p>
+  <aside class="notes">Third row: further back in time, to the first minutes (Lecture 12) and the first 10⁻³⁴ s (Lecture 13).</aside>
+</section>
+
+<section id="bbn" data-text-size="0.74">
+  <p class="kicker">Chapter 9 · <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/" target="_blank">Lecture 12</a></p>
+  <h2>Big Bang nucleosynthesis</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start; margin-top: 0.3em;">
+    <ul>
+      <li>Radiation era: $a \propto t^{1/2}$ and $T \propto 1/a$, so $T \propto t^{-1/2}$: $kT \sim 1$ MeV at $t \sim 1$ s.</li>
+      <li class="fragment">Neutrons and protons in equilibrium, $n_n/n_p = \exp(-Q_n/kT)$, until the neutrinos decouple at $kT \approx 0.8$ MeV: the ratio <strong>freezes</strong> at $\approx 0.2$, then neutrons decay.</li>
+      <li class="fragment"><strong>Deuterium bottleneck</strong>: D survives only below $kT_\text{nuc} \approx 66$ keV ($t \approx 200$ s), again because of the many photons per baryon. Then almost every neutron ends up in $^4$He: $Y_p \approx 0.24$.</li>
+      <li class="fragment">The deuterium abundance gives $\eta = 6.0\times10^{-10}$, as the CMB does: <strong>two independent measurements of the baryons</strong>. Lithium does not fit.</li>
+    </ul>
+    <div class="w-fig" data-widget="etaAbund" data-bands="Y:2 D:3 Li:3 cmb:3" data-steps data-w="440" data-h="440"></div>
+  </div>
+  <aside class="notes">Same reason twice: η ≈ 6 × 10⁻¹⁰ delays recombination (Lecture 10) and the deuterium bottleneck (Lecture 12). Kept off the slides: the general formula for the helium fraction and the neutron lifetime (problem set 6).</aside>
+</section>
+
+<section id="inflation" data-text-size="0.78">
+  <p class="kicker">Chapter 10 · <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/13-inflation/" target="_blank">Lecture 13</a></p>
+  <h2>Inflation</h2>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start; margin-top: 0.3em;">
+    <ul>
+      <li>Three puzzles of the Hot Big Bang: too <strong>flat</strong>, too <strong>uniform</strong> (CMB patches more than $1.1^\circ$ apart were never in contact), no <strong>monopoles</strong>.</li>
+      <li class="fragment">Inflation: near $t_i \sim 10^{-36}$ s, $H = H_i$ is nearly constant, so $a \propto e^{H_i t}$, for <span style="white-space: nowrap;">$N \gtrsim 60$ e-foldings</span>: $a$ grows by $e^N$.</li>
+      <li class="fragment">The horizon grows like $a$: the whole visible universe was in contact before inflation. The monopoles are diluted as $e^{-3N}$. Any curvature is stretched flat.</li>
+      <li class="fragment">An <strong>inflaton</strong> field rolls slowly down its potential, then <strong>reheats</strong> the universe. Its quantum fluctuations seed the CMB fluctuations and the galaxies.</li>
+    </ul>
+    <div class="w-fig" data-widget="zoom" data-cover data-w="480"></div>
+  </div>
+  <aside class="notes">Inflation and today's dark energy both behave like a cosmological constant (w ≈ −1), but at energy densities about 10¹⁰⁷ apart. Problem set 6 asks about the flatness problem: no more than this on the slide.</aside>
+</section>
+
+<section id="quiz-eta" data-text-size="1">
+  <p class="kicker">Think-Pair-Share</p>
+  <h2 style="margin-bottom: 0.15em;">Suppose the universe had more baryons per photon (a higher $\eta$). After nucleosynthesis, there would be…</h2>
+  <p class="aside">Think alone, discuss with your neighbour, then share. Click an option to check.</p>
+  <div class="choices" style="margin-top: 12px;">
+    <details class="no">
+      <summary>more deuterium <span>more baryons, more of everything</span></summary>
+      <p><b>No.</b> With more baryons around, deuterium meets more partners and is burned into helium more completely.</p>
+    </details>
+    <details class="yes">
+      <summary>less deuterium</summary>
+      <p><b>Yes.</b> D/H falls steeply with $\eta$: that is why deuterium is the best measure of the baryons. Fewer photons per baryon also open the bottleneck a little earlier.</p>
+    </details>
+    <details class="partly">
+      <summary>much more helium-4</summary>
+      <p><b>Only slightly more.</b> Almost all neutrons end up in $^4$He whatever $\eta$ is: $Y_p$ is set by $n_n/n_p$, which freezes out at $kT \approx 0.8$ MeV. A slightly earlier start means fewer neutrons have decayed.</p>
+    </details>
+    <details class="no">
+      <summary>no change: the photons set everything</summary>
+      <p><b>No.</b> The photons set <em>when</em> deuterium survives (the bottleneck), but the baryon density sets how fast the reactions run.</p>
+    </details>
+  </div>
+  <aside class="notes">Point back at the figure on the BBN slide: D/H falls by about a factor 30 between η = 1 and 10 × 10⁻¹⁰, Yp rises only from 0.23 to 0.25.
+    If time, a follow-up that links all three rows: why can't most dark matter be baryons in faint objects? BBN and the CMB both give Ωbary,0 ≈ 0.048 ≪ Ωm,0 ≈ 0.31, whatever form the baryons take.</aside>
+</section>
+
+<section id="second-half" data-text-size="1">
+  <h2>Topics from the second half of the course</h2>
+  <div class="flow">
+    <a class="right cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/baryons" target="_blank" style="grid-area: 1 / 1;"><strong>Luminous matter</strong><span class="d">Stars and gas: $\Omega_{\text{bary},0} \approx 0.048$; stars alone $0.003$</span></a>
+    <a class="right cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/rotation" target="_blank" style="grid-area: 1 / 2;"><strong>Evidence for dark matter</strong><span class="d">Rotation curves, clusters, lensing: far more mass than we see</span></a>
+    <a class="down cat1" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/09-dark-matter/#/lcdm" target="_blank" style="grid-area: 1 / 3;"><strong>Cold dark matter</strong><span class="d">A new, slow particle, not yet detected: $\Omega_{m,0} \approx 0.31$</span></a>
+    <a class="left cat2" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/#/blackbody" target="_blank" style="grid-area: 2 / 3;"><strong>The CMB</strong><span class="d">A blackbody, $T_0 = 2.7255$ K, $T \propto 1/a$; $\eta = 6.1\times10^{-10}$</span></a>
+    <a class="left cat2" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/10-cmb/#/events" target="_blank" style="grid-area: 2 / 2;"><strong>Recombination and decoupling</strong><span class="d">Saha: recombination at $z \approx 1380$; $\Gamma = H$ at $z \approx 1090$</span></a>
+    <a class="down cat2" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/power" target="_blank" style="grid-area: 2 / 1;"><strong>CMB fluctuations</strong><span class="d">$\delta T/T \sim 10^{-5}$: Sachs–Wolfe plateau, acoustic peaks: flat</span></a>
+    <a class="right cat3" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/#/freeze-out" target="_blank" style="grid-area: 3 / 1;"><strong>Freeze-out</strong><span class="d">$n_n/n_p$ freezes at $kT \approx 0.8$ MeV, $t \sim 1$ s</span></a>
+    <a class="right cat3" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/#/bottleneck" target="_blank" style="grid-area: 3 / 2;"><strong>Nucleosynthesis</strong><span class="d">Deuterium bottleneck, $Y_p \approx 0.24$; D gives the same $\eta$ as the CMB</span></a>
+    <a class="cat3" href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/13-inflation/#/problems" target="_blank" style="grid-area: 3 / 3;"><strong>Inflation</strong><span class="d">Flat, uniform, no monopoles: $N \gtrsim 60$ e-foldings at $t \sim 10^{-36}$ s</span></a>
+  </div>
+  <p class="aside" style="margin-top: 0.9em;">Each box links to the slides where it was introduced.</p>
+  <aside class="notes">The whole second half. Where the halves meet: the CMB (row 2) and the supernovae (first half, Parameters) cross in the Ωm–ΩΛ plane; BBN and the CMB give the same η; inflation explains why Ω0 ≈ 1. Break here.</aside>
+</section>
+
+<section id="exam" data-text-size="1">
+  <h2>The exam</h2>
+  <ul>
+    <li><strong>Tuesday 12 January 2027, 09:00–13:00.</strong> <strong class="c-hot">Registration is required.</strong></li>
+    <li>The written exam is 65% of the grade.</li>
+    <li>If needed, a re-exam on <strong>Tuesday 16 February 2027</strong>.</li>
+    <li>Old exams to practise with: <a href="https://canvas.su.se/courses/12102/modules/items/236845" target="_blank">exam HT14</a> and <a href="https://canvas.su.se/courses/12102/modules/items/236846" target="_blank">re-exam HT14</a> (Canvas).</li>
+    <li>Three kinds of questions: <strong>derive or show</strong>, <strong>explain in a few sentences</strong>, and <strong>true or false, with a motivation</strong>.</li>
+  </ul>
+</section>
+
+<!-- ============ Exam practice ============ -->
+
+<section id="short-answers" data-text-size="0.85">
+  <p class="kicker">Exam practice · Write, then give feedback</p>
+  <h2>Explain in a few sentences</h2>
+  <p class="aside">Many exam questions ask you to explain. Write your answer alone (5 min), then swap with your neighbour and give each other <strong>constructive feedback</strong>.</p>
+  <ol>
+    <li><strong>Exam HT14, question 5.</strong> A galaxy at redshift $z$ is at distance $d_p(t_0)$ today, yet $d_L = (1+z)\,d_p(t_0)$ is larger. Describe the two physical causes that make a galaxy in a flat expanding universe look fainter than at distance $d_p(t_0)$ in a static universe.</li>
+    <li class="fragment"><strong>Re-exam HT14, question 4.</strong> Describe one cosmological probe (a standard candle or a standard ruler): why it behaves like a "standard", and at least one drawback.</li>
+  </ol>
+  <p class="fragment"><strong>A good answer:</strong> the key idea in one sentence, the equation that backs it up, and no more.</p>
+  <p class="fragment"><strong>Constructive feedback:</strong> one thing that works well, one thing to improve, and a suggestion how. Be specific and kind.</p>
+  <aside class="notes">Feedback, not marks: practice for giving feedback on the literature presentations on Thursday and Friday. Ask one or two pairs to share the most useful feedback they got.
+    Q5: (1) each photon is redshifted, its energy falls by 1 + z; (2) the photons arrive less often, the time between them is stretched by 1 + z. Flux = L/(4π dp(t0)² (1+z)²), so dL = dp(t0)(1 + z). Common wrong answer: "the galaxy has moved away" (that is already in dp(t0)).
+    Re-exam Q4, e.g. type Ia supernovae: white dwarfs that explode near the Chandrasekhar mass, peak luminosity calibrated by the width of the light curve; drawbacks: dust, possible evolution with z, calibration through the distance ladder, rare. Or the sound horizon in the CMB (standard ruler, Lecture 11): set by physics at z ≈ 1090; drawback: needs a model of the early universe.</aside>
+</section>
+
+<section id="boards" data-text-size="1">
+  <p class="kicker">Two boards</p>
+  <h2>Two boards, the same problems</h2>
+  <ol>
+    <li class="fragment"><strong>Both groups solve problems 1–3.</strong> Everyone must be able to explain them: I pick who defends.</li>
+    <li class="fragment"><strong>Swap:</strong> half of each group moves to the other board and checks it against their own solution; the other half defends.</li>
+    <li class="fragment">Write it as on the exam: the <strong>starting equation</strong>, <strong>each step</strong>, the <strong>number with units</strong>, and <strong>one sentence</strong> on what it means.</li>
+  </ol>
+  <aside class="notes">As in Lecture 8. Timing: about 20 min to solve, 10 min to swap and defend. If time is short, problem 3 is for groups that finish early.</aside>
+</section>
+
+<section id="board-problems" data-text-size="0.85">
+  <p class="kicker">Two boards</p>
+  <h2>Problems from old exams and exercises</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; flex: none;">
+    <div>
+      <p><strong>Problem 1</strong> · Re-exam HT14, question 1</p>
+      <p>Matter, radiation and $\Lambda$ evolve at different rates with the expansion. What is the physical reason?</p>
+      <p>Place the radiation-, matter- and $\Lambda$-dominated epochs in time order, and find $a$ and $z$ at the two transitions, for $\Omega_{r,0} = 9.0\times10^{-5}$, $\Omega_{m,0} = 0.31$, $\Omega_{\Lambda,0} = 0.69$.</p>
+    </div>
+    <div>
+      <p><strong>Problem 2</strong> · CMB exercises, exercise 2</p>
+      <p>Suppose hydrogen had never recombined ($n_e = n_\text{bary}$). Show that photons and electrons would not have decoupled ($\Gamma = H$) until $z \approx 40$.</p>
+      <p class="aside">Matter-dominated; $n_{\text{bary},0} = 0.25$ m⁻³, <span style="white-space: nowrap;">$\sigma_e = 6.65\times10^{-29}$ m²</span>, $H_0 = 68$ km/s/Mpc, $\Omega_{m,0} = 0.31$.</p>
+    </div>
+  </div>
+  <p style="margin-top: 0.8em;"><strong>Problem 3</strong> · Dark matter exercises, exercise 2. The Coma cluster has $\sigma_r = 880$ km/s, $r_h \approx 1.5$ Mpc and <span style="white-space: nowrap;">$L_V = 5\times10^{12}\,L_{\odot,V}$</span>. Use $M = \langle v^2\rangle r_h/(\alpha G)$ with $\alpha = 0.45$ to find its mass and $M/L_V$. Stars: $2\times10^{13}\,M_\odot$, hot gas: $2\times10^{14}\,M_\odot$: what fraction is dark? Is a steady state reasonable (compare $r_h/\sigma_r$ with the age of the universe)?</p>
+  <aside class="notes">1: all components are diluted by the volume, a⁻³; radiation also loses energy per photon to redshift, one more 1/a (w = 1/3); Λ is the energy of empty space, constant (w = −1). Order: radiation, matter, Λ. a_rm = Ωr,0/Ωm,0 = 2.9 × 10⁻⁴, z_rm ≈ 3400; a_mΛ = (Ωm,0/ΩΛ,0)^(1/3) = 0.77, z_mΛ ≈ 0.31.
+    2: Γ = n_bary,0 σe c (1+z)³ ≈ 5.0 × 10⁻²¹ s⁻¹ (1+z)³; H = H0 √Ωm,0 (1+z)^(3/2) ≈ 1.23 × 10⁻¹⁸ s⁻¹ (1+z)^(3/2). Γ = H: (1+z)^(3/2) ≈ 246, 1 + z ≈ 39. Link: decoupling depends on recombination, not on equality.
+    3: ⟨v²⟩ = 3σr² (only the line-of-sight velocity is measured). M ≈ 3.6 × 10⁴⁵ kg ≈ 2 × 10¹⁵ M☉; M/L_V ≈ 400; stars ≈ 1%, gas ≈ 10%: about 88% dark. r_h/σr ≈ 1.7 Gyr ≈ 12% of the age: galaxies have crossed many times, a steady state is plausible.</aside>
+</section>
+
+<!-- ============ Wrap-up ============ -->
+
+<section id="confusions" data-text-size="1">
+  <h2>Common confusions</h2>
+  <ul>
+    <li class="fragment"><strong>Recombination $\ne$ decoupling $\ne$ last scattering</strong>: hydrogen forms ($z \approx 1380$), then photons stop scattering ($\Gamma = H$, $z \approx 1090$), and we see the last scattering surface.</li>
+    <li class="fragment"><strong>Decoupling $\ne$ radiation–matter equality</strong> ($z \approx 3400$): atomic physics against energy densities.</li>
+    <li class="fragment"><strong>Dark matter $\ne$ dark energy</strong>: one clumps and pulls ($w = 0$), the other is smooth and accelerates the expansion ($w \approx -1$).</li>
+    <li class="fragment"><strong>Dark matter $\ne$ the missing baryons</strong>: BBN and the CMB fix $\Omega_{\text{bary},0} \approx 0.048$.</li>
+    <li class="fragment"><strong>Inflation $\ne$ today's acceleration</strong>: both have $w \approx -1$, but $10^{-36}$ s against today, and $10^{107}$ times denser.</li>
+  </ul>
+  <aside class="notes">Each one in one sentence: ask the students to explain it to their neighbour.</aside>
+</section>
+
+<section id="before-next-time" data-text-size="1">
+  <h2>Before next time</h2>
+  <ul>
+    <li>Literature review <a href="https://canvas.su.se/courses/12102/modules/items/210476" target="_blank">presentations</a>: <strong>Thursday 17 December</strong>, 10:15–12:00, and <strong>Friday 18 December</strong>, 13:15–15:00</li>
+    <li><a href="https://canvas.su.se/courses/12102/modules/items/204295" target="_blank"><em>Problem set 6</em></a> is due <strong>Tuesday 22 December, 10:00</strong>, in Canvas</li>
+    <li>Register for the exam: <strong>Tuesday 12 January 2027</strong>, 09:00–13:00</li>
+  </ul>
+</section>
+
+</div></div>
+</body>
+</html>

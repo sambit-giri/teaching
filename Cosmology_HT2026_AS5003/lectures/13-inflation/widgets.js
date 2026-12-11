@@ -404,6 +404,7 @@ const widgets = {
 };
 
 for (const box of document.querySelectorAll(".w-fig[data-widget]")) {
+  if (!widgets[box.dataset.widget]) continue; // a figure of another lecture's widgets (Lecture 14 loads several)
   const section = box.closest("section");
   const inputs = [...section.querySelectorAll("[data-k]")];
   // the PDF shows the value in data-pdf (e.g. the solved case), the slides start from value
