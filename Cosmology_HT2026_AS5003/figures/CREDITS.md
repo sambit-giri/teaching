@@ -37,6 +37,7 @@ Most were taken from Sambit's Keynote decks (Lecture 1: `Lecture1_26Nov03.key`, 
 | `last-scattering-surface-cloud-half.jpg`, `last-scattering-surface-cmb-half.jpg` | The two halves of `last-scattering-surface-cloud.jpg`, cut apart to show one at a time (our adaptation) | NASA / WMAP Science Team (public domain) | free |
 | `planck-cmb-map.jpg` | All-sky CMB map, Planck | ESA and the Planck Collaboration, via Wikimedia Commons, *Cosmic Microwave Background (CMB).jpeg* (CC BY 4.0) | free |
 | `cmb-patch-cobe-wmap-planck.jpg` | The same 10° × 10° patch of the CMB seen by COBE, WMAP and Planck | NASA/JPL-Caltech/ESA, PIA16874 *The Universe Comes into Sharper Focus* | free |
+| `planck-cmb-patch-10deg.jpg` | The Planck panel of the image above, cropped (10° × 10° patch of the CMB) | NASA/JPL-Caltech/ESA, PIA16874 *The Universe Comes into Sharper Focus* | free |
 | `cmb-patch-cobe.jpg`, `cmb-patch-cobe-wmap.jpg` | The same, with the later panels blacked out (our adaptation, for step-by-step reveal) | NASA/JPL-Caltech/ESA, PIA16874 | free |
 | `frames-of-reference.png` | Two frames of reference in relative motion | Krea, Wikimedia Commons, *Frames of reference in relative motion.svg* (CC BY-SA 3.0) | credit |
 | `cinnamon-bun.jpg` | Swedish cinnamon bun | from the 2022 Keynote, source unknown (stock photo) | check |

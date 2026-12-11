@@ -18,12 +18,26 @@
 <script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
 <script type="module" src="widgets.js"></script>
 <style>
+  /* a term crossed out on a click: \htmlData{fragment-index=N}{\htmlClass{fragment cancel}{...}} */
+  .reveal .slides section .katex .fragment.cancel { opacity: 1; visibility: inherit; display: inline-block; position: relative; }
+  .reveal .katex .fragment.cancel::after { content: ""; position: absolute; inset: -2px -4px; opacity: 0; transition: opacity 0.3s;
+    background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--hot) calc(50% - 1.5px), var(--hot) calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+  .reveal .katex .fragment.cancel.visible::after { opacity: 1; }
+  /* the wish list before the inflation solution */
+  #wishlist table.wish { border-collapse: collapse; margin: 0.6em auto 0.8em; width: 100%; }
+  #wishlist table.wish th { text-align: left; color: var(--ink-soft); font-weight: 600; padding: 6px 16px; border-bottom: 2px solid var(--edge); }
+  #wishlist table.wish td { padding: 12px 16px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+  #wishlist table.wish td:first-child { font-weight: 700; white-space: nowrap; }
   /* the flatness table */
   #flatness table.flat { border-collapse: collapse; margin: 0.3em 0 0.5em; font-size: 0.95em; }
   #flatness table.flat td { padding: 4px 18px 4px 0; border-bottom: 1px solid var(--edge); }
   /* the force-unification diagram */
   #gut svg text { font-family: var(--f-ui); }
   /* the inflation timeline of the pairs question */
+  .timeline { position: relative; padding-top: 3.4em; margin: 0.2em 0 0.8em; }
+  .timeline .tmark { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 0.8em; line-height: 1.25; white-space: nowrap; }
+  .timeline .tmark::after { content: ""; display: block; width: 3px; height: 1.6em; margin: 4px auto -1.6em; background: var(--ink); }
+  .timeline .arrow { text-align: right; font: 600 18px var(--f-ui); color: var(--ink-soft); margin-top: 4px; }
   .epochs { display: grid; grid-template-columns: 1fr 1.3fr 1fr; margin: 0.5em 0 0.6em; font: 600 20px var(--f-ui); text-align: center; }
   .epochs div { padding: 10px 6px; border: 2px solid var(--edge); }
   .epochs div + div { border-left: none; }
@@ -55,18 +69,27 @@
       <p class="credit">Image credit: NASA</p>
     </figure>
     <figure>
-      <div class="w-fig" data-widget="history" data-n="65" data-w="520" data-h="395" style="align-self: start;"></div>
-      <p class="credit">The horizon during 65 e-foldings of inflation, and without inflation</p>
+      <div class="w-fig" data-widget="zoom" data-cover data-w="520" style="align-self: center;"></div>
+      <p class="credit">The history of the universe, with the first second zoomed in (time on a log scale)</p>
     </figure>
   </div>
 </section>
 
-<section id="admin">
+<section id="admin" data-text-size="1.15">
   <h2>Practical information</h2>
   <ul>
-    <li><strong>Home assignment:</strong> <a href="https://canvas.su.se/courses/12102/modules/items/204295" target="_blank"><em>Problem set 6</em></a> is due <strong>Tuesday 22 December, 10:00</strong>, in Canvas.</li>
-    <li><strong>Literature review:</strong> the <a href="https://canvas.su.se/courses/12102/modules/items/218964" target="_blank">written report</a> is due <strong>Tuesday 15 December</strong>; the <a href="https://canvas.su.se/courses/12102/modules/items/210476" target="_blank">presentations</a> are on <strong style="white-space: nowrap;">Thursday 17</strong> and <strong style="white-space: nowrap;">Friday 18 December</strong> (see the link for your day).</li>
-    <li><strong>Today:</strong> the final lecture with new content. Next lecture: exercises, catch-up and a course summary.</li>
+    <li><strong>Home assignment:</strong>
+      <ul class="sub">
+        <li><a href="https://canvas.su.se/courses/12102/modules/items/204295" target="_blank"><em>Problem set 6</em></a> is due <strong>Tuesday 22 December</strong>, 10:00, in Canvas.</li>
+      </ul>
+    </li>
+    <li><strong>Literature review:</strong>
+      <ul class="sub">
+        <li>The <a href="https://canvas.su.se/courses/12102/modules/items/218964" target="_blank">written report</a> is due <strong>Tuesday 15 December</strong>.</li>
+        <li>The <a href="https://canvas.su.se/courses/12102/modules/items/210476" target="_blank">presentations</a> are on <strong style="white-space: nowrap;">Thursday 17</strong> and <strong style="white-space: nowrap;">Friday 18 December</strong> (see the link for your day).</li>
+      </ul>
+    </li>
+    <li><strong>Next lecture:</strong> course summary and problem discussion, with exercises and an old exam.</li>
   </ul>
 </section>
 
@@ -77,57 +100,70 @@
     <li>At $t \approx 1$ s the neutrons and protons freeze out; neutron decay and the <strong>deuterium bottleneck</strong> delay fusion until $t \approx 3$ min.</li>
     <li>Then nearly all neutrons end up in $^4$He: a helium mass fraction $Y_p \approx 0.24$, with traces of D, $^3$He and <span style="white-space: nowrap;">$^7$Li</span>.</li>
     <li>The abundances depend on the baryon-to-photon ratio $\eta$: from deuterium, $\eta \approx 6\times10^{-10}$, the same as from the CMB peaks.</li>
-    <li>Our knowledge of the hot early universe reaches back to $t \approx 1$ s. Today: earlier still.</li>
+    <li>Our knowledge of the hot early universe reaches back to $t \approx 1$ s.<br><strong>Today:</strong> we will explore earlier still.</li>
   </ul>
   <aside class="notes">Ryden ch. 9. Keep it short. The PS6 question on the maximum helium mass fraction is theirs to do: no formula for Y_max here.</aside>
 </section>
 
-<section id="plan">
+<section id="plan" data-text-size="1.05">
   <h2>Today: inflation</h2>
   <ol>
-    <li>Three problems of the Hot Big Bang: <strong>flatness</strong>, <strong>horizon</strong>, <strong>monopoles</strong></li>
+    <li>Three problems of the Hot Big Bang:
+      <ul class="sub">
+        <li>the <strong>flatness</strong> problem</li>
+        <li>the <strong>horizon</strong> problem</li>
+        <li>the <strong>monopole</strong> problem</li>
+      </ul>
+    </li>
     <li>The <strong>inflation</strong> solution: a short burst of exponential expansion</li>
-    <li>The physics of inflation: the <strong>inflaton</strong> field</li>
     <li>Inflation and the <strong>fluctuations</strong> we see in the CMB</li>
   </ol>
 </section>
 
 <!-- ============ The problems ============ -->
 
-<section id="problems">
+<section id="problems" data-text-size="0.85">
   <p class="kicker">Three problems</p>
-  <h2>The universe is a bit too simple</h2>
-  <p>The Hot Big Bang works back to $t \approx 1$ s. But it leaves three puzzles:</p>
+  <h2>The universe is a bit too flat, homogeneous and isotropic!</h2>
+  <p>The Hot Big Bang works back to $t \approx 1$ s. But it leaves two puzzles:</p>
   <ul>
-    <li class="fragment"><strong>Flatness:</strong> the universe is nearly flat today, and was even flatter in the past.</li>
-    <li class="fragment"><strong>Horizon:</strong> the universe is nearly homogeneous and isotropic today, on scales that were never in causal contact, and was even more so in the past.</li>
-    <li class="fragment"><strong>Monopoles:</strong> the universe is apparently free of magnetic monopoles.</li>
+    <li class="fragment" data-fragment-index="1"><strong>Flatness problem:</strong> the universe is nearly flat today, and was even flatter in the past.</li>
+    <li class="fragment" data-fragment-index="2"><strong>Horizon problem:</strong> the universe is nearly homogeneous and isotropic today, on scales that were never in causal contact, and was even more so in the past.</li>
   </ul>
-  <p class="fragment callout inline">One idea solves all three: <strong>inflation</strong> (Alan Guth, 1981).</p>
-  <aside class="notes">Ryden ch. 10 introduction. The first two are the important ones; the monopole problem depends on Grand Unified Theories.</aside>
+  <p class="fragment" data-fragment-index="3">At $t \ll 1$ s, there is another puzzle raised by particle physics:</p>
+  <ul>
+    <li class="fragment" data-fragment-index="3"><strong>Monopole problem:</strong> particle theories of these early times predict many magnetic monopoles, but none has ever been observed.</li>
+  </ul>
+  <aside class="notes">Ryden ch. 10 introduction. Flatness and horizon are fine-tuning puzzles of the Hot Big Bang itself; the monopole problem is a clash with particle physics, and depends on Grand Unified Theories. Each gets its own slide next. Do not give the solution here: it comes after all three, on the "What would solve all three?" slide.</aside>
 </section>
 
-<section id="flatness" data-text-size="0.8">
+<section id="flatness" data-text-size="0.72">
   <p class="kicker">Three problems</p>
   <h2>The flatness problem</h2>
-  <p><a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/plane" target="_blank">The CMB and supernovae</a>, with other data:</p>
-  $$|1 - \Omega_0| \le 0.005$$
-  <p>No law of physics forbids $\Omega_0 = 10^{-6}$ or $10^{6}$. So why so close to 1?</p>
-  <div class="fragment">
-    <p>Back in time, in the Benchmark Model, $\Omega$ was even closer to 1:</p>
-    <table class="flat">
-      <tr><td>Radiation–matter equality</td><td>$a \approx 2.9\times10^{-4}$</td><td>$|1-\Omega| \le 2\times10^{-6}$</td></tr>
-      <tr><td>Nucleosynthesis</td><td>$t \approx 3$ min</td><td>$|1-\Omega| \le 7\times10^{-16}$</td></tr>
-      <tr><td>Planck time</td><td>$t \approx 5\times10^{-44}$ s</td><td>$|1-\Omega| \le 2\times10^{-62}$</td></tr>
-    </table>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <p><a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/plane" target="_blank">The CMB and supernovae</a>, with other data:</p>
+      $$|1 - \Omega_0| \le 0.005$$
+      <p>Nothing in the Hot Big Bang forces $\Omega_0$ this close to 1. So why?</p>
+      <div class="fragment" data-fragment-index="1">
+        <p>The Friedmann equation can be written as</p>
+        $$|1 - \Omega(t)| = \frac{c^2}{R_0^2\,a(t)^2H(t)^2} \htmlData{fragment-index=2}{\htmlClass{fragment}{= \frac{|1 - \Omega_0|\,H_0^2}{a(t)^2H(t)^2}}}$$
+      </div>
+      <div class="fragment" data-fragment-index="3">
+        <p><strong>How much flatter in the past?</strong> In the Benchmark Model:</p>
+        <table class="flat">
+          <tr><td>Radiation–matter equality</td><td>$a \approx 2.9\times10^{-4}$</td><td>$|1-\Omega| \le 2\times10^{-6}$</td></tr>
+          <tr><td>Nucleosynthesis</td><td>$t \approx 3$ min</td><td>$|1-\Omega| \le 7\times10^{-16}$</td></tr>
+          <tr><td>Planck time</td><td>$t \approx 5\times10^{-44}$ s</td><td>$|1-\Omega| \le 2\times10^{-62}$</td></tr>
+        </table>
+      </div>
+      <p class="fragment callout inline" data-fragment-index="4">A <strong>fine-tuned</strong> start, which the Hot Big Bang cannot explain.</p>
+    </div>
+    <div class="w-fig" data-widget="plane" data-w="400" data-h="430"></div>
   </div>
-  <ul>
-    <li class="fragment">Like changing the mass of the Sun by a twentieth of an electron</li>
-    <li class="fragment">A part per million at nucleosynthesis instead: a Big Crunch or a Big Chill within a few decades. No galaxies, no cosmologists.</li>
-  </ul>
-  <p class="fragment aside">How $|1-\Omega|$ changes with time: <strong>Problem set 6</strong>.</p>
-  <aside class="notes">Ryden §10.1, eqs. 10.3 and 10.9–10.11. The constraint |1 − Ω0| ≤ 0.005 implies R0 ≥ 14 c/H0.
-    Problem set 6, question 2, asks them to derive the relation behind these numbers and to explain how flatness evolves: do not derive it here, and do not explain why the deviation grows. If asked: "that is the problem set".
+  <aside class="notes">Ryden §10.1, eqs. 10.3 and 10.9–10.11. The figure: Lecture 11's Ωm,0–ΩΛ,0 plane, supernovae (blue) and CMB peaks (red) crossing on the flat line. The constraint |1 − Ω0| ≤ 0.005 implies R0 ≥ 14 c/H0.
+    Problem set 6, question 2, asks them to derive this relation and to explain how flatness evolves: show the equation, but do not derive it and do not explain why |1 − Ω| grows. Scale the constraint back to the times in the table. If asked: "that is the problem set".
+    For scale: at the Planck time, like changing the mass of the Sun by a twentieth of an electron. A part per million at nucleosynthesis instead: a Big Crunch or a Big Chill within a few decades.
     The point of the slide: either an extremely fine-tuned start, or a physical mechanism that flattened the universe early on.</aside>
 </section>
 
@@ -146,102 +182,217 @@
       <p class="fragment callout inline" data-fragment-index="3">How did they agree, with no time to exchange heat or signals?</p>
     </div>
     <figure style="margin: 0;">
-      <div class="w-fig" data-widget="patches" data-steps data-w="540" data-h="330"></div>
-      <p class="credit">A CMB-like patch of sky, 30° across (illustration, colours exaggerated)</p>
+      <div class="w-fig" data-widget="patches" data-img="../../figures/planck-cmb-patch-10deg.jpg" data-alt="A 10 by 10 degree patch of the CMB seen by Planck" data-deg="10" data-steps data-w="420" data-h="420"></div>
+      <p class="credit">A 10° × 10° patch of the CMB seen by Planck. NASA/JPL-Caltech/ESA</p>
     </figure>
   </div>
   <aside class="notes">Ryden §10.2, Eq. 10.13 (with dA = 12.8 Mpc; we used 12.7 Mpc in Lecture 11). Antipodal points on the last scattering surface are 1.96 dhor(t0) apart today: far outside each other's horizon.
     Ryden's potluck analogy: invite 40 000 people, all bring potato salad: they must have been in contact ("Psst... let's all be at 2.7255 K. Pass it on.").
-    The circles appear on the first click: each is about one horizon across at last scattering.</aside>
+    The map: the Planck panel of NASA/JPL PIA16874 (the same patch seen by COBE, WMAP and Planck, Lecture 10). The circles appear on the first click: each is about one horizon across at last scattering, about 90 of them in this 10° patch.</aside>
 </section>
 
 <section id="gut" data-text-size="0.8">
   <p class="kicker">Three problems</p>
   <h2>Unifying the forces</h2>
-  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 24px; align-items: center;">
+    <div>
+    <p>The <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/#/forces" target="_blank">four forces of nature</a> from the previous lecture: at high enough energy, they merge.</p>
     <ul>
-      <li><strong>Electroweak</strong> unification (Weinberg, Salam, Glashow): above $E_\text{ew} \sim 1$ TeV the electromagnetic and weak forces are one
-        <ul class="sub"><li>$T \sim 10^{16}$ K, $t \sim 10^{-12}$ s</li></ul></li>
-      <li class="fragment">A <strong>Grand Unified Theory</strong> (GUT): the strong and electroweak forces united above $E_\text{GUT} \sim 10^{12}$ TeV
-        <ul class="sub"><li>$T_\text{GUT} \sim 10^{28}$ K, $t_\text{GUT} \sim 10^{-36}$ s</li></ul></li>
-      <li class="fragment">With gravity: a "theory of everything" near the Planck energy, $\sim 10^{16}$ TeV, $t \sim 10^{-43}$ s</li>
+      <li class="fragment" data-fragment-index="1"><strong>Electroweak</strong> unification (Weinberg, Salam, Glashow): above $E_\text{ew} \sim 1$ TeV the electromagnetic and weak forces are one</li>
+      <li class="fragment" data-fragment-index="2">A <strong>Grand Unified Theory</strong> (GUT): the strong and electroweak forces united above $E_\text{GUT} \sim 10^{12}$ TeV</li>
+      <li class="fragment" data-fragment-index="3">With gravity: a "theory of everything" near the Planck energy, $\sim 10^{16}$ TeV</li>
     </ul>
-    <svg viewBox="0 0 580 330" style="width: 580px; height: auto;" aria-label="Force unification: the electromagnetic and weak forces join at 1 TeV, the electroweak and strong forces at 10^12 TeV, and gravity perhaps at 10^16 TeV">
-      <g style="fill: none; stroke-width: 3.5;">
-        <path d="M 70 70 C 110 60, 140 40, 200 40 L 470 40" style="stroke: var(--ink);"/>
-        <path d="M 200 95 L 470 95" style="stroke: var(--hot);"/>
-        <path d="M 120 120 C 150 120, 170 98, 200 95" style="stroke: var(--hot);"/>
-        <path d="M 120 120 C 150 120, 170 140, 200 150 L 380 150 C 400 150, 410 140, 430 140 L 470 140" style="stroke: var(--violet);"/>
-        <path d="M 380 150 C 400 150, 410 165, 430 185 L 470 185" style="stroke: var(--accent);"/>
-        <path d="M 70 70 C 90 80, 100 120, 120 120" style="stroke: var(--ink-soft); stroke-dasharray: 5 5;"/>
-      </g>
-      <g style="font: 700 18px var(--f-ui);">
-        <text x="478" y="46" style="fill: var(--ink);">gravity</text>
-        <text x="478" y="101" style="fill: var(--hot);">strong</text>
-        <text x="478" y="146" style="fill: var(--violet);">weak</text>
-        <text x="478" y="191" style="fill: var(--accent);">electro-</text>
-        <text x="478" y="211" style="fill: var(--accent);">magnetic</text>
-      </g>
-      <g style="font: 600 18px var(--f-ui); fill: var(--ink-soft);">
-        <text x="62" y="56" text-anchor="middle">TOE ?</text>
-        <text x="112" y="146" text-anchor="middle">GUT</text>
-        <text x="370" y="176" text-anchor="end">electroweak</text>
-        <line x1="40" y1="236" x2="575" y2="236" style="stroke: var(--edge); stroke-width: 1.5;"/>
-        <text x="478" y="262">E (TeV)</text><text x="478" y="288">T (K)</text><text x="478" y="314">t (s)</text>
-        <text x="70" y="262" text-anchor="middle">10¹⁶</text><text x="70" y="288" text-anchor="middle">10³²</text><text x="70" y="314" text-anchor="middle">10⁻⁴³</text>
-        <text x="130" y="262" text-anchor="middle">10¹²</text><text x="130" y="288" text-anchor="middle">10²⁸</text><text x="130" y="314" text-anchor="middle">10⁻³⁶</text>
-        <text x="380" y="262" text-anchor="middle">1</text><text x="380" y="288" text-anchor="middle">10¹⁶</text><text x="380" y="314" text-anchor="middle">10⁻¹²</text>
-        <text x="250" y="288" text-anchor="middle" style="font-size: 15px;">time →</text>
-      </g>
-    </svg>
+    </div>
+    <div class="w-fig" data-widget="unify" data-steps data-w="660"></div>
   </div>
-  <aside class="notes">Ryden §10.3 and Fig. 10.2 (redrawn). The electroweak theory was confirmed experimentally (Nobel Prize 1979); a GUT is not yet established, and the TOE is a hope. The horizontal axis is not to scale.</aside>
+  <aside class="notes">Ryden §10.3 and Fig. 10.2 (redrawn). The electroweak theory was confirmed experimentally (Nobel Prize 1979); a GUT is not yet established, and the TOE is a hope. The horizontal axis is not to scale. Colours as on the four-forces slide of Lecture 12 (gravity violet, weak green, electromagnetic gold, strong pink); grey: a unified force.</aside>
 </section>
 
-<section id="monopoles" data-text-size="0.8">
+<section id="monopoles" data-text-size="0.85">
   <p class="kicker">Three problems</p>
   <h2>The monopole problem</h2>
-  <ul>
-    <li>The GUT <strong>phase transition</strong> at $t_\text{GUT}$ breaks a symmetry, as water does when it freezes
-      <ul class="sub"><li>Ice crystals start in many places, with their axes misaligned: <strong>defects</strong> where they meet</li></ul></li>
-    <li class="fragment">GUTs predict point-like defects: <strong>magnetic monopoles</strong>, a lone north or south pole
-      <ul class="sub"><li>$m_M c^2 \sim 10^{12}$ TeV: a nanogram, like a bacterium</li>
-        <li>About one per horizon volume: $n_M \sim 1/(2ct_\text{GUT})^3 \sim 10^{82}$ m$^{-3}$</li></ul></li>
-    <li class="fragment">Massive, so $\varepsilon_M \propto a^{-3}$, while radiation falls as $a^{-4}$
-      <ul class="sub"><li>Monopoles would dominate the universe by $t \sim 10^{-16}$ s</li></ul></li>
-    <li class="fragment">Observed: none. $n_{M,0} &lt; 10^{-29}\,n_{\text{bary},0}$, so $\Omega_{M,0} &lt; 5\times10^{-16}$</li>
-  </ul>
-  <p class="fragment callout inline">Where have all the monopoles gone?</p>
-  <aside class="notes">Ryden §10.3, eqs. 10.14–10.16. Other phase transitions give domain walls (2D) or cosmic strings (1D). Some GUTs make no monopoles, so this problem is weaker than the other two; Guth introduced inflation to solve all three.</aside>
+  <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
+    <div>
+      <ul>
+        <li>Grand Unified Theories predict many <strong>magnetic monopoles</strong>: a lone north or south pole, made at <span style="white-space: nowrap;">$t_\text{GUT} \approx 10^{-36}$ s</span>.</li>
+        <li class="fragment" data-fragment-index="1">Enough of them to <strong>dominate</strong> the energy density of the universe.</li>
+        <li class="fragment" data-fragment-index="2">None has ever been observed.</li>
+      </ul>
+      <p class="fragment callout inline" data-fragment-index="2">If they existed in the early universe, where did they go?</p>
+    </div>
+    <svg viewBox="0 0 470 430" style="width: 460px; height: auto;" aria-label="Top: electric charges, plus and minus, with electric field lines going out and in: they exist. Bottom: magnetic monopoles, a lone north and a lone south pole, with magnetic field lines going out and in: never seen.">
+        <text x="10" y="26" style="fill: var(--ink); font: 700 19px var(--f-ui);">Electric charges: <tspan style="fill: var(--good);">exist</tspan></text>
+        <text x="20" y="62" style="fill: var(--ink-soft); font: 700 20px var(--f-ui); font-style: italic;">E</text>
+        <g style="stroke: var(--ink-soft); stroke-width: 1.6;">
+          <line x1="160.0" y1="125.0" x2="202.0" y2="125.0"/>
+          <path d="M 187.0 125.0 L 175.0 130.0 L 175.0 120.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="156.0" y1="140.0" x2="192.4" y2="161.0"/>
+          <path d="M 179.4 153.5 L 166.5 151.8 L 171.5 143.2 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="145.0" y1="151.0" x2="166.0" y2="187.4"/>
+          <path d="M 158.5 174.4 L 148.2 166.5 L 156.8 161.5 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="130.0" y1="155.0" x2="130.0" y2="197.0"/>
+          <path d="M 130.0 182.0 L 125.0 170.0 L 135.0 170.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="115.0" y1="151.0" x2="94.0" y2="187.4"/>
+          <path d="M 101.5 174.4 L 103.2 161.5 L 111.8 166.5 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="104.0" y1="140.0" x2="67.6" y2="161.0"/>
+          <path d="M 80.6 153.5 L 88.5 143.2 L 93.5 151.8 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="100.0" y1="125.0" x2="58.0" y2="125.0"/>
+          <path d="M 73.0 125.0 L 85.0 120.0 L 85.0 130.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="104.0" y1="110.0" x2="67.6" y2="89.0"/>
+          <path d="M 80.6 96.5 L 93.5 98.2 L 88.5 106.8 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="115.0" y1="99.0" x2="94.0" y2="62.6"/>
+          <path d="M 101.5 75.6 L 111.8 83.5 L 103.2 88.5 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="130.0" y1="95.0" x2="130.0" y2="53.0"/>
+          <path d="M 130.0 68.0 L 135.0 80.0 L 125.0 80.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="145.0" y1="99.0" x2="166.0" y2="62.6"/>
+          <path d="M 158.5 75.6 L 156.8 88.5 L 148.2 83.5 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="156.0" y1="110.0" x2="192.4" y2="89.0"/>
+          <path d="M 179.4 96.5 L 171.5 106.8 L 166.5 98.2 Z" style="fill: var(--ink-soft); stroke: none;"/>
+        </g>
+        <circle cx="130" cy="125" r="24" style="fill: var(--hot);"/>
+        <text x="130" y="133" text-anchor="middle" style="fill: #fff; font: 700 22px var(--f-ui);">+</text>
+        <g style="stroke: var(--ink-soft); stroke-width: 1.6;">
+          <line x1="370.0" y1="125.0" x2="412.0" y2="125.0"/>
+          <path d="M 385.0 125.0 L 397.0 130.0 L 397.0 120.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="366.0" y1="140.0" x2="402.4" y2="161.0"/>
+          <path d="M 379.0 147.5 L 386.9 157.8 L 391.9 149.2 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="355.0" y1="151.0" x2="376.0" y2="187.4"/>
+          <path d="M 362.5 164.0 L 364.2 176.9 L 372.8 171.9 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="340.0" y1="155.0" x2="340.0" y2="197.0"/>
+          <path d="M 340.0 170.0 L 335.0 182.0 L 345.0 182.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="325.0" y1="151.0" x2="304.0" y2="187.4"/>
+          <path d="M 317.5 164.0 L 307.2 171.9 L 315.8 176.9 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="314.0" y1="140.0" x2="277.6" y2="161.0"/>
+          <path d="M 301.0 147.5 L 288.1 149.2 L 293.1 157.8 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="310.0" y1="125.0" x2="268.0" y2="125.0"/>
+          <path d="M 295.0 125.0 L 283.0 120.0 L 283.0 130.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="314.0" y1="110.0" x2="277.6" y2="89.0"/>
+          <path d="M 301.0 102.5 L 293.1 92.2 L 288.1 100.8 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="325.0" y1="99.0" x2="304.0" y2="62.6"/>
+          <path d="M 317.5 86.0 L 315.8 73.1 L 307.2 78.1 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="340.0" y1="95.0" x2="340.0" y2="53.0"/>
+          <path d="M 340.0 80.0 L 345.0 68.0 L 335.0 68.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="355.0" y1="99.0" x2="376.0" y2="62.6"/>
+          <path d="M 362.5 86.0 L 372.8 78.1 L 364.2 73.1 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="366.0" y1="110.0" x2="402.4" y2="89.0"/>
+          <path d="M 379.0 102.5 L 391.9 100.8 L 386.9 92.2 Z" style="fill: var(--ink-soft); stroke: none;"/>
+        </g>
+        <circle cx="340" cy="125" r="24" style="fill: var(--cool);"/>
+        <text x="340" y="133" text-anchor="middle" style="fill: #fff; font: 700 22px var(--f-ui);">−</text>
+        <text x="10" y="238" style="fill: var(--ink); font: 700 19px var(--f-ui);">Magnetic monopoles: <tspan style="fill: var(--hot);">never seen</tspan></text>
+        <text x="20" y="274" style="fill: var(--ink-soft); font: 700 20px var(--f-ui); font-style: italic;">B</text>
+        <g style="stroke: var(--ink-soft); stroke-width: 1.6;">
+          <line x1="160.0" y1="337.0" x2="202.0" y2="337.0"/>
+          <path d="M 187.0 337.0 L 175.0 342.0 L 175.0 332.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="156.0" y1="352.0" x2="192.4" y2="373.0"/>
+          <path d="M 179.4 365.5 L 166.5 363.8 L 171.5 355.2 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="145.0" y1="363.0" x2="166.0" y2="399.4"/>
+          <path d="M 158.5 386.4 L 148.2 378.5 L 156.8 373.5 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="130.0" y1="367.0" x2="130.0" y2="409.0"/>
+          <path d="M 130.0 394.0 L 125.0 382.0 L 135.0 382.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="115.0" y1="363.0" x2="94.0" y2="399.4"/>
+          <path d="M 101.5 386.4 L 103.2 373.5 L 111.8 378.5 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="104.0" y1="352.0" x2="67.6" y2="373.0"/>
+          <path d="M 80.6 365.5 L 88.5 355.2 L 93.5 363.8 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="100.0" y1="337.0" x2="58.0" y2="337.0"/>
+          <path d="M 73.0 337.0 L 85.0 332.0 L 85.0 342.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="104.0" y1="322.0" x2="67.6" y2="301.0"/>
+          <path d="M 80.6 308.5 L 93.5 310.2 L 88.5 318.8 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="115.0" y1="311.0" x2="94.0" y2="274.6"/>
+          <path d="M 101.5 287.6 L 111.8 295.5 L 103.2 300.5 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="130.0" y1="307.0" x2="130.0" y2="265.0"/>
+          <path d="M 130.0 280.0 L 135.0 292.0 L 125.0 292.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="145.0" y1="311.0" x2="166.0" y2="274.6"/>
+          <path d="M 158.5 287.6 L 156.8 300.5 L 148.2 295.5 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="156.0" y1="322.0" x2="192.4" y2="301.0"/>
+          <path d="M 179.4 308.5 L 171.5 318.8 L 166.5 310.2 Z" style="fill: var(--ink-soft); stroke: none;"/>
+        </g>
+        <circle cx="130" cy="337" r="24" style="fill: var(--hot);"/>
+        <text x="130" y="345" text-anchor="middle" style="fill: #fff; font: 700 22px var(--f-ui);">N</text>
+        <g style="stroke: var(--ink-soft); stroke-width: 1.6;">
+          <line x1="370.0" y1="337.0" x2="412.0" y2="337.0"/>
+          <path d="M 385.0 337.0 L 397.0 342.0 L 397.0 332.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="366.0" y1="352.0" x2="402.4" y2="373.0"/>
+          <path d="M 379.0 359.5 L 386.9 369.8 L 391.9 361.2 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="355.0" y1="363.0" x2="376.0" y2="399.4"/>
+          <path d="M 362.5 376.0 L 364.2 388.9 L 372.8 383.9 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="340.0" y1="367.0" x2="340.0" y2="409.0"/>
+          <path d="M 340.0 382.0 L 335.0 394.0 L 345.0 394.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="325.0" y1="363.0" x2="304.0" y2="399.4"/>
+          <path d="M 317.5 376.0 L 307.2 383.9 L 315.8 388.9 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="314.0" y1="352.0" x2="277.6" y2="373.0"/>
+          <path d="M 301.0 359.5 L 288.1 361.2 L 293.1 369.8 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="310.0" y1="337.0" x2="268.0" y2="337.0"/>
+          <path d="M 295.0 337.0 L 283.0 332.0 L 283.0 342.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="314.0" y1="322.0" x2="277.6" y2="301.0"/>
+          <path d="M 301.0 314.5 L 293.1 304.2 L 288.1 312.8 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="325.0" y1="311.0" x2="304.0" y2="274.6"/>
+          <path d="M 317.5 298.0 L 315.8 285.1 L 307.2 290.1 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="340.0" y1="307.0" x2="340.0" y2="265.0"/>
+          <path d="M 340.0 292.0 L 345.0 280.0 L 335.0 280.0 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="355.0" y1="311.0" x2="376.0" y2="274.6"/>
+          <path d="M 362.5 298.0 L 372.8 290.1 L 364.2 285.1 Z" style="fill: var(--ink-soft); stroke: none;"/>
+          <line x1="366.0" y1="322.0" x2="402.4" y2="301.0"/>
+          <path d="M 379.0 314.5 L 391.9 312.8 L 386.9 304.2 Z" style="fill: var(--ink-soft); stroke: none;"/>
+        </g>
+        <circle cx="340" cy="337" r="24" style="fill: var(--cool);"/>
+        <text x="340" y="345" text-anchor="middle" style="fill: #fff; font: 700 22px var(--f-ui);">S</text>
+      </svg>
+  </div>
+  <aside class="notes">Ryden §10.3, eqs. 10.14–10.16 (details for questions, not on the slide). The GUT phase transition breaks a symmetry, like water freezing into ice crystals with misaligned axes; GUTs predict point-like defects where the regions meet: magnetic monopoles. Mass m_M c² ~ 10¹² TeV (about a nanogram), about one per horizon volume: n_M ~ 1/(2ct_GUT)³ ~ 10⁸² m⁻³. Massive, so ε_M ∝ a⁻³ while radiation falls as a⁻⁴: monopoles would dominate by t ~ 10⁻¹⁶ s. Observed: n_M,0 &lt; 10⁻²⁹ n_bary,0, so Ω_M,0 &lt; 5×10⁻¹⁶. If asked "could they pair into dipoles as it cooled?": a bound monopole–antimonopole pair annihilates into radiation, which would solve the problem, but they rarely meet. They start about a horizon distance apart, are heavy and slow, and expansion pulls them apart faster than they drift together; annihilation freezes out early (rate below H, like the n–p freeze-out of lecture 12). Preskill (1979, Phys. Rev. Lett. 43, 1365) computed it: far too many survive. In one line: they would annihilate if they met, but they are too rare and too heavy to find each other.
+    The figure: electric charges have field lines starting or ending on them; a magnet always has both poles (cut a bar magnet and you get two magnets), so no lone N or S has been seen. Some GUTs make no monopoles, so this problem is weaker than the other two; Guth introduced inflation to solve all three.</aside>
 </section>
 
 <!-- ============ The inflation solution ============ -->
 
-<section id="inflation" data-text-size="0.8">
+<section id="wishlist" data-text-size="0.9">
+  <p class="kicker">The inflation solution</p>
+  <h2>What would solve all three?</h2>
+  <table class="wish">
+    <tr><th></th><th>The problem</th><th class="fragment" data-fragment-index="1">What we would need</th></tr>
+    <tr><td>Flatness</td><td>$\Omega$ was within $10^{-62}$ of 1</td><td class="fragment" data-fragment-index="1">something that drives $\Omega$ towards 1</td></tr>
+    <tr><td>Horizon</td><td>40 000 patches agree, never in contact</td><td class="fragment" data-fragment-index="2">the whole observable universe came from one small, connected patch</td></tr>
+    <tr><td>Monopoles</td><td>many made, none seen</td><td class="fragment" data-fragment-index="3">something that dilutes them away</td></tr>
+  </table>
+  <p class="fragment callout inline" data-fragment-index="4">One idea to solve them all:<br>a brief burst of <strong>very fast, accelerating expansion</strong>, right after <span style="white-space: nowrap;">$t_\text{GUT}$.</span><br>This is <strong>inflation</strong> (Alan Guth, 1981).</p>
+  <aside class="notes">A bridge: turn each problem into a wish, then show that one idea grants all three. Do not explain here why accelerated expansion drives Ω to 1: that is Problem set 6, question 2(c) (and the "flatness solved" slide later).
+    Story for the box: Alan Guth's notebook, 7 December 1979, headed "SPECTACULAR REALIZATION": a period of exponential expansion solves the flatness problem. He was trying to get rid of monopoles; the flatness and horizon fixes came as a bonus. Published 1981 (Phys. Rev. D 23, 347).</aside>
+</section>
+
+<section id="inflation" data-text-size="0.72">
   <p class="kicker">The inflation solution</p>
   <h2>Inflation: accelerated expansion, early on</h2>
   <p><strong>Inflation:</strong> a period in the early universe when $\ddot a > 0$. The <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/04-friedmann/" target="_blank">acceleration equation</a>:</p>
   $$\frac{\ddot a}{a} = -\frac{4\pi G}{3c^2}\,(\varepsilon + 3P) > 0 \quad\Longleftrightarrow\quad w &lt; -\tfrac{1}{3}$$
   <ul>
-    <li class="fragment">Simplest: a temporary cosmological constant $\Lambda_i$, with a constant Hubble parameter
-      $$H_i = \left(\frac{\Lambda_i}{3}\right)^{1/2}, \qquad a(t) \propto e^{H_i t}$$</li>
-    <li class="fragment">One model: inflation starts near $t_i \approx t_\text{GUT} \approx 10^{-36}$ s, with $H_i \approx 1/t_i \approx 10^{36}$ s$^{-1}$
-      <ul class="sub"><li>$\varepsilon_{\Lambda_i} \sim 10^{105}$ TeV m$^{-3}$, today $\varepsilon_{\Lambda,0} \approx 0.0034$ TeV m$^{-3}$: 107 orders of magnitude more</li></ul></li>
+    <li class="fragment" data-fragment-index="1">Simplest: $w = -1$, a temporary <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/04-friedmann/" target="_blank">cosmological constant</a> $\Lambda_i$, like today's dark energy. In the Friedmann equation,
+      $$H_i^2 = \htmlData{fragment-index=2}{\htmlClass{fragment cancel}{\frac{8\pi G}{3c^2}\,\varepsilon}} \htmlData{fragment-index=2}{\htmlClass{fragment cancel}{- \frac{\kappa c^2}{R_0^2\,a^2}}} + \frac{\Lambda_i}{3} \htmlData{fragment-index=2}{\htmlClass{fragment}{\;\Longrightarrow\; H_i = \left(\frac{\Lambda_i}{3}\right)^{1/2}}}$$
+      <span class="fragment" data-fragment-index="2">$\Lambda_i$ dominates. $H_i$ is constant, so $a(t) \propto e^{H_i t}$.</span></li>
+    <li class="fragment" data-fragment-index="3">Real models are more complex, but share this: a nearly constant $H$.<br>One example: inflation starts near $t_i \approx t_\text{GUT} \approx 10^{-36}$ s, with $H_i \approx 1/t_i \approx 10^{36}$ s$^{-1}$</li>
+    <li class="fragment" data-fragment-index="4">Its energy density is then the <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/04-friedmann/" target="_blank">critical density</a>: $\;\varepsilon_{\Lambda_i} \approx \dfrac{3c^2H_i^2}{8\pi G} \sim 10^{105}$ TeV m$^{-3}$
+      <ul class="sub">
+        <li>Today's dark energy: $\;\varepsilon_{\Lambda,0} = \Omega_{\Lambda,0}\,\varepsilon_{c,0} \approx 0.7 \times 0.0049 \approx 0.0034$ TeV m$^{-3}$</li>
+        <li>Inflation: about $10^{107}$ times denser</li>
+      </ul></li>
   </ul>
-  <aside class="notes">Ryden §10.4, eqs. 10.17–10.20 and 10.24. Same as today's dark energy in kind (w = −1), but vastly larger, and temporary.</aside>
+  <aside class="notes">Ryden §10.4, eqs. 10.17–10.20 and 10.24. The numbers: 3c²H_i²/(8πG) with H_i = 10³⁶ s⁻¹ is 1.6×10⁹⁸ J m⁻³ ≈ 10¹⁰⁵ TeV m⁻³ (1 TeV = 1.6×10⁻⁷ J). Today ε_c,0 = 4870 MeV m⁻³ (lecture 4), times Ω_Λ,0 ≈ 0.7. Ratio 3×10¹⁰⁷. Same as today's dark energy in kind (w = −1), but vastly larger, and temporary.</aside>
 </section>
 
-<section id="scale-pairs" data-text-size="0.85">
-  <p class="kicker">Try in pairs</p>
+<section id="scale-pairs" data-text-size="0.8">
+  <p class="kicker">Think, pair, share</p>
   <h2>The scale factor through inflation</h2>
-  <div class="epochs"><div>Radiation dominated</div><div class="mid">Cosmological constant, Hubble parameter $H_i$</div><div>Radiation dominated</div></div>
-  <p>Inflation starts at $t_i$, with $a(t_i) = a_i$, and ends at $t_f$, with $a(t_f) = a_f$.</p>
-  <p>Write $a(t)$ for $t &lt; t_i$, $t_i &lt; t &lt; t_f$ and $t &gt; t_f$, in terms of $t_i$, $t_f$, $a_i$ and $H_i$.</p>
-  <div class="fragment">
-    $$a(t) = \begin{cases} a_i\,(t/t_i)^{1/2} & t &lt; t_i \\ a_i\,e^{H_i(t - t_i)} & t_i &lt; t &lt; t_f \\ a_i\,e^{H_i(t_f - t_i)}\,(t/t_f)^{1/2} & t &gt; t_f \end{cases}$$
+  <div class="timeline">
+    <div class="tmark fragment" data-fragment-index="1" style="left: 30.3%;">Inflation starts at<br>$t = t_i$, $\;a(t_i) = a_i$</div>
+    <div class="tmark fragment" data-fragment-index="2" style="left: 69.7%;">Inflation ends at<br>$t = t_f$, $\;a(t_f) = a_f$</div>
+    <div class="epochs"><div>Radiation dominated</div><div class="mid">Cosmological constant, Hubble parameter $H_i$</div><div>Radiation dominated</div></div>
+    <div class="arrow">time →</div>
   </div>
-  <p class="fragment">The number of <strong>e-foldings</strong>: $\;N \equiv H_i\,(t_f - t_i)$, $\;\dfrac{a_f}{a_i} = e^N$.</p>
-  <aside class="notes">Ryden eqs. 10.21–10.23. Pairs for about 5 minutes. Hint if stuck: match a(t) at ti and at tf, so that it is continuous.</aside>
+  <div class="fragment" data-fragment-index="3">
+    <p>Derive the scale factor $a(t)$ for the three epochs, in terms of $t_i$, $t_f$, $a_i$ and $H_i$:</p>
+    $$a(t) = \begin{cases} \htmlData{fragment-index=4}{\htmlClass{fragment}{a_i\,(t/t_i)^{1/2}}} & t &lt; t_i \\[4pt] \htmlData{fragment-index=4}{\htmlClass{fragment}{a_i\,e^{H_i(t - t_i)}}} & t_i &lt; t &lt; t_f \\[4pt] \htmlData{fragment-index=4}{\htmlClass{fragment}{a_i\,e^{H_i(t_f - t_i)}\,(t/t_f)^{1/2}}} & t_f &lt; t \end{cases}$$
+  </div>
+  <p class="fragment" data-fragment-index="5">The growth during inflation is counted in <strong>e-foldings</strong>: $\;N \equiv H_i\,(t_f - t_i)$, so $\;\dfrac{a_f}{a_i} = e^N$.</p>
+  <aside class="notes">Ryden eqs. 10.21–10.23. Pairs for about 5 minutes after click 3. Hint if stuck: match a(t) at ti and at tf, so that it is continuous. Click 4: the answer. Last click: the number of e-foldings, a way to quantify the exponential growth.</aside>
 </section>
 
 <section id="scale" data-text-size="0.8">
@@ -253,8 +404,8 @@
       <label class="olbers-label">$N$ = <span data-v="N"></span> e-foldings</label>
       <input class="olbers-slider" data-k="N" type="range" min="0" max="70" step="1" value="65" aria-label="number of e-foldings">
       <ul>
-        <li>It lasts only $t_f - t_i = N/H_i \approx 6.5\times10^{-35}$ s for $N = 65$</li>
-        <li>But $a$ grows by $e^{65} \approx 10^{28}$</li>
+        <li>It lasts only $t_f - t_i = N/H_i \approx$ <span data-v="dt"></span></li>
+        <li>But $a$ grows by a factor $e^N \approx$ <span data-v="grow"></span></li>
       </ul>
     </div>
     <figure style="margin: 0;">
@@ -265,30 +416,33 @@
   <aside class="notes">The scale factor after inflation is fixed by today's universe (Ryden Eq. 10.30), so more e-foldings mean a smaller universe before inflation.</aside>
 </section>
 
-<section id="flat-solved" data-text-size="0.9">
+<section id="flat-solved" data-text-size="0.85">
   <p class="kicker">The inflation solution</p>
   <h2>Inflation solves the flatness problem</h2>
+  <p>From the Friedmann equation:</p>
+  $$|1 - \Omega(t)| = \frac{c^2}{R_0^2\,a(t)^2H(t)^2}$$
+  <div class="fragment" data-fragment-index="1">
+    <p>During inflation, $H = H_i$ and $a(t) = a_i\,e^{H_i(t - t_i)}$:</p>
+    $$|1 - \Omega(t)| = \frac{c^2}{R_0^2\,a_i^2H_i^2}\;e^{-2H_i(t - t_i)} \;\propto\; e^{-2H_i t}$$
+  </div>
   <ul>
-    <li>During exponential expansion, $|1 - \Omega|$ shrinks very fast: inflation drives $\Omega$ towards 1</li>
-    <li class="fragment">Even a strongly curved start, $|1 - \Omega(t_i)| \sim 1$, ends extremely flat</li>
-    <li class="fragment">To match $|1 - \Omega_0| \le 0.005$ today: at least $N \approx 60$ e-foldings
+    <li class="fragment" data-fragment-index="2">Inflation drives $\Omega$ towards 1. If $|1 - \Omega(t_i)| \sim 1$ and $t_i \approx 10^{-36}$ s, matching $|1 - \Omega_0| \le 0.005$ today needs <strong>$N \gtrsim 60$ e-foldings</strong>
       <ul class="sub"><li>The scale factor grows by at least $e^{60} \sim 10^{26}$</li></ul></li>
-    <li class="fragment">$N$ may well have been larger: then $\Omega_0$ is even closer to 1</li>
+    <li class="fragment" data-fragment-index="3">$N$ may well have been larger: then $\Omega_0$ is even closer to 1</li>
   </ul>
-  <p class="fragment aside">Why exponential expansion flattens the universe: <strong>Problem set 6</strong>.</p>
-  <aside class="notes">Ryden §10.4, the result N ≈ 60 (from eqs. 10.29 and 10.31). Problem set 6, question 2, asks them to derive 1 − Ω ∝ 1/(H²a²) and explain this: no formula for |1 − Ω(t)| during inflation here.</aside>
+  <aside class="notes">Ryden §10.4, eqs. 10.29–10.31; the same steps as the HT25 slide. The first equation is the one posed on the flatness-problem slide. Note: this overlaps with Problem set 6, question 2(c) (why accelerated expansion increases flatness); shown here by choice, as in HT25.</aside>
 </section>
 
 <section id="horizon-pairs" data-text-size="0.9">
-  <p class="kicker">Try in pairs</p>
+  <p class="kicker">Think, pair, share</p>
   <h2>The horizon through inflation</h2>
-  <p>With the $a(t)$ of the three epochs, find the horizon distance before inflation (at $t_i$) and after it (at $t_f$):</p>
+  <p>With the $a(t)$ of the three epochs, find the horizon distance before inflation (at $t_i$) and <span style="white-space: nowrap;">after it (at $t_f$):</span></p>
   $$d_\text{hor}(t) = a(t)\,c\int_0^t \frac{dt'}{a(t')}$$
   <div class="fragment">
-    $$d_\text{hor}(t_i) = 2ct_i, \qquad d_\text{hor}(t_f) = e^N c\,\left(2t_i + H_i^{-1}\right) \quad (N \gg 1)$$
+    $$\begin{aligned} d_\text{hor}(t_i) &= 2ct_i \\ d_\text{hor}(t_f) &= e^N c\,\left(2t_i + H_i^{-1}\right) \end{aligned}$$
   </div>
   <p class="fragment">The horizon grows <strong>exponentially</strong> during inflation, like $a$.</p>
-  <aside class="notes">Ryden eqs. 10.32–10.35. The integral during inflation: ∫ dt/[ai e^{Hi(t−ti)}] = (1 − e^{−N})/(ai Hi).</aside>
+  <aside class="notes">Ryden eqs. 10.32–10.35. d_hor(t_f) assumes N ≫ 1 (drops a term of order e^−N). The integral during inflation: ∫ dt/[ai e^{Hi(t−ti)}] = (1 − e^{−N})/(ai Hi).</aside>
 </section>
 
 <section id="horizon-solved" data-text-size="0.8">
@@ -297,7 +451,7 @@
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 26px; align-items: center;">
     <div>
       <label class="olbers-label">$N$ = <span data-v="N"></span> e-foldings</label>
-      <input class="olbers-slider" data-k="N" type="range" min="0" max="70" step="1" value="40" aria-label="number of e-foldings" data-pdf="65">
+      <input class="olbers-slider" data-k="N" type="range" min="0" max="70" step="1" value="65" aria-label="number of e-foldings">
       <p class="w-out olbers-out">Before inflation, the region we see today was <span data-v="ratio"></span></p>
       <ul>
         <li class="fragment">$N = 65$: the horizon grows from $6\times10^{-28}$ m to about 15 m, "the size of a whale"</li>
@@ -331,39 +485,29 @@
 
 <!-- ============ The physics of inflation ============ -->
 
-<section id="inflaton" data-text-size="0.85">
+<section id="inflaton" data-text-size="0.75">
   <p class="kicker">The physics of inflation</p>
-  <h2>The inflaton field</h2>
-  <p>A scalar field $\phi(\vec r, t)$ with a potential energy $V(\phi)$. Where it is homogeneous:</p>
-  $$\varepsilon_\phi = \frac{1}{2}\frac{1}{\hbar c^3}\,\dot\phi^2 + V(\phi), \qquad P_\phi = \frac{1}{2}\frac{1}{\hbar c^3}\,\dot\phi^2 - V(\phi)$$
-  <ul>
-    <li class="fragment">If $\phi$ changes slowly, $\dot\phi^2 \ll \hbar c^3 V$: then $\;\varepsilon_\phi \approx -P_\phi \approx V$
-      <ul class="sub"><li>Like a cosmological constant, $w \approx -1$: inflation, while $V$ dominates</li></ul></li>
-    <li class="fragment">The fluid equation gives its equation of motion:
-      $$\ddot\phi + 3H\dot\phi = -\hbar c^3\,\frac{dV}{d\phi}$$
-      <ul class="sub"><li>A ball rolling down the potential, slowed by "Hubble friction" $3H\dot\phi$</li></ul></li>
-  </ul>
-  <aside class="notes">Ryden §10.5, eqs. 10.40–10.45. Ryden's analogy for a scalar field: the height above sea level at each point on Earth, with V = gφ. The name: the inflaton drives inflation ("not a typo"). Like a skydiver at terminal velocity, the field can roll at φ̇ = −(ħc³/3H) dV/dφ (Eq. 10.47); the slow-roll condition then needs a shallow slope, (EP/V)(dV/dφ) ≪ 1 (Eq. 10.51).</aside>
-</section>
-
-<section id="roll" data-text-size="0.8">
-  <p class="kicker">The physics of inflation</p>
-  <h2>Slow roll and reheating</h2>
+  <h2>What drives inflation?</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: center;">
     <ul>
-      <li>Start near $\phi = 0$: the <strong>false vacuum</strong>, a broad, nearly flat plateau, $V \approx V_0$
-        <ul class="sub"><li>$\phi$ rolls slowly for many Hubble times: inflation</li>
-          <li>A broader, flatter plateau: more e-foldings</li></ul></li>
-      <li class="fragment">At $\phi_0$, the <strong>true vacuum</strong>: inflation ends
-        <ul class="sub"><li>$\phi$ oscillates about the minimum</li></ul></li>
-      <li class="fragment">The oscillations decay into photons and other particles: <strong>reheating</strong>
-        <ul class="sub"><li>The energy $V_0$ heats the universe back to $T_i$, like the latent heat of freezing water</li></ul></li>
+      <li>A field fills all of space, the <strong>inflaton</strong>, with energy stored in it: like a ball on a hill
+        <ul class="sub"><li>One possible shape of the hill: many models exist, and the data favour a flat plateau like this one</li></ul></li>
+      <li class="fragment">On a wide, flat <strong>plateau</strong> the ball rolls very slowly, so its energy stays nearly constant
+        <ul class="sub"><li>It acts like $\Lambda_i$: inflation</li>
+          <li>A wider plateau: more e-foldings</li></ul></li>
+      <li class="fragment">The ball reaches the <strong>valley</strong>: inflation ends</li>
+      <li class="fragment">It oscillates, and the oscillations turn into particles and radiation: <strong>reheating</strong>
+        <ul class="sub"><li>The universe is hot again: the Hot Big Bang begins</li></ul></li>
     </ul>
     <div class="w-fig" data-widget="inflaton" data-w="560" data-h="340"></div>
   </div>
-  <aside class="notes">Ryden §10.5, Fig. 10.4 (redrawn; the potential is V0(1 − (φ/φ0)⁴)², an illustration) and eqs. 10.52–10.58. Inflation starts when V0 dominates over radiation: Ti ≈ 2×10²⁸ K for V0 ~ 10¹⁰⁵ TeV m⁻³ (Eq. 10.53).
-    Ryden's footnote: orange growers spray their trees with water before a frost, for the latent heat.
-    The animation is scripted, not solved: the e-folding counter is only there to show that inflation happens on the plateau.</aside>
+  <aside class="notes">Ryden §10.5, kept qualitative (HT22 and HT25 did not do the equations). Details for questions:
+    The inflaton is a scalar field φ(r, t) with potential V(φ); Ryden's analogy: the height above sea level at each point on Earth. The name: it drives inflation ("not a typo"). Where homogeneous, ε_φ = ½ φ̇²/(ħc³) + V and P_φ = ½ φ̇²/(ħc³) − V (eqs. 10.40–10.41); if φ changes slowly, ε ≈ −P ≈ V, so w ≈ −1, like a cosmological constant.
+    Equation of motion: φ̈ + 3Hφ̇ = −ħc³ dV/dφ (Eq. 10.45), a ball rolling down the potential slowed by "Hubble friction" 3Hφ̇. Like a skydiver at terminal velocity, φ̇ = −(ħc³/3H) dV/dφ (Eq. 10.47); slow roll needs a shallow slope (Eq. 10.51).
+    The plateau is the false vacuum (V ≈ V0), the valley at φ0 the true vacuum. Reheating: the energy V0 heats the universe back to Ti, like the latent heat of freezing water (Ryden's footnote: orange growers spray their trees with water before a frost). Inflation starts when V0 dominates over radiation: Ti ≈ 2×10²⁸ K for V0 ~ 10¹⁰⁵ TeV m⁻³ (Eq. 10.53).
+    Many models, one shared feature (slow roll, w ≈ −1, then reheating); they differ in the shape of V(φ): Guth's original "old inflation" (1981), stuck in a false vacuum and escaping by tunnelling, failed (no smooth end, a universe of bubbles); "new inflation" (Linde; Albrecht &amp; Steinhardt 1982), a flat plateau and slow roll, as drawn here and in Ryden; chaotic inflation (Linde 1983), V ∝ φ², now disfavoured by Planck; Starobinsky (1980) and other plateau models fit Planck best. What the inflaton is, is unknown (the Higgs has been proposed, with modifications); data constrain the shape through ns and the gravitational-wave limit.
+    If asked where the energy comes from (ε stays constant while the volume grows by e^{3N}): the negative pressure; dE = −P dV with P ≈ −ε, as for dark energy today.
+    The figure: Ryden Fig. 10.4 redrawn, with V0(1 − (φ/φ0)⁴)² as an illustration. The animation is scripted, not solved: the e-folding counter only shows that inflation happens on the plateau.</aside>
 </section>
 
 <section id="fluctuations" data-text-size="0.85">
@@ -399,10 +543,10 @@
   <p class="aside">Learning objectives (from the course plan, <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/01-observables/#/learning-objectives" target="_blank">Lecture 1</a>)</p>
   <div class="cols" style="grid-template-columns: 1fr 300px; gap: 32px; align-items: start;">
     <ul style="margin-top: 0.4em;">
-      <li>Describe the theoretical background of modern cosmology, the main outlines of the history of the universe, and contemporary presentations of problems in cosmology</li>
-      <li>Describe and do calculations regarding the dynamics of the universe, the energy content in different components, the cosmic microwave background, nucleosynthesis and thermodynamics in the early universe, and the inflation model</li>
-      <li>Describe and do calculations regarding the observational methods that can be used to determine the properties of the Universe</li>
-      <li>Show in-depth knowledge of modern research results and methods within some area of cosmology, and express this knowledge in written and oral form</li>
+      <li>Describe the <strong>theoretical background</strong> of modern cosmology, the main outlines of the <strong>history of the universe</strong>, and contemporary presentations of <strong>problems in cosmology</strong></li>
+      <li>Describe and do calculations regarding the <strong>dynamics</strong> of the universe, the <strong>energy content</strong> in different components, the <strong>cosmic microwave background</strong>, <strong>nucleosynthesis</strong> and thermodynamics in the early universe, and the <strong>inflation</strong> model</li>
+      <li>Describe and do calculations regarding the <strong>observational methods</strong> that can be used to determine the properties of the Universe</li>
+      <li>Show <strong>in-depth knowledge</strong> of modern research results and methods within some area of cosmology, and express this knowledge in <strong>written and oral form</strong></li>
     </ul>
     <div class="fig">
       <img src="../../figures/history-of-universe-timeline.jpg" alt="Timeline of the Universe" style="width: 300px;">
@@ -412,13 +556,17 @@
   <aside class="notes">The last objective is the literature project: reports on Tuesday, presentations on Thursday and Friday.</aside>
 </section>
 
+<section id="exercises" data-text-size="0.95">
+  <h2>Exercise session</h2>
+  <p><a href="https://canvas.su.se/courses/12102/modules/items/236419" target="_blank">Exercises on inflation</a> (Canvas, Lecture 13 module).</p>
+</section>
+
 <section id="before-next-time" data-text-size="0.95">
   <h2>Before next time</h2>
   <ul>
-    <li>Next lecture: <strong>Tuesday 15 December</strong>: exercises, catch-up and a course summary</li>
-    <li>Read <strong>Ryden chapter 10</strong></li>
+    <li>Next lecture: <strong>Tuesday 15 December</strong>: course summary and problem discussion, with exercises and an old exam</li>
     <li><a href="https://canvas.su.se/courses/12102/modules/items/204295" target="_blank"><em>Problem set 6</em></a> is due <strong>Tuesday 22 December, 10:00</strong>, in Canvas</li>
-    <li>Literature review: the report is due <strong>Tuesday 15 December</strong>, the presentations are on Thursday 17 and Friday 18 December</li>
+    <li>Literature review: the <a href="https://canvas.su.se/courses/12102/modules/items/218964" target="_blank">written report</a> is due <strong>Tuesday 15 December</strong>; the <a href="https://canvas.su.se/courses/12102/modules/items/210476" target="_blank">presentations</a> are on <strong style="white-space: nowrap;">Thursday 17</strong> and <strong style="white-space: nowrap;">Friday 18 December</strong></li>
   </ul>
 </section>
 

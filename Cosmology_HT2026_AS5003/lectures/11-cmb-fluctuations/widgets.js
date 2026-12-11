@@ -326,7 +326,8 @@ const widgets = {
       Plot.contour(widgets.cmbGrid, { width: nx, height: ny, x1: cm[0], x2: cm[1], y1: cl[0], y2: cl[1], thresholds: [-5.99], fill: C.hot, fillOpacity: 0.6, stroke: C.hot, strokeWidth: 1.5, className: s1 }),
       Plot.text([[0.6, 0.35]], { text: () => "CMB peaks", fill: C.hot, fontWeight: 700, textAnchor: "end", className: s1 }),
       Plot.dot([[0.31, 0.69]], { symbol: "star", r: 7, fill: C.gold, stroke: C.bg, strokeWidth: 1, className: s2 }),
-      Plot.text([[0.31, 0.69]], { text: () => "Benchmark", fill: C.gold, fontWeight: 700, textAnchor: "start", dx: 12, dy: 14, className: s2 }),
+      Plot.link([[0.33, 0.71, 0.6, 0.92]], { x1: "0", y1: "1", x2: "2", y2: "3", stroke: C.gold, strokeWidth: 1.5, className: s2 }),
+      Plot.text([[0.6, 0.92]], { text: () => "Benchmark", fill: C.gold, fontWeight: 700, textAnchor: "start", dx: 4, stroke: C.bg, strokeWidth: 5, paintOrder: "stroke", className: s2 }),
     ];
     box.replaceChildren(snPlane(C, { font: css("--f-ui"), width: +(box.dataset.w ?? 420), height: +(box.dataset.h ?? 460), extra }));
     if (steps) showSteps(box);
