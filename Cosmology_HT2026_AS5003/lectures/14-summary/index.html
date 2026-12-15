@@ -23,6 +23,9 @@
 <script type="module" src="../12-bbn/widgets.js"></script>
 <script type="module" src="../13-inflation/widgets.js"></script>
 <style>
+  /* true-or-false statements: plain text, with the key phrases in bold so the idea reads at a glance */
+  .reveal .tf-statements .choices summary { font-weight: 400; }
+  .reveal .tf-statements .choices summary strong { font-weight: 700; color: var(--accent); }
   /* the board problems slide: the extra problems stay hidden until "More problems" is clicked (.cols would otherwise show them) */
   .reveal #more-problems[hidden] { display: none; }
   /* the maps of the two halves of the course: boxes joined by arrows, each box links to its lecture (as in Lecture 8) */
@@ -98,33 +101,37 @@
   <p class="kicker">Literature review</p>
   <h2>The presentations</h2>
   <ul>
-    <li>About 10 minutes, then questions. <strong style="white-space: nowrap;">Thursday 17</strong> (10:15–12:00) and <span style="white-space: nowrap;"><strong>Friday 18 December</strong> (13:15–15:00)</span>.</li>
-    <li class="fragment"><strong>Peer feedback</strong>: you fill in an evaluation form for at least two presentations. The presenter gets it anonymously.
+    <li>About 10 minutes, then questions. <strong style="white-space: nowrap;">Thursday 17</strong> (10:15–12:00) and <span style="white-space: nowrap;"><strong>Friday 18 December</strong> (13:15–15:00)</span>.
       <ul class="sub">
-        <li>Giving feedback counts for <strong>1 of the 5 points</strong> of the presentation, whatever you write.</li>
-        <li>Be <strong>specific and kind</strong>: one thing that works well, one thing to improve, and a suggestion how.</li>
+        <li>Not using your own computer? <a href="https://canvas.su.se/courses/12102/assignments/32867" target="_blank">Upload your slides</a> (PDF is safest) on Canvas before your presentation.</li>
       </ul>
     </li>
-    <li class="fragment">What the form asks, so also a checklist for your own slides:
+    <li class="fragment"><strong>Peer feedback</strong>: you give written feedback to your classmates, and each presenter gets it anonymously.
+      <ul class="sub">
+        <li>Giving feedback counts for <strong>1 of the 5 points</strong> of the presentation, whatever you write.</li>
+        <li>Be <strong>specific and kind</strong>: what you liked most, and what could be improved, with a suggestion how.</li>
+      </ul>
+    </li>
+    <li class="fragment">What makes a good presentation:
       <div class="cols" style="grid-template-columns: 1fr 1fr; gap: 10px 40px; margin-top: 0.2em; align-items: start; flex: none;">
         <ul class="sub">
-          <li>Purpose communicated clearly</li>
+          <li>A clear purpose</li>
           <li>Organized and easy to follow</li>
           <li>Good understanding of the topic</li>
           <li>Well prepared</li>
-          <li>Spoke clearly and effectively</li>
+          <li>Clear speaking</li>
         </ul>
         <ul class="sub">
-          <li>Time used effectively</li>
-          <li>Slides enhanced the presentation</li>
-          <li>Responded well to questions</li>
-          <li>Engaged the audience</li>
+          <li>Good use of the time</li>
+          <li>Slides that help the story</li>
+          <li>Good answers to questions</li>
+          <li>Engages the audience</li>
         </ul>
       </div>
-      Plus: what did you like most, and what would you suggest to improve?</li>
+    </li>
   </ul>
   <aside class="notes">The form: literature_assignment/Formal_Presentation_Evaluation_Form.docx (Yes / Needs work / No, with comments, for each point). Hand out the sheets at the start of each session; say then how it works: the evaluator's name goes in the strip at the top, which is cut off before the sheet is shared with the presenter. The name is only for the feedback point, which does not depend on what is written. Who reviews whom: assign so that every presenter gets at least two sheets.
-    Link to the feedback exercise later today (Explain in a few sentences): the same rules, one thing that works, one to improve, and how.</aside>
+    Link to the feedback exercise later today (Explain in a few sentences): the same spirit, specific and kind. The form asks two free-text questions: what did you like most, and what could be improved.</aside>
 </section>
 
 <!-- ============ The first half ============ -->
@@ -158,7 +165,7 @@
     </li>
     <li>Exam practice: old exam questions and exercises</li>
   </ul>
-  <aside class="notes">Timing, about 45 + 45 min: first half 5 min; each category about 12 min (map, recap, one think-pair-share); break; exam-style short answers 10 min; two boards 30 min; the exam and wrap-up 5 min.</aside>
+  <aside class="notes">Timing, about 45 + 45 min: first half 5 min; each category about 12 min (map, recap, one question: think-pair-share, or true or false for the CMB); break; exam-style short answers 10 min; two boards 30 min; the exam and wrap-up 5 min.</aside>
 </section>
 
 <!-- ============ Dark matter ============ -->
@@ -287,25 +294,25 @@
     The 1.1°: the same number as the horizon at last scattering in Lecture 13, because inflation lasts only ~10⁻³⁴ s: light travels almost the same distance from the end of inflation as from t = 0 without inflation. If asked "with inflation, could sound cross larger scales?": no. Inflation puts regions in contact before it, and stretches the fluctuations to all scales; the photon–baryon fluid and its sound waves exist only after inflation, and travel even less than light (the sound horizon, 0.7°). So inflation predicts the plateau: no peaks at l ≲ 160 is what it expects, not a problem for it.</aside>
 </section>
 
-<section id="quiz-cmb" data-text-size="0.95">
-  <p class="kicker">Think-Pair-Share · From an old exam</p>
+<section id="quiz-cmb" class="tf-statements" data-text-size="0.95">
+  <p class="kicker">From an old exam</p>
   <h2 style="margin-bottom: 0.15em;">True or false? Motivate your answer.</h2>
-  <p class="aside">Re-exam HT14, question 6 (three of its four statements). Think alone, discuss with your neighbour, then share. Click a statement to check.</p>
+  <p class="aside">Re-exam HT14, question 6 (three of its four statements). Click a statement to check.</p>
   <div class="choices" style="margin-top: 12px;">
-    <details class="no">
-      <summary>The universe recombined when the average energy of a photon became less than the ionization energy of hydrogen.</summary>
+    <details class="no fragment">
+      <summary>The universe <strong>recombined</strong> when the <strong>average energy of a photon</strong> became less than the <strong>ionization energy of hydrogen</strong>.</summary>
       <p><b>False.</b> That happened much earlier. With $\sim10^9$ photons per baryon, the high-energy tail keeps hydrogen ionized until $kT \approx 0.3$ eV, while the mean photon energy is $2.7\,kT \approx 0.9$ eV $\ll 13.6$ eV.</p>
     </details>
-    <details class="yes">
-      <summary>The largest anisotropy component in the CMB is the dipole distortion, caused by our motion with respect to the CMB.</summary>
+    <details class="yes fragment">
+      <summary>The <strong>largest anisotropy</strong> component in the CMB is the <strong>dipole</strong> distortion, caused by <strong>our motion</strong> with respect to the CMB.</summary>
       <p><b>True.</b> $\delta T/T \sim 10^{-3}$ (3.4 mK), from our speed of about 370 km/s; the intrinsic fluctuations are $\sim10^{-5}$.</p>
     </details>
-    <details class="yes">
-      <summary>If the density of baryons would have been lower, recombination would have taken place later.</summary>
+    <details class="yes fragment">
+      <summary>If the <strong>density of baryons</strong> would have been <strong>lower</strong>, recombination would have taken place <strong>later</strong>.</summary>
       <p><b>True.</b> Lower $\eta$ means more photons per baryon: the tail of ionizing photons stays large down to a lower $T$, so recombination happens later.</p>
     </details>
   </div>
-  <aside class="notes">A real exam question: each statement needs a few sentences of motivation, not just T/F. Ask pairs to write the motivation down for one statement, as on the exam. The HT14 exam had the same format with the statements of CMB exercise 3. Left out: "helium (24.6 eV) recombined before hydrogen" (true), only mentioned in passing in Lecture 10.</aside>
+  <aside class="notes">A real exam question: each statement needs a few sentences of motivation, not just T/F. Ask the class for each statement, then for the motivation. The HT14 exam had the same format with the statements of CMB exercise 3. Left out: "helium (24.6 eV) recombined before hydrogen" (true), only mentioned in passing in Lecture 10.</aside>
 </section>
 
 <!-- ============ The early universe ============ -->
@@ -436,12 +443,13 @@
   <h2>Explain in a few sentences</h2>
   <p class="aside">Many exam questions ask you to explain. Write your answer alone (5 min), then swap with your neighbour and give each other <strong>constructive feedback</strong>.</p>
   <ol>
-    <li><strong>Exam HT14, question 5.</strong> A galaxy at redshift $z$ is at distance $d_p(t_0)$ today, yet $d_L = (1+z)\,d_p(t_0)$ is larger. Describe the two physical causes that make a galaxy in a flat expanding universe look fainter than at distance $d_p(t_0)$ in a static universe.</li>
-    <li class="fragment"><strong>Re-exam HT14, question 4.</strong> Describe one cosmological probe (a standard candle or a standard ruler): why it behaves like a "standard", and at least one drawback.</li>
+    <li><strong>Exam HT14, question 5.</strong> A galaxy at redshift $z$ is at distance $d_p(t_0)$ today, yet <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/07-parameters/#/dl-why" target="_blank" style="color: inherit; text-decoration: none;">$d_L = (1+z)\,d_p(t_0)$</a> is larger. Describe the two physical causes that make a galaxy in a flat expanding universe look fainter than at distance $d_p(t_0)$ in a static universe.</li>
+    <li><strong>Re-exam HT14, question 4.</strong> Describe one cosmological probe (a standard candle or a standard ruler): why it behaves like a "standard", and at least one drawback.</li>
   </ol>
   <p class="fragment"><strong>A clear answer</strong> explains the physics in your own words; an equation or a sketch can help. There is no fixed template.</p>
   <p class="fragment"><strong>Constructive feedback:</strong> one thing that works well, one thing to improve, and a suggestion how. Be specific and kind.</p>
   <aside class="notes">Feedback, not marks: practice for giving feedback on the literature presentations on Thursday and Friday. Ask one or two pairs to share the most useful feedback they got.
+    Hidden link: click the d_L formula to open the Lecture 7 slide with the three reasons (geometry, redshift, time dilation). In a flat universe the geometry factor is just dp(t0), so the two causes asked for are redshift and time dilation.
     Q5: (1) each photon is redshifted, its energy falls by 1 + z; (2) the photons arrive less often, the time between them is stretched by 1 + z. Flux = L/(4π dp(t0)² (1+z)²), so dL = dp(t0)(1 + z). Common wrong answer: "the galaxy has moved away" (that is already in dp(t0)).
     Re-exam Q4, e.g. type Ia supernovae: white dwarfs that explode near the Chandrasekhar mass, peak luminosity calibrated by the width of the light curve; drawbacks: dust, possible evolution with z, calibration through the distance ladder, rare. Or the sound horizon in the CMB (standard ruler, Lecture 11): set by physics at z ≈ 1090; drawback: needs a model of the early universe.</aside>
 </section>
@@ -455,6 +463,18 @@
     <li class="fragment">Write it as on the exam: the <strong>starting equation</strong>, <strong>each step</strong>, the <strong>number with units</strong>, and <strong>one sentence</strong> on what it means.</li>
   </ol>
   <aside class="notes">As in Lecture 8. Timing: about 20 min to solve, 10 min to swap and defend.</aside>
+</section>
+
+<section id="confusions" data-text-size="1">
+  <h2>Common confusions</h2>
+  <ul>
+    <li class="fragment"><strong>Recombination $\ne$ decoupling $\ne$ last scattering</strong>, but each leads to the next: hydrogen forms ($z \approx 1380$), so the free electrons disappear and photons stop scattering ($\Gamma = H$, $z \approx 1090$); their last scattering is the surface we see.</li>
+    <li class="fragment"><strong>Decoupling</strong> ($z \approx 1090$) <strong>$\ne$ radiation–matter equality</strong> ($z \approx 3400$): atomic physics against energy densities.</li>
+    <li class="fragment"><strong>Dark matter $\ne$ dark energy</strong>: one clumps and pulls ($w = 0$), the other is smooth and accelerates the expansion ($w \approx -1$).</li>
+    <li class="fragment"><strong>Dark matter $\ne$ the missing baryons</strong>: BBN and the CMB fix $\Omega_{\text{bary},0} \approx 0.048$.</li>
+    <li class="fragment"><strong>Inflation $\ne$ today's acceleration</strong>: both have $w \approx -1$, but $10^{-36}$ s against today, and $10^{107}$ times denser.</li>
+  </ul>
+  <aside class="notes">Each one in one sentence: ask the students to explain it to their neighbour.</aside>
 </section>
 
 <section id="board-problems" data-text-size="0.95">
@@ -493,18 +513,6 @@
 </section>
 
 <!-- ============ Wrap-up ============ -->
-
-<section id="confusions" data-text-size="1">
-  <h2>Common confusions</h2>
-  <ul>
-    <li class="fragment"><strong>Recombination $\ne$ decoupling $\ne$ last scattering</strong>, but each leads to the next: hydrogen forms ($z \approx 1380$), so the free electrons disappear and photons stop scattering ($\Gamma = H$, $z \approx 1090$); their last scattering is the surface we see.</li>
-    <li class="fragment"><strong>Decoupling</strong> ($z \approx 1090$) <strong>$\ne$ radiation–matter equality</strong> ($z \approx 3400$): atomic physics against energy densities.</li>
-    <li class="fragment"><strong>Dark matter $\ne$ dark energy</strong>: one clumps and pulls ($w = 0$), the other is smooth and accelerates the expansion ($w \approx -1$).</li>
-    <li class="fragment"><strong>Dark matter $\ne$ the missing baryons</strong>: BBN and the CMB fix $\Omega_{\text{bary},0} \approx 0.048$.</li>
-    <li class="fragment"><strong>Inflation $\ne$ today's acceleration</strong>: both have $w \approx -1$, but $10^{-36}$ s against today, and $10^{107}$ times denser.</li>
-  </ul>
-  <aside class="notes">Each one in one sentence: ask the students to explain it to their neighbour.</aside>
-</section>
 
 <section id="before-next-time" data-text-size="1">
   <h2>Before next time</h2>
