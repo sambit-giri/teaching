@@ -23,6 +23,8 @@
 <script type="module" src="../12-bbn/widgets.js"></script>
 <script type="module" src="../13-inflation/widgets.js"></script>
 <style>
+  /* the board problems slide: the extra problems stay hidden until "More problems" is clicked (.cols would otherwise show them) */
+  .reveal #more-problems[hidden] { display: none; }
   /* the maps of the two halves of the course: boxes joined by arrows, each box links to its lecture (as in Lecture 8) */
   .reveal .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 46px; margin-top: 0.6em; }
   .reveal .flow a { position: relative; display: block; padding: 12px 16px; border: 1px solid var(--edge); border-radius: 12px;
@@ -62,9 +64,9 @@
       <img src="../../figures/history-of-universe-timeline.jpg" alt="Timeline of the Universe from the Big Bang to today">
       <p class="credit">Image credit: NASA</p>
     </figure>
-    <figure style="grid-template-rows: auto auto; align-content: center;">
-      <img src="../../figures/planck-cmb-map.jpg" alt="Planck's all-sky map of the cosmic microwave background" style="width: 520px; height: auto; align-self: center;">
-      <p class="credit">The CMB seen by Planck. Image: ESA and the Planck Collaboration (CC BY 4.0)</p>
+    <figure>
+      <img src="../../figures/illustris-dark-matter-gas.jpg" alt="The Illustris simulation: dark matter density on the left, gas on the right">
+      <p class="credit">The Illustris simulation: dark matter (left) and gas (right). Illustris Collaboration</p>
     </figure>
   </div>
 </section>
@@ -90,6 +92,39 @@
     </li>
     <li><strong>Exam:</strong> <strong>Tuesday 12 January 2027</strong>, 09:00–13:00. <strong class="c-hot">Registration is required.</strong></li>
   </ul>
+</section>
+
+<section id="presentations" data-text-size="0.78">
+  <p class="kicker">Literature review</p>
+  <h2>The presentations</h2>
+  <ul>
+    <li>About 10 minutes, then questions. <strong style="white-space: nowrap;">Thursday 17</strong> (10:15–12:00) and <span style="white-space: nowrap;"><strong>Friday 18 December</strong> (13:15–15:00)</span>.</li>
+    <li class="fragment"><strong>Peer feedback</strong>: you fill in an evaluation form for at least two presentations. The presenter gets it anonymously.
+      <ul class="sub">
+        <li>Giving feedback counts for <strong>1 of the 5 points</strong> of the presentation, whatever you write.</li>
+        <li>Be <strong>specific and kind</strong>: one thing that works well, one thing to improve, and a suggestion how.</li>
+      </ul>
+    </li>
+    <li class="fragment">What the form asks, so also a checklist for your own slides:
+      <div class="cols" style="grid-template-columns: 1fr 1fr; gap: 10px 40px; margin-top: 0.2em; align-items: start; flex: none;">
+        <ul class="sub">
+          <li>Purpose communicated clearly</li>
+          <li>Organized and easy to follow</li>
+          <li>Good understanding of the topic</li>
+          <li>Well prepared</li>
+          <li>Spoke clearly and effectively</li>
+        </ul>
+        <ul class="sub">
+          <li>Time used effectively</li>
+          <li>Slides enhanced the presentation</li>
+          <li>Responded well to questions</li>
+          <li>Engaged the audience</li>
+        </ul>
+      </div>
+      Plus: what did you like most, and what would you suggest to improve?</li>
+  </ul>
+  <aside class="notes">The form: literature_assignment/Formal_Presentation_Evaluation_Form.docx (Yes / Needs work / No, with comments, for each point). Hand out the sheets at the start of each session; say then how it works: the evaluator's name goes in the strip at the top, which is cut off before the sheet is shared with the presenter. The name is only for the feedback point, which does not depend on what is written. Who reviews whom: assign so that every presenter gets at least two sheets.
+    Link to the feedback exercise later today (Explain in a few sentences): the same rules, one thing that works, one to improve, and how.</aside>
 </section>
 
 <!-- ============ The first half ============ -->
@@ -151,18 +186,24 @@
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start; margin-top: 0.3em;">
     <ul>
       <li><strong>What we see</strong>: stars $\Omega_{\star,0} \approx 0.003$; all baryons (mostly hot gas) $\Omega_{\text{bary},0} \approx 0.048$.</li>
-      <li class="fragment"><strong>What gravity weighs</strong>, much more:
+      <li class="fragment" data-fragment-index="1"><strong>What gravity weighs</strong>, much more:
         <ul class="sub">
           <li>Galaxies: flat rotation curves, $\;M(R) = v^2R/G \propto R$</li>
-          <li>Clusters: virial theorem, $\;M = \dfrac{\langle v^2\rangle\,r_h}{\alpha G}$, $\;\langle v^2\rangle = 3\sigma_r^2$</li>
-          <li>Gravitational lensing: $\;\theta_E \propto M^{1/2}$, without assumptions about motions</li>
+          <li class="fragment" data-fragment-index="2">Clusters: virial theorem, $\;M = \dfrac{\langle v^2\rangle\,r_h}{\alpha G}$, $\;\langle v^2\rangle = 3\sigma_r^2$</li>
+          <li class="fragment" data-fragment-index="2">Gravitational lensing: $\;\theta_E \propto M^{1/2}$, without assumptions about motions</li>
         </ul>
       </li>
-      <li class="fragment"><strong>What it is</strong>: not MACHOs (microlensing), not neutrinos (too hot): a cold, new particle, not yet detected. $\;\Omega_{m,0} \approx 0.31$: more than 80% of the matter is dark.</li>
+      <li class="fragment" data-fragment-index="3"><strong>What it is</strong>: still open. $\;\Omega_{m,0} \approx 0.31$: more than 80% of the matter is dark.
+        <ul class="sub">
+          <li>Plausible candidates: new particles (WIMPs, axions, …), MACHOs such as primordial black holes</li>
+          <li>None detected yet, and none clearly preferred</li>
+        </ul>
+      </li>
     </ul>
     <div class="w-fig" data-widget="rotcurve" data-w="480" data-h="380"></div>
   </div>
-  <aside class="notes">Mass-to-light ratio: stars ≈ 4, Milky Way ≈ 60, clusters ≈ 400 (dark matter exercises 1 and 2). The bullet cluster: the mass (lensing) follows the galaxies, not the gas.</aside>
+  <aside class="notes">What the data limit, if asked: MACHOs made of baryons (brown dwarfs, cold white dwarfs) fit within Ωbary,0 ≈ 0.048, so they cannot be most of it; microlensing limits compact objects in some mass ranges; neutrinos are too light (and too hot) to be more than a few percent. Primordial black holes form before BBN and are not counted in Ωbary,0.
+    Mass-to-light ratio: stars ≈ 4, Milky Way ≈ 60, clusters ≈ 400 (dark matter exercises 1 and 2). The bullet cluster: the mass (lensing) follows the galaxies, not the gas.</aside>
 </section>
 
 <section id="quiz-clusters" data-text-size="1">
@@ -214,28 +255,36 @@
   <h2>The cosmic microwave background</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start; margin-top: 0.3em;">
     <ul>
-      <li>A near-perfect <strong>blackbody</strong>, $T_0 = 2.7255$ K, and $T \propto 1/a$.<br>$\varepsilon_\gamma = \alpha T^4$, $\;n_\gamma = \beta T^3 = 411$ cm⁻³; $\;\eta = n_\text{bary}/n_\gamma = 6.1\times10^{-10}$.</li>
-      <li class="fragment"><strong>Recombination</strong>: protons and electrons form hydrogen (Saha, $X = \tfrac{1}{2}$): $z \approx 1380$, $T \approx 3760$ K.<br>Only at $kT \approx 0.3$ eV $\ll 13.6$ eV: there are $1/\eta \sim 10^9$ photons per baryon.</li>
-      <li class="fragment"><strong>Decoupling</strong> ($\Gamma = H$) and <strong>last scattering</strong>: $z \approx 1090$, $t \approx 370\,000$ yr. Not the same as radiation–matter equality, $z \approx 3400$.</li>
+      <li>A near-perfect <strong>blackbody</strong>, $T_0 = 2.7255$ K:
+        <ul class="sub">
+          <li>Temperature: $T \propto 1/a$, hotter in the past</li>
+          <li>Wien's law: $\lambda_\text{peak} = b/T$, about 1 mm today: microwaves</li>
+          <li>Stefan–Boltzmann law: $\varepsilon_\gamma = \alpha T^4$</li>
+        </ul>
+      </li>
+      <li class="fragment"><strong>Recombination</strong>: protons and electrons form hydrogen (Saha, $X = \tfrac{1}{2}$): $z \approx 1380$, $T \approx 3760$ K.</li>
+      <li class="fragment"><strong>Decoupling</strong> ($\Gamma = H$) and <strong>last scattering</strong>: $z \approx 1090$, <span style="white-space: nowrap;">$t \approx 370\,000$ yr.</span> Not the same as <strong>radiation–matter equality</strong> that happened at <span style="white-space: nowrap;">$z \approx 3400$.</span></li>
     </ul>
     <div class="w-fig" data-widget="firas" data-w="480" data-h="380"></div>
   </div>
-  <aside class="notes">Γ = ne σe c falls mostly because the free electrons disappear at recombination, not because of the a⁻³ dilution (CMB exercise 3d). Without recombination, decoupling would be at z ≈ 40 (CMB exercise 2, on the board later).</aside>
+  <aside class="notes">Why recombination is so late (kT ≈ 0.3 eV, far below 13.6 eV, because of the ~10⁹ photons per baryon): not said here on purpose, the true-or-false question after the next slide asks it.
+    Γ = ne σe c falls mostly because the free electrons disappear at recombination, not because of the a⁻³ dilution (CMB exercise 3d). Without recombination, decoupling would be at z ≈ 40 (CMB exercise 2, on the board later).</aside>
 </section>
 
-<section id="fluctuations" data-text-size="0.78">
+<section id="fluctuations" data-text-size="0.72">
   <p class="kicker">Chapter 8 · <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/" target="_blank">Lecture 11</a></p>
   <h2>CMB fluctuations</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start; margin-top: 0.3em;">
     <ul>
       <li>After the dipole (our motion, $\delta T/T \sim 10^{-3}$): fluctuations $\delta T/T \sim 10^{-5}$. Power spectrum $\Delta_T(l)$, with $\theta \sim 180^\circ/l$.</li>
-      <li class="fragment">Larger than the horizon at last scattering ($1.1^\circ$, $l \lesssim 160$): the <strong>Sachs–Wolfe plateau</strong>, from the dark-matter potential wells.</li>
+      <li class="fragment">Larger than the distance light could travel from the end of inflation to last scattering <span style="white-space: nowrap;">($1.1^\circ$, $l \lesssim 160$):</span> no sound wave could cross them, so they keep the fluctuations as inflation left them. The <strong>Sachs–Wolfe plateau</strong>, from the dark-matter potential wells.</li>
       <li class="fragment">Smaller: <strong>acoustic peaks</strong>, sound waves in the photon–baryon fluid. The first peak <span style="white-space: nowrap;">($l \approx 220$)</span> is the sound horizon, a standard ruler: the universe is <strong>flat</strong>.</li>
-      <li class="fragment">The heights of the peaks: $\eta = 6.1\times10^{-10}$, <span style="white-space: nowrap;">$\Omega_{\text{bary},0} = 0.048$.</span> With the supernovae: $\Omega_{m,0} \approx 0.31$, $\Omega_{\Lambda,0} \approx 0.69$.</li>
+      <li class="fragment">The heights of the peaks: $\eta = 6.1\times10^{-10}$, <span style="white-space: nowrap;">$\Omega_{\text{bary},0} = 0.048$.</span><br>With the supernovae: $\Omega_{m,0} \approx 0.31$, $\Omega_{\Lambda,0} \approx 0.69$.</li>
     </ul>
     <div class="w-fig" data-widget="spectrum" data-steps data-marks="horizon:1,plateau:1,peaks:2" data-w="500" data-h="360"></div>
   </div>
-  <aside class="notes">Where the halves meet: the CMB band crosses the supernova contours in the Ωm–ΩΛ plane (<a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/plane" target="_blank">Lecture 11</a>). A closed universe would make the spots look bigger (first peak at lower l).</aside>
+  <aside class="notes">Where the halves meet: the CMB band crosses the supernova contours in the Ωm–ΩΛ plane (<a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/11-cmb-fluctuations/#/plane" target="_blank">Lecture 11</a>). A closed universe would make the spots look bigger (first peak at lower l).
+    The 1.1°: the same number as the horizon at last scattering in Lecture 13, because inflation lasts only ~10⁻³⁴ s: light travels almost the same distance from the end of inflation as from t = 0 without inflation. If asked "with inflation, could sound cross larger scales?": no. Inflation puts regions in contact before it, and stretches the fluctuations to all scales; the photon–baryon fluid and its sound waves exist only after inflation, and travel even less than light (the sound horizon, 0.7°). So inflation predicts the plateau: no peaks at l ≲ 160 is what it expects, not a problem for it.</aside>
 </section>
 
 <section id="quiz-cmb" data-text-size="0.95">
@@ -278,29 +327,46 @@
   <aside class="notes">Third row: further back in time, to the first minutes (Lecture 12) and the first 10⁻³⁴ s (Lecture 13).</aside>
 </section>
 
-<section id="bbn" data-text-size="0.74">
+<section id="bbn" data-text-size="0.7">
   <p class="kicker">Chapter 9 · <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/12-bbn/" target="_blank">Lecture 12</a></p>
   <h2>Big Bang nucleosynthesis</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start; margin-top: 0.3em;">
     <ul>
-      <li>Radiation era: $a \propto t^{1/2}$ and $T \propto 1/a$, so $T \propto t^{-1/2}$: $kT \sim 1$ MeV at $t \sim 1$ s.</li>
+      <li>Radiation era:
+        <ul class="sub">
+          <li>$a \propto t^{1/2}$ and $T \propto 1/a$, so $T \propto t^{-1/2}$</li>
+          <li>$kT \sim 1$ MeV at $t \sim 1$ s</li>
+        </ul>
+      </li>
       <li class="fragment">Neutrons and protons in equilibrium, $n_n/n_p = \exp(-Q_n/kT)$, until the neutrinos decouple at $kT \approx 0.8$ MeV: the ratio <strong>freezes</strong> at $\approx 0.2$, then neutrons decay.</li>
-      <li class="fragment"><strong>Deuterium bottleneck</strong>: D survives only below $kT_\text{nuc} \approx 66$ keV ($t \approx 200$ s), again because of the many photons per baryon. Then almost every neutron ends up in $^4$He: $Y_p \approx 0.24$.</li>
-      <li class="fragment">The deuterium abundance gives $\eta = 6.0\times10^{-10}$, as the CMB does: <strong>two independent measurements of the baryons</strong>. Lithium does not fit.</li>
+      <li class="fragment"><strong>Deuterium bottleneck</strong>: $^4$He forms only through D <span style="white-space: nowrap;">($p + n \to \text{D} + \gamma$),</span> but the many photons per baryon break D apart until $kT_\text{nuc} \approx 66$ keV <span style="white-space: nowrap;">($t \approx 200$ s).</span> Then D quickly fuses into $^4$He: almost every neutron ends up in $^4$He <span style="white-space: nowrap;">($Y_p \approx 0.24$),</span> with traces of D, $^3$He and $^7$Li left over.</li>
+      <li class="fragment">The leftover deuterium gives $\eta = 6.0\times10^{-10}$, as the CMB does (helium agrees too). Nucleosynthesis and the CMB: <strong>two independent measurements of the baryons</strong>.</li>
+      <li class="fragment">The <strong>lithium problem</strong>: old stars have about 3 times less $^7$Li than predicted. Not solved yet.</li>
     </ul>
-    <div class="w-fig" data-widget="etaAbund" data-bands="Y:2 D:3 Li:3 cmb:3" data-steps data-w="440" data-h="440"></div>
+    <div class="w-fig" data-widget="etaAbund" data-bands="Y:2 D:3 Li:4 cmb:3" data-steps data-w="440" data-h="440"></div>
   </div>
   <aside class="notes">Same reason twice: η ≈ 6 × 10⁻¹⁰ delays recombination (Lecture 10) and the deuterium bottleneck (Lecture 12). Kept off the slides: the general formula for the helium fraction and the neutron lifetime (problem set 6).</aside>
 </section>
 
-<section id="inflation" data-text-size="0.78">
+<section id="inflation" data-text-size="0.72">
   <p class="kicker">Chapter 10 · <a href="https://sambit-giri.github.io/teaching/Cosmology_HT2026_AS5003/lectures/13-inflation/" target="_blank">Lecture 13</a></p>
   <h2>Inflation</h2>
   <div class="cols" style="grid-template-columns: 1fr auto; gap: 30px; align-items: start; margin-top: 0.3em;">
     <ul>
       <li>Three puzzles of the Hot Big Bang: too <strong>flat</strong>, too <strong>uniform</strong> (CMB patches more than $1.1^\circ$ apart were never in contact), no <strong>monopoles</strong>.</li>
-      <li class="fragment">Inflation: near $t_i \sim 10^{-36}$ s, $H = H_i$ is nearly constant, so $a \propto e^{H_i t}$, for <span style="white-space: nowrap;">$N \gtrsim 60$ e-foldings</span>: $a$ grows by $e^N$.</li>
-      <li class="fragment">The horizon grows like $a$: the whole visible universe was in contact before inflation. The monopoles are diluted as $e^{-3N}$. Any curvature is stretched flat.</li>
+      <li class="fragment"><strong>Inflation</strong>: a short burst of exponential expansion.
+        <ul class="sub">
+          <li>Near $t_i \sim 10^{-36}$ s, $H = H_i$ is nearly constant, so $a \propto e^{H_i t}$</li>
+          <li>For <span style="white-space: nowrap;">$N \gtrsim 60$ e-foldings</span>: $a$ grows by a factor $e^N$</li>
+        </ul>
+      </li>
+      <li class="fragment">How it solves the three puzzles:
+        <ul class="sub">
+          <li><strong>Flat</strong> any curvature is stretched flat</li>
+          <li><strong>Uniform</strong>: the horizon grows like $a$, so the whole visible universe was in contact before inflation</li>
+          <li><strong>Monopoles</strong>: diluted as $e^{-3N}$</li>
+        </ul>
+      </li>
       <li class="fragment">An <strong>inflaton</strong> field rolls slowly down its potential, then <strong>reheats</strong> the universe. Its quantum fluctuations seed the CMB fluctuations and the galaxies.</li>
     </ul>
     <div class="w-fig" data-widget="zoom" data-cover data-w="480"></div>
@@ -373,7 +439,7 @@
     <li><strong>Exam HT14, question 5.</strong> A galaxy at redshift $z$ is at distance $d_p(t_0)$ today, yet $d_L = (1+z)\,d_p(t_0)$ is larger. Describe the two physical causes that make a galaxy in a flat expanding universe look fainter than at distance $d_p(t_0)$ in a static universe.</li>
     <li class="fragment"><strong>Re-exam HT14, question 4.</strong> Describe one cosmological probe (a standard candle or a standard ruler): why it behaves like a "standard", and at least one drawback.</li>
   </ol>
-  <p class="fragment"><strong>A good answer:</strong> the key idea in one sentence, the equation that backs it up, and no more.</p>
+  <p class="fragment"><strong>A clear answer</strong> explains the physics in your own words; an equation or a sketch can help. There is no fixed template.</p>
   <p class="fragment"><strong>Constructive feedback:</strong> one thing that works well, one thing to improve, and a suggestion how. Be specific and kind.</p>
   <aside class="notes">Feedback, not marks: practice for giving feedback on the literature presentations on Thursday and Friday. Ask one or two pairs to share the most useful feedback they got.
     Q5: (1) each photon is redshifted, its energy falls by 1 + z; (2) the photons arrive less often, the time between them is stretched by 1 + z. Flux = L/(4π dp(t0)² (1+z)²), so dL = dp(t0)(1 + z). Common wrong answer: "the galaxy has moved away" (that is already in dp(t0)).
@@ -392,7 +458,7 @@
 </section>
 
 <section id="board-problems" data-text-size="0.95">
-  <p class="kicker">Two boards · Two problems</p>
+  <p class="kicker">Two boards · <span class="n-problems">Two</span> problems</p>
   <h2>Problems from old exams</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; flex: none;">
     <div>
@@ -406,9 +472,24 @@
       <p>Show that for $a \gg a_{mc}$: <span style="white-space: nowrap;">$a(t) = H_0\sqrt{1 - \Omega_{m,0}}\;t$.</span></p>
     </div>
   </div>
+  <div id="more-problems" class="cols" style="grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; flex: none; margin-top: 0.6em;" hidden>
+    <div>
+      <p><strong>Problem 3</strong> · Dark matter exercises, exercise 3</p>
+      <p>A mass $M$ at distance $xd$ lenses a source at distance $d$: <span style="white-space: nowrap;">$\theta_E = \bigl[(4GM/c^2)(1-x)/(xd)\bigr]^{1/2}$.</span> Find $\theta_E$ for a cluster of $10^{15}\,M_\odot$ at 1 Gpc lensing a galaxy at 2 Gpc, and for a MACHO of $1\,M_\odot$ halfway to a star in the LMC ($d = 50$ kpc). What do we see in each case?</p>
+    </div>
+    <div>
+      <p><strong>Problem 4</strong> · CMB fluctuations exercises, exercise 1</p>
+      <p>The first three acoustic peaks are at $l \approx 220$, 540 and 810. What angular sizes do they correspond to ($\theta \sim 180^\circ/l$)?</p>
+      <p>COBE had a resolution of about $7^\circ$, Planck about 5 arcmin. Up to which $l$ could each measure the power spectrum? Could COBE see the peaks?</p>
+    </div>
+  </div>
+  <button class="cluster-shuffle more-toggle" type="button" style="margin-top: 0.8em; width: fit-content;">More problems</button>
   <aside class="notes">Neither was done in class. Both are from the first half: a good check before the exam.
     1: dp(t0) = c∫ dt/a from te to t0 = (c/H0)(e^{H0(t0−te)} − 1) = (c/H0)(1/a(te) − 1) = cz/H0. The reply: dp(t0) = c∫ dt/a from t0 to t_receive = (c/H0)(1 − e^{−H0(t_receive−t0)}) &lt; c/H0, even for t_receive → ∞. So it arrives only if cz/H0 &lt; c/H0: never for z ≥ 1. Link: the event horizon of a Λ-dominated universe, where ours is heading.
-    2: H²/H0² = Ωm,0/a³ + (1 − Ωm,0)/a²; the curvature term (positive, κ = −1) falls more slowly, as a⁻² against a⁻³. Equal at a_mc = Ωm,0/(1 − Ωm,0). For a ≫ a_mc: ȧ = H0√(1 − Ωm,0), so a = H0√(1 − Ωm,0) t, like the empty universe (Lecture 6, matter + curvature).</aside>
+    2: H²/H0² = Ωm,0/a³ + (1 − Ωm,0)/a²; the curvature term (positive, κ = −1) falls more slowly, as a⁻² against a⁻³. Equal at a_mc = Ωm,0/(1 − Ωm,0). For a ≫ a_mc: ȧ = H0√(1 − Ωm,0), so a = H0√(1 − Ωm,0) t, like the empty universe (Lecture 6, matter + curvature).
+    "More problems" (if time; the button shows problems 3 and 4 on this slide, and makes the text smaller to fit; a second click hides them again). Neither was done in class.
+    3 (from the sheet): cluster, x = 0.5, d = 2 Gpc: θE ≈ 64″ ≈ 1′, easily resolved: arcs and multiple images. MACHO: θE ≈ 4 × 10⁻⁴″, far below any telescope: the star brightens and fades (symmetric, the same in all colours).
+    4 (from the sheet): θ ≈ 0.82°, 0.33°, 0.22°. COBE: l ≲ 180/7 ≈ 26, only the Sachs–Wolfe plateau, no peaks. Planck: l ≲ 180/(5/60) ≈ 2000, many peaks.</aside>
 </section>
 
 <!-- ============ Wrap-up ============ -->
@@ -416,8 +497,8 @@
 <section id="confusions" data-text-size="1">
   <h2>Common confusions</h2>
   <ul>
-    <li class="fragment"><strong>Recombination $\ne$ decoupling $\ne$ last scattering</strong>: hydrogen forms ($z \approx 1380$), then photons stop scattering ($\Gamma = H$, $z \approx 1090$), and we see the last scattering surface.</li>
-    <li class="fragment"><strong>Decoupling $\ne$ radiation–matter equality</strong> ($z \approx 3400$): atomic physics against energy densities.</li>
+    <li class="fragment"><strong>Recombination $\ne$ decoupling $\ne$ last scattering</strong>, but each leads to the next: hydrogen forms ($z \approx 1380$), so the free electrons disappear and photons stop scattering ($\Gamma = H$, $z \approx 1090$); their last scattering is the surface we see.</li>
+    <li class="fragment"><strong>Decoupling</strong> ($z \approx 1090$) <strong>$\ne$ radiation–matter equality</strong> ($z \approx 3400$): atomic physics against energy densities.</li>
     <li class="fragment"><strong>Dark matter $\ne$ dark energy</strong>: one clumps and pulls ($w = 0$), the other is smooth and accelerates the expansion ($w \approx -1$).</li>
     <li class="fragment"><strong>Dark matter $\ne$ the missing baryons</strong>: BBN and the CMB fix $\Omega_{\text{bary},0} \approx 0.048$.</li>
     <li class="fragment"><strong>Inflation $\ne$ today's acceleration</strong>: both have $w \approx -1$, but $10^{-36}$ s against today, and $10^{107}$ times denser.</li>
@@ -435,5 +516,19 @@
 </section>
 
 </div></div>
+<script>
+  // The board problems slide: "More problems" shows two extra problems on the same slide, with smaller text to fit
+  for (const btn of document.querySelectorAll(".more-toggle")) {
+    btn.addEventListener("click", () => {
+      const section = btn.closest("section");
+      const more = section.querySelector("#more-problems");
+      more.hidden = !more.hidden;
+      btn.textContent = more.hidden ? "More problems" : "Fewer problems";
+      section.querySelector(".n-problems").textContent = more.hidden ? "Two" : "Four";
+      section.dataset.textSize = more.hidden ? "0.95" : "0.72";
+      section.style.fontSize = `${section.dataset.textSize}em`;
+    });
+  }
+</script>
 </body>
 </html>

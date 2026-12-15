@@ -329,7 +329,7 @@ const widgets = {
   },
 
   // the light-element abundances against η (after Ryden Fig. 9.5): fits to full BBN calculations, the
-  // measured primordial abundances (gold bands) and η from the CMB (blue band). data-bands says which
+  // measured primordial abundances (grey bands, apart from the colours of the curves) and η from the CMB (blue band). data-bands says which
   // bands appear on which click, e.g. "D:0 Y:0 Li:1 cmb:2" (0 = from the start); without it, curves only
   etaAbund: (box) => {
     const C = colours(), w = W(box, 520), h = H(box, 470), e10s = d3.range(0, 1.0001, 0.005).map((x) => 10 ** x);
@@ -341,7 +341,7 @@ const widgets = {
       x: bottom ? { ...x, label: "baryon-to-photon ratio η (10⁻¹⁰) →", labelAnchor: "right", labelArrow: "none" } : { ...x, tickFormat: () => "" },
       y: { ...y, label: null },
       marks: [
-        k in at ? Plot.rect([0], { x1: 1, x2: 10, y1: ob[0] - ob[1], y2: ob[0] + ob[1], fill: C.gold, fillOpacity: 0.45, stroke: C.gold, strokeWidth: 1.5, className: step(box, at[k]) }) : null,
+        k in at ? Plot.rect([0], { x1: 1, x2: 10, y1: ob[0] - ob[1], y2: ob[0] + ob[1], fill: C.ink_soft, fillOpacity: 0.3, stroke: C.ink_soft, strokeWidth: 1.5, className: step(box, at[k]) }) : null,
         "cmb" in at ? Plot.rect([0], { x1: 6.0, x2: 6.2, y1: y.domain[0], y2: y.domain[1], fill: C.accent, fillOpacity: 0.3, className: step(box, at.cmb) }) : null,
         Plot.line(e10s, { x: (e) => e, y: fn, stroke: colour, strokeWidth: 3 }),
         Plot.text([[1.05, y.domain[1]]], { text: () => name, fill: colour, fontWeight: 700, textAnchor: "start", lineAnchor: "top", dy: 4 }),
@@ -396,7 +396,7 @@ const widgets = {
         x: { domain: S.dom, ticks: S.ticks, tickFormat: S.fmt, label: null },
         y: { domain: [0, 1.1], axis: null },
         marks: [
-          Plot.areaY(xs, { x: (x) => x, y: g(...S.obs), fill: C.gold, fillOpacity: 0.55, className: step(box, 1) }),
+          Plot.areaY(xs, { x: (x) => x, y: g(...S.obs), fill: C.ink_soft, fillOpacity: 0.45, className: step(box, 1) }),
           Plot.areaY(xs, { x: (x) => x, y: g(...S.pred), fill: C.cool, fillOpacity: 0.55 }),
           Plot.text([[S.dom[0], 1.1]], { text: () => S.name, textAnchor: "start", lineAnchor: "bottom", dy: -6, fill: C.ink, fontWeight: 700 }),
         ],
